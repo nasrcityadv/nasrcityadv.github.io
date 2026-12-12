@@ -29,7 +29,7 @@ body.dark header{background:#064e3b}
 .ticker{background:#111827;color:#fff;display:flex;align-items:stretch;overflow:hidden}
 .ticker-label{background:#dc2626;color:#fff;font-weight:800;padding:10px 14px;white-space:nowrap;flex-shrink:0}
 .ticker-track{overflow:hidden;flex:1;display:flex;align-items:center}
-.ticker-move{display:inline-block;white-space:nowrap;padding-right:20px;animation:tick 36s linear infinite}
+.ticker-move{display:inline-block;white-space:nowrap;padding-right:20px;animation:tick 70s linear infinite}
 .ticker:hover .ticker-move{animation-play-state:paused}
 @keyframes tick{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .topbar{position:sticky;top:0;z-index:40;background:#ecfdf5;border-bottom:1px solid #d1fae5}
@@ -1614,11 +1614,13 @@ body .service .svc-actions a,body .service .svc-actions button{flex:1 1 0}
 <input name="phone" required inputmode="tel" pattern="01[0-9]{9}" title="اكتب رقم مصري يبدأ بـ 01 ويتكون من 11 رقما" placeholder="01xxxxxxxxx">
 <label>رقم واتساب (اختياري)</label>
 <input name="whatsapp" inputmode="tel" placeholder="01xxxxxxxxx">
-<label>رابط صورة الإعلان (اختياري)</label>
-<input name="image" type="url" placeholder="https://...">
+<label>صورة الإعلان من جهازك (اختياري) — تُضغط تلقائيا لحجم صغير لسرعة التحميل والحركة</label>
+<input type="file" id="adImageFile" accept="image/*">
+<input name="image" type="hidden" id="adImageData">
+<p id="adImageInfo" style="color:#0f766e;font-weight:700"></p>
 <label>مدة الإعلان</label>
 <select name="duration"><option>أسبوع</option><option>أسبوعان</option><option>شهر</option></select>
-<label class="featured-check"><input type="checkbox" name="featured" value="true"><span>⭐ إعلان مميز يظهر في البانر المتحرك أعلى المنصة</span></label>
+<label class="featured-check"><input type="checkbox" name="featured" value="true"><span>⭐ إعلان مميز يظهر في البانر المتحرك أعلى المنصة — الإعلان المميز فقط بمقابل، تواصل مع الإدارة لتفعيله، وباقي الإعلانات وإضافة الخدمات مجانا</span></label>
 <label>اسم المعلن</label>
 <input name="owner" placeholder="اسمك">
 <button class="btn2" type="submit" style="width:100%">📢 انشر إعلاني الآن</button>
@@ -2077,7 +2079,7 @@ function isFeaturedAd(a){return !!(a&&(a.featured===true||a.featured==="true"||a
 function bannerAdList(){
   var sorted=(ads||[]).slice().sort(function(x,y){return String(y.createdAt||"").localeCompare(String(x.createdAt||""));});
   var featured=sorted.filter(isFeaturedAd);
-  return (featured.length?featured:sorted).slice(0,6).map(function(a){return {type:"ad",ad:a,featured:featured.length>0};});
+  return featured.slice(0,8).map(function(a){return {type:"ad",ad:a,featured:true};});
 }
 function bannerIntroSlides(){
   return [
@@ -2775,6 +2777,27 @@ if(typeof dbReady!=="undefined"&&dbReady){
   if(typeof render==="function")render();
   paintLikes();
 }
+</script>
+<script>
+(function(){
+ var f=document.getElementById('adImageFile'); if(!f)return;
+ f.addEventListener('change',function(){
+  var file=f.files[0]; if(!file)return;
+  var img=new Image(), url=URL.createObjectURL(file);
+  img.onload=function(){
+   var max=1280, w=img.width, h=img.height, r=Math.min(1,max/Math.max(w,h));
+   w=Math.round(w*r); h=Math.round(h*r);
+   var c=document.createElement('canvas'); c.width=w; c.height=h;
+   c.getContext('2d').drawImage(img,0,0,w,h);
+   var q=0.82, out=c.toDataURL('image/jpeg',q);
+   while(out.length>280000 && q>0.35){q-=0.1; out=c.toDataURL('image/jpeg',q);}
+   document.getElementById('adImageData').value=out;
+   document.getElementById('adImageInfo').textContent='تم ضغط الصورة إلى حوالي '+Math.round(out.length*3/4/1024)+' كيلوبايت لسرعة التحميل والحركة.';
+   URL.revokeObjectURL(url);
+  };
+  img.src=url;
+ });
+})();
 </script>
 </body>
 </html>
