@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المدير | منصة مدينة نصر</title>
+<link rel="icon" href="nasr-city-favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="nasr-city-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;600;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'ae_AlMateen';src:url('ae-almateen.ttf') format('truetype');font-weight:700;font-display:swap}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{direction:rtl}
+body{font-family:'Tajawal','Cairo',system-ui,sans-serif;margin:0;color:#33475b;line-height:1.9;text-align:right;background:#e8f3fe;background-image:linear-gradient(180deg,#eaf4ff,#d9ecfc)}
+h1,h2,h3{font-family:'ae_AlMateen','Aref Ruqaa',serif;color:#33584e;margin:0 0 8px}
+header{background:linear-gradient(135deg,#ffffff,#e0f2fe 60%,#fef3c7);padding:20px 16px;text-align:right;border-bottom:4px solid #f59e0b}
+.admin-brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.admin-logo{width:92px;height:auto;background:#fff;border-radius:16px;padding:4px;box-shadow:0 8px 20px rgba(16,36,62,.18)}
+.admin-slogan{color:#b45309;font-weight:900}
+.featured-check{display:flex !important;align-items:center;gap:10px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid rgba(245,158,11,.65);border-radius:16px;padding:12px 14px;margin:14px 0;cursor:pointer;color:#7c2d12 !important}
+.featured-check input{width:26px !important;height:26px;accent-color:#ea580c;flex:0 0 auto;margin:0 !important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#f4f9ff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(90,95,85,.10);text-align:right}
+label{display:block;font-weight:700;color:#3a5a7a;margin-top:10px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #bfdbfe;border-radius:12px;font-size:16px;font-family:'Tajawal','Cairo',sans-serif;margin:4px 0 8px;text-align:right;background:#fff;color:#33475b}
+input[type=color]{height:52px;padding:4px;cursor:pointer}
+input[type=file]::file-selector-button{background:#bbf7d0;background-image:linear-gradient(180deg,#dcfce7,#86efac);color:#14532d;border:0;border-radius:999px;padding:7px 13px;box-shadow:0 4px 0 #22c55e;font-family:inherit;font-weight:700;cursor:pointer}
+button{cursor:pointer;border:0;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;font-family:'Tajawal','Cairo',sans-serif;margin:4px;background:#bbf7d0;background-image:linear-gradient(180deg,#dcfce7,#86efac);color:#14532d;box-shadow:0 5px 0 #22c55e,0 10px 18px rgba(34,197,94,.35);display:inline-flex;align-items:center;gap:6px;justify-content:center;transform:translateY(0)}
+button:hover{background:#86efac;background-image:linear-gradient(180deg,#bbf7d0,#4ade80);color:#14532d;transform:translateY(-2px);box-shadow:0 7px 0 #22c55e,0 14px 22px rgba(34,197,94,.40)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #22c55e,0 6px 12px rgba(34,197,94,.30)}
+.item{border:3px solid #c0392b;border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.item img{max-width:180px;max-height:140px;border-radius:12px;display:block;margin:8px 0;object-fit:cover}
+.preview{max-width:100%;max-height:280px;border-radius:14px;display:none;margin:8px 0}
+.note{background:#eaf4ff;border-radius:14px;padding:12px;font-size:15px}
+.msg{color:#0f766e;font-weight:700;min-height:28px}
+.err{color:#b91c1c;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{background:#bbf7d0;border-radius:16px;padding:10px 16px;color:#14532d;font-weight:700}
+a{color:#33584e;font-weight:700}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="admin-brand"><picture><source srcset="nasr-city-logo-icon.webp" type="image/webp"><img class="admin-logo" src="nasr-city-logo-icon.png" alt="لوجو خدمات وإعلانات مدينة نصر"></picture><div><h1>لوحة تحكم المدير — منصة مدينة نصر</h1><div class="admin-slogan">مدينة نصر.. قلب القاهرة النابض</div></div></div><p style="margin:6px 0 0">تحكم كامل: إضافة وحذف وتعديل الخدمات والإعلانات والوظائف والمفقودات والاستفسارات والأخبار، ورفع الصور، وتغيير شكل الموقع وألوانه ونصوصه. كل تغيير يظهر فورا لكل الزوار.</p></header>
+<div class="wrap">
+
+<div class="card" id="loginCard">
+<h2>دخول المدير</h2>
+<p>أدخل كلمة مرور المدير.</p>
+<input id="pw" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')login()">
+<button onclick="login()">🔑 دخول</button>
+<p id="loginMsg" class="err"></p>
+<p><a href="index.html">عودة للموقع</a></p>
+</div>
+
+<div id="panel" style="display:none">
+
+<div class="card note">
+النشر فوري من المستخدمين بدون موافقة، وأنت هنا تتحكم في كل شيء: تضيف وتعدل وتحذف، وترفع الصور من جهازك، وتغير الألوان والشكل والنصوص، وكل ذلك يحفظ في قاعدة البيانات ويظهر فورا في الموقع.
+</div>
+
+<div class="card">
+<h2>📊 إحصاءات الدليل</h2>
+<div class="stats" id="statsBox"></div>
+</div>
+
+<div class="card">
+<h2>🖼️ صور الموقع — رفع من جهازك</h2>
+<h3>صورة الواجهة الرئيسية</h3>
+<img id="heroPreview" class="preview" src="nasr-city-landmarks.jpg" style="display:block" alt="لوحة معالم مدينة نصر">
+<label>ارفع صورة واجهة جديدة من جهازك</label>
+<input id="heroFile" type="file" accept="image/*">
+<label>أو ضع رابط صورة</label>
+<input id="heroUrl" placeholder="https://... أو nasr-city-landmarks.jpg">
+<button onclick="saveHero()">🖼️ حفظ صورة الواجهة</button>
+<button onclick="resetHero()">↩️ إرجاع الصورة الأصلية</button>
+<p id="heroMsg" class="msg"></p>
+<h3 style="margin-top:22px">صورة اللوجو</h3>
+<img id="logoPreview" class="preview" src="nasr-city-logo-icon.png" style="display:block;max-height:140px" alt="لوجو خدمات وإعلانات مدينة نصر">
+<label>ارفع لوجو جديدا من جهازك</label>
+<input id="logoFile" type="file" accept="image/*">
+<label>أو ضع رابط صورة اللوجو</label>
+<input id="logoUrl" placeholder="https://... أو nasr-city-logo-icon.png">
+<button onclick="saveLogo()">🎨 حفظ اللوجو</button>
+<button onclick="resetLogo()">↩️ إرجاع اللوجو الأصلي</button>
+<p id="logoMsg" class="msg"></p>
+</div>
+
+<div class="card">
+<h2>🎨 شكل الموقع وألوانه ونصوصه</h2>
+<div class="grid2">
+<div><label>لون خلفية الموقع</label><input id="thBg" type="color" value="#e8f3fe"></div>
+<div><label>لون كل الأزرار</label><input id="thButton" type="color" value="#bbf7d0"></div>
+<div><label>لون نص الأزرار</label><input id="thButtonText" type="color" value="#14532d"></div>
+<div><label>لون حدود أزرار التصنيفات</label><input id="thBorder" type="color" value="#c0392b"></div>
+<div><label>لون العناوين</label><input id="thHeading" type="color" value="#33584e"></div>
+<div><label>حجم أيقونات التصنيفات: <span id="thIconVal">64</span> بكسل</label><input id="thIcon" type="range" min="36" max="96" step="2" value="64" oninput="document.getElementById('thIconVal').textContent=this.value"></div>
+</div>
+<label>عنوان الموقع بجانب اللوجو</label>
+<input id="txtSiteTitle" placeholder="منصة خدمات وإعلانات مدينة نصر - القاهرة">
+<label>العنوان الرئيسي في الواجهة</label>
+<input id="txtHeroTitle" placeholder="كل خدمات مدينة نصر… في جيبك">
+<label>النص تحت العنوان الرئيسي</label>
+<textarea id="txtHeroSubtitle" rows="2" placeholder="ابحث عن أي خدمة في مدينة نصر بالحي أو المنطقة، أو أضف خدمتك مباشرة وتظهر فورا في الدليل بدون انتظار موافقة."></textarea>
+<label>أخلاقيات الاستخدام — اكتب كل بند في سطر مستقل، واتركها فارغة لاستخدام النص الأصلي</label>
+<textarea id="txtEthics" rows="8" placeholder="اكتب بيانات صحيحة وحقيقية عن خدمتك أو إعلانك&#10;لا تنشر باسم غيرك&#10;احترم أهل مدينة نصر في كلامك"></textarea>
+<button onclick="saveTheme()">🎨 حفظ الشكل والألوان والنصوص</button>
+<button onclick="resetTheme()">↩️ إرجاع الشكل الأصلي</button>
+<p id="themeMsg" class="msg"></p>
+</div>
+
+<div class="card">
+<h2>📰 الشريط الإخباري — آخر الأخبار</h2>
+<input id="newsText" placeholder="اكتب خبرا">
+<button id="newsSaveBtn" onclick="saveNews()">📰 أضف خبرا</button>
+<button onclick="cancelNewsEdit()">❌ إلغاء التعديل</button>
+<div id="newsList"></div>
+</div>
+
+<div class="card">
+<h2>🛎️ الخدمات — إضافة وتعديل وحذف</h2>
+<form id="serviceForm">
+<label>اسم الخدمة أو المحل *</label><input name="name" required>
+<label>التصنيف *</label><select name="category" id="svcCat"></select>
+<label>الحي / المنطقة *</label><select name="area" class="area-select" required></select>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}" title="رقم مصري يبدأ بـ 01 ويتكون من 11 رقما">
+<label>رقم واتساب</label><input name="whatsapp" inputmode="tel">
+<label>العنوان بالتفصيل *</label><input name="address" required>
+<label>مواعيد العمل</label><input name="hours">
+<label>وصف مختصر</label><textarea name="description" rows="3"></textarea>
+<label>اسم صاحب الخدمة</label><input name="owner">
+<label>صورة الخدمة — ارفع من جهازك</label><input id="svcFile" type="file" accept="image/*">
+<label>أو رابط صورة الخدمة</label><input name="image" id="svcImageUrl" placeholder="https://...">
+<img id="svcPreview" class="preview" alt="صورة الخدمة">
+<button type="button" onclick="clearImage('svc')">🧹 حذف صورة الخدمة</button>
+<br><button type="submit" id="svcSaveBtn">📌 أضف الخدمة</button>
+<button type="button" onclick="cancelEdit('services')">❌ إلغاء التعديل</button>
+</form>
+<p id="svcMsg" class="msg"></p>
+<div id="published"></div>
+</div>
+
+<div class="card">
+<h2>📢 الإعلانات — إضافة وتعديل وحذف</h2>
+<form id="adForm">
+<label>عنوان الإعلان *</label><input name="title" required>
+<label>تفاصيل الإعلان *</label><textarea name="description" rows="4" required></textarea>
+<label>الحي / المنطقة *</label><select name="area" class="area-select" required></select>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}" title="رقم مصري يبدأ بـ 01 ويتكون من 11 رقما">
+<label>رقم واتساب</label><input name="whatsapp" inputmode="tel" placeholder="01xxxxxxxxx">
+<label>مدة الإعلان</label><select name="duration"><option>أسبوع</option><option>أسبوعان</option><option>شهر</option></select>
+<label class="featured-check"><input type="checkbox" name="featured" value="true"><span>⭐ إعلان مميز يظهر في البانر المتحرك أعلى المنصة</span></label>
+<label>اسم المعلن</label><input name="owner">
+<label>صورة الإعلان — ارفع من جهازك</label><input id="adFile" type="file" accept="image/*">
+<label>أو رابط صورة الإعلان</label><input name="image" id="adImageUrl" placeholder="https://...">
+<img id="adPreview" class="preview" alt="صورة الإعلان">
+<button type="button" onclick="clearImage('ad')">🧹 حذف صورة الإعلان</button>
+<br><button type="submit" id="adSaveBtn">📌 أضف الإعلان</button>
+<button type="button" onclick="cancelEdit('ads')">❌ إلغاء التعديل</button>
+</form>
+<p id="adMsg" class="msg"></p>
+<div id="publishedAds"></div>
+</div>
+
+<div class="card">
+<h2>💼 الوظائف — إضافة وتعديل وحذف</h2>
+<form id="jobForm">
+<label>المسمى الوظيفي *</label><input name="title" required>
+<label>تفاصيل الوظيفة *</label><textarea name="description" rows="3" required></textarea>
+<label>الحي / المنطقة *</label><select name="area" class="area-select" required></select>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}">
+<br><button type="submit" id="jobSaveBtn">📌 أضف الوظيفة</button>
+<button type="button" onclick="cancelEdit('jobs')">❌ إلغاء التعديل</button>
+</form>
+<p id="jobMsg" class="msg"></p>
+<div id="jobList"></div>
+</div>
+
+<div class="card">
+<h2>🔍 المفقودات والموجودات — إضافة وتعديل وحذف</h2>
+<form id="lostForm">
+<label>نوع البلاغ *</label><select name="type"><option>مفقود</option><option>موجود</option></select>
+<label>الحي / المنطقة *</label><select name="area" class="area-select" required></select>
+<label>وصف الشيء *</label><textarea name="description" rows="3" required></textarea>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}">
+<br><button type="submit" id="lostSaveBtn">📌 أضف البلاغ</button>
+<button type="button" onclick="cancelEdit('lost')">❌ إلغاء التعديل</button>
+</form>
+<p id="lostMsg" class="msg"></p>
+<div id="lostList"></div>
+</div>
+
+<div class="card">
+<h2>❓ الاستفسارات — إضافة وتعديل وحذف</h2>
+<form id="inquiryForm">
+<label>السؤال *</label><textarea name="description" rows="3" required></textarea>
+<label>الحي / المنطقة *</label><select name="area" class="area-select" required></select>
+<label>رقم الهاتف</label><input name="phone" inputmode="tel">
+<br><button type="submit" id="inqSaveBtn">📌 أضف الاستفسار</button>
+<button type="button" onclick="cancelEdit('inquiries')">❌ إلغاء التعديل</button>
+</form>
+<p id="inqMsg" class="msg"></p>
+<div id="inqList"></div>
+</div>
+
+<div class="card">
+<h2>📩 رسائل اتصل بنا</h2>
+<div id="contactList"></div>
+</div>
+
+
+<div class="card" id="doctorsCard">
+<h2>🩺 دليل أطباء مدينة نصر — إضافة وتعديل وحذف</h2>
+<form id="adminDoctorForm">
+<label>اسم الطبيب *</label><input name="name" required placeholder="د. ...">
+<label>التخصص *</label><select name="specialty" id="adminDocSpec" required></select>
+<label>الحي / المنطقة *</label><select name="area" class="area-select" required></select>
+<label>عنوان العيادة *</label><input name="address" required>
+<label>رقم الهاتف / الحجز *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}">
+<label>رقم واتساب</label><input name="whatsapp" inputmode="tel" pattern="01[0-9]{9}">
+<label>مواعيد العيادة</label><input name="hours">
+<label>أيام الحضور</label><input name="visitDays">
+<label>نبذة</label><textarea name="description" rows="3"></textarea>
+<br><button type="submit" id="adminDocSaveBtn">🩺 أضف الطبيب</button>
+<button type="button" onclick="cancelDoctorEdit()">❌ إلغاء التعديل</button>
+</form>
+<p id="adminDocMsg" class="msg"></p>
+<div id="adminDoctorsList"></div>
+</div>
+
+<div class="card" id="commentsCard">
+<h2>💬 تعليقات الزوار</h2>
+<p>تعليقات على الموقع والخدمات والإعلانات والأطباء، مع حذف المخالف منها.</p>
+<div id="commentsList">جاري التحميل...</div>
+</div>
+<div class="card">
+<h2>💾 نسخة احتياطية واستعادة</h2>
+<button onclick="exportBackup()">💾 تنزيل نسخة احتياطية JSON</button>
+<label>استعادة نسخة احتياطية — اختر ملف JSON سبق تنزيله، وسيستبدل كل بيانات قاعدة البيانات الحالية</label>
+<input id="restoreFile" type="file" accept=".json,application/json">
+<button onclick="restoreBackup()">♻️ استعادة النسخة الاحتياطية</button>
+<p id="backupMsg" class="msg"></p>
+<pre id="exportOut" style="white-space:pre-wrap;background:#fff;padding:10px;border-radius:8px;max-height:300px;overflow:auto"></pre>
+</div>
+
+</div>
+</div>
+
+<script>
+var CATS=["المدارس", "الجمعيات الخيرية", "الصيدليات", "المخابز", "المكتبات", "المحامين", "المدرسين", "الدكاترة", "مواد البناء", "المهنيين", "محلات", "البقالات", "المطاعم", "معامل وأشعة", "مستشفيات ووحدات صحية", "نقل وتوصيل ومواصلات", "خضار وفاكهة", "جزارة ودواجن", "ملابس وأحذية", "موبايلات وإلكترونيات", "حضانات", "حلاقة وتجميل", "زراعة وبيطري", "قاعات وتصوير ومناسبات", "صيانة أجهزة وتكييف", "نظافة منزلية", "خدمات حكومية", "جامعات ومعاهد", "بنوك وصرافة", "فنادق وشقق فندقية", "مولات ومراكز تسوق", "سينما وترفيه", "رياضة وجيم", "شركات ومكاتب", "عقارات وسماسرة", "سيارات ومعارض", "صيانة سيارات", "أثاث وديكور", "سباكة وكهرباء ونجارة ودهانات", "تنظيف ومكافحة حشرات", "توصيل وشحن", "ترجمة وطباعة وتصوير", "محاسبة", "تسويق وتصميم وبرمجة", "أمن وحراسة", "رعاية مسنين وتمريض منزلي", "بيطري وحيوانات أليفة", "أجهزة كهربائية", "أدوات منزلية", "عطور ومستحضرات", "هدايا وورود", "سوبر ماركت", "أسماك ولحوم", "حلويات", "مراكز تدريب ولغات", "خدمات قانونية وتأمين", "أدوات مكتبية وقرطاسية", "أخرى"]
+var AREAS=[{"g": "الأحياء المرقمة", "items": ["الحي الأول", "الحي الثاني", "الحي الثالث", "الحي الرابع", "الحي الخامس", "الحي السادس", "الحي السابع", "الحي الثامن", "الحي التاسع", "الحي العاشر"]}, {"g": "المناطق المرقمة", "items": ["المنطقة الأولى", "المنطقة الثانية", "المنطقة الثالثة", "المنطقة الرابعة", "المنطقة الخامسة", "المنطقة السادسة", "المنطقة السابعة", "المنطقة الثامنة", "المنطقة التاسعة", "المنطقة العاشرة", "شرق المنطقة السابعة"]}, {"g": "أحياء ومناطق", "items": ["رابعة العدوية", "حي السفارات", "حي الواحة", "زهراء مدينة نصر", "الحي السويسري", "التبة", "عزبة الهجانة", "عزبة النصر", "عزبة العرب", "مدينة الأمل", "الوفاء والأمل", "مساكن المهندسين", "مساكن النقابات (الطوب الرملي)", "صقر قريش", "مساكن الشروق", "المنهل", "أرض الجولف", "التوفيق", "الشركات", "النادي الأهلي ومحيطه", "الحديقة الدولية ومحيطها", "منطقة السينما", "الاستاد ومحيطه", "السرايات الشرقية", "نادي السكة الحديد ومحيطه", "الكيلو 4.5", "جامعة الأزهر ومحيطها", "المنطقة الحرة", "جاردينيا"]}, {"g": "شوارع ومحاور رئيسية", "items": ["شارع عباس العقاد", "شارع مكرم عبيد", "شارع مصطفى النحاس", "شارع حسن المأمون", "شارع الطيران", "شارع يوسف عباس", "شارع صلاح سالم", "طريق النصر", "الأوتوستراد", "شارع ذاكر حسين", "شارع أحمد فخري", "شارع الميثاق", "شارع النزهة"]}, {"g": "محيط معالم ومولات", "items": ["محيط سيتي ستارز", "محيط السراج مول", "محيط طيبة مول", "محيط جنينة مول"]}, {"g": "أخرى", "items": ["أخرى داخل مدينة نصر"]}];
+function fillAreas(){document.querySelectorAll("select.area-select").forEach(function(sel){var h="<option value=''>اختر الحي أو المنطقة</option>";AREAS.forEach(function(gr){h+="<optgroup label='"+gr.g+"'>";gr.items.forEach(function(x){h+="<option>"+x+"</option>";});h+="</optgroup>";});sel.innerHTML=h;});}
+var db=null, dbReady=false;
+try{
+  if(typeof FIREBASE_CONFIG!=="undefined" && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.indexOf("ضع-هنا")<0){
+    firebase.initializeApp(FIREBASE_CONFIG); db=firebase.database(); dbReady=true;
+  }
+}catch(e){}
+var ADMIN_PW=(typeof ADMIN_PASSWORD!=="undefined"&&ADMIN_PASSWORD&&String(ADMIN_PASSWORD).indexOf("ضع-هنا")<0)?ADMIN_PASSWORD:null;
+var DATA={services:{},ads:{},jobs:{},lost:{},inquiries:{},news:{},contacts:{},doctors:{}};
+var EDIT={services:null,ads:null,jobs:null,lost:null,inquiries:null,news:null};
+var IMG={svc:"",ad:"",hero:"",logo:""};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function login(){
+  if(!ADMIN_PW){document.getElementById("loginMsg").textContent="كلمة مرور المدير غير مضبوطة بعد — ضع كلمة جديدة مختلفة في firebase-config.js";return;}
+  if(document.getElementById("pw").value===ADMIN_PW){
+    document.getElementById("loginCard").style.display="none";
+    document.getElementById("panel").style.display="block";
+    renderAdmin();
+  } else document.getElementById("loginMsg").textContent="كلمة المرور غير صحيحة";
+}
+function needDB(){if(!dbReady){alert("قاعدة البيانات غير مربوطة — راجع firebase-config.js");return true;}return false;}
+
+/* رفع الصور: تصغير وضغط قبل الحفظ في قاعدة البيانات */
+function compressImage(file,maxDim,cb){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+      var w=Math.max(1,Math.round(img.width*scale)), h=Math.max(1,Math.round(img.height*scale));
+      var quality=0.82, out="";
+      for(var i=0;i<6;i++){
+        var c=document.createElement("canvas"); c.width=w; c.height=h;
+        c.getContext("2d").drawImage(img,0,0,w,h);
+        out=c.toDataURL("image/jpeg",quality);
+        if(out.length<900000) break;
+        quality-=0.12; w=Math.round(w*0.8); h=Math.round(h*0.8);
+      }
+      cb(out);
+    };
+    img.onerror=function(){alert("تعذر قراءة الصورة، جرب صورة أخرى");};
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function bindImageFile(inputId,key,previewId,maxDim,urlInputId){
+  var el=document.getElementById(inputId);
+  el.addEventListener("change",function(){
+    if(!el.files||!el.files[0])return;
+    compressImage(el.files[0],maxDim,function(dataUrl){
+      IMG[key]=dataUrl;
+      var p=document.getElementById(previewId); p.src=dataUrl; p.style.display="block";
+      if(urlInputId)document.getElementById(urlInputId).value="";
+    });
+  });
+}
+function clearImage(key){
+  IMG[key]="";
+  var map={svc:["svcPreview","svcImageUrl","svcFile"],ad:["adPreview","adImageUrl","adFile"]};
+  var m=map[key]; if(!m)return;
+  document.getElementById(m[0]).style.display="none";
+  document.getElementById(m[1]).value="";
+  document.getElementById(m[2]).value="";
+}
+
+/* صورة الواجهة واللوجو */
+function saveHero(){
+  if(needDB())return;
+  var url=document.getElementById("heroUrl").value.trim();
+  var value=IMG.hero||url;
+  if(!value){alert("ارفع صورة من جهازك أو اكتب رابط صورة");return;}
+  db.ref("settings/heroImage").set(value).then(function(){
+    document.getElementById("heroMsg").textContent="تم حفظ صورة الواجهة وظهرت فورا لكل الزوار";
+    var p=document.getElementById("heroPreview"); p.src=value; p.style.display="block";
+  }).catch(function(e){alert("تعذر الحفظ: "+e.message);});
+}
+function resetHero(){
+  if(needDB())return;
+  if(!confirm("إرجاع صورة الواجهة الأصلية؟"))return;
+  db.ref("settings/heroImage").remove().then(function(){
+    IMG.hero=""; document.getElementById("heroFile").value=""; document.getElementById("heroUrl").value="";
+    var p=document.getElementById("heroPreview"); p.src="nasr-city-landmarks.jpg"; p.style.display="block";
+    document.getElementById("heroMsg").textContent="تم إرجاع صورة الواجهة الأصلية";
+  });
+}
+function saveLogo(){
+  if(needDB())return;
+  var url=document.getElementById("logoUrl").value.trim();
+  var value=IMG.logo||url;
+  if(!value){alert("ارفع لوجو من جهازك أو اكتب رابط صورة");return;}
+  db.ref("settings/logoImage").set(value).then(function(){
+    document.getElementById("logoMsg").textContent="تم حفظ اللوجو وظهر فورا لكل الزوار";
+    var p=document.getElementById("logoPreview"); p.src=value; p.style.display="block";
+  }).catch(function(e){alert("تعذر الحفظ: "+e.message);});
+}
+function resetLogo(){
+  if(needDB())return;
+  if(!confirm("إرجاع اللوجو الأصلي؟"))return;
+  db.ref("settings/logoImage").remove().then(function(){
+    IMG.logo=""; document.getElementById("logoFile").value=""; document.getElementById("logoUrl").value="";
+    var lp=document.getElementById("logoPreview"); lp.src="nasr-city-logo-icon.png"; lp.style.display="block";
+    document.getElementById("logoMsg").textContent="تم إرجاع اللوجو الأصلي";
+  });
+}
+
+/* الشكل والألوان والنصوص */
+function saveTheme(){
+  if(needDB())return;
+  var theme={
+    bg:document.getElementById("thBg").value,
+    button:document.getElementById("thButton").value,
+    buttonText:document.getElementById("thButtonText").value,
+    border:document.getElementById("thBorder").value,
+    heading:document.getElementById("thHeading").value,
+    iconSize:parseInt(document.getElementById("thIcon").value,10)||64
+  };
+  var texts={
+    siteTitle:document.getElementById("txtSiteTitle").value.trim(),
+    heroTitle:document.getElementById("txtHeroTitle").value.trim(),
+    heroSubtitle:document.getElementById("txtHeroSubtitle").value.trim(),
+    ethics:document.getElementById("txtEthics").value.trim()
+  };
+  db.ref("settings/theme").set(theme).then(function(){return db.ref("settings/texts").set(texts);}).then(function(){
+    document.getElementById("themeMsg").textContent="تم حفظ الشكل والألوان والنصوص وظهرت فورا في الموقع";
+  }).catch(function(e){alert("تعذر الحفظ: "+e.message);});
+}
+function resetTheme(){
+  if(needDB())return;
+  if(!confirm("إرجاع شكل الموقع الأصلي: خلفية زرقاء خفيفة وأزرار خضراء خفيفة بارزة وحدود حمراء؟"))return;
+  db.ref("settings/theme").remove().then(function(){return db.ref("settings/texts").remove();}).then(function(){
+    document.getElementById("thBg").value="#e8f3fe";
+    document.getElementById("thButton").value="#bbf7d0";
+    document.getElementById("thButtonText").value="#14532d";
+    document.getElementById("thBorder").value="#c0392b";
+    document.getElementById("thHeading").value="#33584e";
+    document.getElementById("thIcon").value="64";
+    document.getElementById("thIconVal").textContent="64";
+    document.getElementById("txtSiteTitle").value="";
+    document.getElementById("txtHeroTitle").value="";
+    document.getElementById("txtHeroSubtitle").value="";
+    document.getElementById("txtEthics").value="";
+    document.getElementById("themeMsg").textContent="تم إرجاع الشكل الأصلي";
+  });
+}
+function loadSettings(){
+  db.ref("settings/heroImage").once("value").then(function(s){
+    var v=s.val(); var p=document.getElementById("heroPreview");
+    p.src=v||"nasr-city-landmarks.jpg"; p.style.display="block";
+    if(v&&v.indexOf("data:")!==0)document.getElementById("heroUrl").value=v;
+  });
+  db.ref("settings/logoImage").once("value").then(function(s){
+    var v=s.val(); if(!v)return;
+    var p=document.getElementById("logoPreview"); p.src=v; p.style.display="block";
+    if(v.indexOf("data:")!==0)document.getElementById("logoUrl").value=v;
+  });
+  db.ref("settings/theme").once("value").then(function(s){
+    var t=s.val(); if(!t)return;
+    if(t.bg)document.getElementById("thBg").value=t.bg;
+    if(t.button)document.getElementById("thButton").value=t.button;
+    if(t.buttonText)document.getElementById("thButtonText").value=t.buttonText;
+    if(t.border)document.getElementById("thBorder").value=t.border;
+    if(t.heading)document.getElementById("thHeading").value=t.heading;
+    if(t.iconSize){document.getElementById("thIcon").value=t.iconSize;document.getElementById("thIconVal").textContent=t.iconSize;}
+  });
+  db.ref("settings/texts").once("value").then(function(s){
+    var t=s.val(); if(!t)return;
+    document.getElementById("txtSiteTitle").value=t.siteTitle||"";
+    document.getElementById("txtHeroTitle").value=t.heroTitle||"";
+    document.getElementById("txtHeroSubtitle").value=t.heroSubtitle||"";
+    document.getElementById("txtEthics").value=t.ethics||"";
+  });
+}
+
+/* الأخبار: إضافة وتعديل وحذف */
+function saveNews(){
+  if(needDB())return;
+  var t=document.getElementById("newsText").value.trim(); if(!t)return;
+  var done=function(){document.getElementById("newsText").value="";cancelNewsEdit();};
+  if(EDIT.news)db.ref("news/"+EDIT.news).set({text:t}).then(done);
+  else db.ref("news").push({text:t}).then(done);
+}
+function cancelNewsEdit(){EDIT.news=null;document.getElementById("newsSaveBtn").textContent="📰 أضف خبرا";}
+
+/* نماذج عامة: خدمات وإعلانات ووظائف ومفقودات واستفسارات */
+var FORMS={
+  services:{form:"serviceForm",msg:"svcMsg",saveBtn:"svcSaveBtn",addLabel:"📌 أضف الخدمة",imgKey:"svc"},
+  ads:{form:"adForm",msg:"adMsg",saveBtn:"adSaveBtn",addLabel:"📌 أضف الإعلان",imgKey:"ad"},
+  jobs:{form:"jobForm",msg:"jobMsg",saveBtn:"jobSaveBtn",addLabel:"📌 أضف الوظيفة"},
+  lost:{form:"lostForm",msg:"lostMsg",saveBtn:"lostSaveBtn",addLabel:"📌 أضف البلاغ"},
+  inquiries:{form:"inquiryForm",msg:"inqMsg",saveBtn:"inqSaveBtn",addLabel:"📌 أضف الاستفسار"}
+};
+function bindCrud(path){
+  var cfg=FORMS[path]; var f=document.getElementById(cfg.form);
+  f.addEventListener("submit",function(e){
+    e.preventDefault(); if(needDB())return;
+    var fd=new FormData(f); var data={};
+    fd.forEach(function(v,k){data[k]=v;});
+    if(path==="ads"){var fc=f.querySelector('input[name="featured"]'); data.featured=!!(fc&&fc.checked);}
+    if(cfg.imgKey&&IMG[cfg.imgKey])data.image=IMG[cfg.imgKey];
+    data.updatedAt=new Date().toISOString();
+    var done=function(){
+      document.getElementById(cfg.msg).textContent=EDIT[path]?"تم حفظ التعديل وظهر فورا في الموقع":"تمت الإضافة وظهرت فورا في الموقع";
+      cancelEdit(path);
+    };
+    if(EDIT[path]){
+      var old=DATA[path][EDIT[path]]||{};
+      if(old.createdAt)data.createdAt=old.createdAt;
+      db.ref(path+"/"+EDIT[path]).set(data).then(done).catch(function(err){alert("تعذر الحفظ: "+err.message);});
+    }else{
+      data.createdAt=new Date().toISOString();
+      db.ref(path).push(data).then(done).catch(function(err){alert("تعذر الحفظ: "+err.message);});
+    }
+  });
+}
+function startEdit(path,key){
+  var cfg=FORMS[path]; var item=DATA[path][key]; if(!item)return;
+  EDIT[path]=key;
+  var f=document.getElementById(cfg.form);
+  Array.prototype.forEach.call(f.elements,function(el){
+    if(el.type==="checkbox"&&el.name)el.checked=!!(item[el.name]===true||item[el.name]==="true"||item[el.name]==="on"||item[el.name]==="1");
+    else if(el.name&&item[el.name]!=null&&el.type!=="file")el.value=item[el.name];
+  });
+  if(cfg.imgKey){
+    IMG[cfg.imgKey]=(item.image&&item.image.indexOf("data:")===0)?item.image:"";
+    var p=document.getElementById(cfg.imgKey+"Preview");
+    if(item.image){p.src=item.image;p.style.display="block";}else p.style.display="none";
+  }
+  document.getElementById(cfg.saveBtn).textContent="💾 حفظ التعديل";
+  document.getElementById(cfg.msg).textContent="أنت الآن تعدل عنصرا موجودا، عدّل ثم اضغط حفظ التعديل";
+  f.scrollIntoView({behavior:"smooth"});
+}
+function cancelEdit(path){
+  var cfg=FORMS[path]; EDIT[path]=null;
+  document.getElementById(cfg.form).reset();
+  document.getElementById(cfg.saveBtn).textContent=cfg.addLabel;
+  if(cfg.imgKey)clearImage(cfg.imgKey);
+}
+function deleteItem(path,key,label){
+  if(needDB())return;
+  if(!confirm("حذف "+label+" نهائيا من الموقع؟"))return;
+  db.ref(path+"/"+key).remove();
+}
+function itemBox(html,path,key,label){
+  var d=document.createElement("div"); d.className="item"; d.innerHTML=html;
+  var e=document.createElement("button"); e.textContent="✏️ تعديل";
+  e.onclick=function(){startEdit(path,key);};
+  var b=document.createElement("button"); b.textContent="🗑️ حذف";
+  b.onclick=function(){deleteItem(path,key,label);};
+  d.appendChild(document.createElement("br")); d.appendChild(e); d.appendChild(b);
+  return d;
+}
+function renderStats(){
+  var names={services:"خدمة",ads:"إعلان",jobs:"وظيفة",lost:"بلاغ مفقودات",inquiries:"استفسار",news:"خبر",contacts:"رسالة",doctors:"طبيب"};
+  var box=document.getElementById("statsBox"); box.innerHTML="";
+  Object.keys(names).forEach(function(k){
+    var d=document.createElement("div");
+    d.textContent=Object.keys(DATA[k]||{}).length+" "+names[k];
+    box.appendChild(d);
+  });
+}
+function renderLists(){
+  renderStats();
+  var el=document.getElementById("published"); el.innerHTML="";
+  var keys=Object.keys(DATA.services).reverse();
+  if(!keys.length)el.textContent="لا توجد خدمات منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.services[k];
+    el.appendChild(itemBox((s.image?"<img src='"+esc(s.image)+"' alt=''>":"")+"<b>"+esc(s.name)+"</b> — "+esc(s.category)+" — "+esc(s.phone)+"<br>"+esc(s.area||"")+" — "+esc(s.address||"")+"<br>"+esc(s.description||""),"services",k,"هذه الخدمة"));
+  });
+  el=document.getElementById("publishedAds"); el.innerHTML="";
+  keys=Object.keys(DATA.ads).reverse();
+  if(!keys.length)el.textContent="لا توجد إعلانات منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.ads[k];
+    el.appendChild(itemBox((s.image?"<img src='"+esc(s.image)+"' alt=''>":"")+"<b>"+esc(s.title||s.description||"")+"</b>"+((s.featured===true||s.featured==="true"||s.featured==="on")?" ⭐ <b>مميز في البانر</b>":"")+" — "+esc(s.phone||"")+"<br>"+esc(s.description||""),"ads",k,"هذا الإعلان"));
+  });
+  el=document.getElementById("jobList"); el.innerHTML="";
+  keys=Object.keys(DATA.jobs).reverse();
+  if(!keys.length)el.textContent="لا توجد وظائف منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.jobs[k];
+    el.appendChild(itemBox("<b>"+esc(s.title||"")+"</b> — "+esc(s.phone||"")+"<br>"+esc(s.description||""),"jobs",k,"هذه الوظيفة"));
+  });
+  el=document.getElementById("lostList"); el.innerHTML="";
+  keys=Object.keys(DATA.lost).reverse();
+  if(!keys.length)el.textContent="لا توجد بلاغات منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.lost[k];
+    el.appendChild(itemBox("<b>"+esc(s.type||"")+"</b> — "+esc(s.phone||"")+"<br>"+esc(s.description||""),"lost",k,"هذا البلاغ"));
+  });
+  el=document.getElementById("inqList"); el.innerHTML="";
+  keys=Object.keys(DATA.inquiries).reverse();
+  if(!keys.length)el.textContent="لا توجد استفسارات بعد.";
+  keys.forEach(function(k){var s=DATA.inquiries[k];
+    el.appendChild(itemBox(esc(s.description||"")+"<br>"+esc(s.phone||""),"inquiries",k,"هذا الاستفسار"));
+  });
+  el=document.getElementById("newsList"); el.innerHTML="";
+  keys=Object.keys(DATA.news).reverse();
+  if(!keys.length)el.textContent="لا توجد أخبار مضافة، ويظهر الشريط الافتراضي.";
+  keys.forEach(function(k){var s=DATA.news[k];
+    var d=document.createElement("div"); d.className="item"; d.textContent=s.text||s;
+    var e=document.createElement("button"); e.textContent="✏️ تعديل";
+    e.onclick=function(){EDIT.news=k;document.getElementById("newsText").value=s.text||s;document.getElementById("newsSaveBtn").textContent="💾 حفظ تعديل الخبر";};
+    var b=document.createElement("button"); b.textContent="🗑️ حذف";
+    b.onclick=function(){deleteItem("news",k,"هذا الخبر");};
+    d.appendChild(document.createElement("br")); d.appendChild(e); d.appendChild(b); el.appendChild(d);
+  });
+  el=document.getElementById("contactList"); el.innerHTML="";
+  keys=Object.keys(DATA.contacts).reverse();
+  if(!keys.length)el.textContent="لا توجد رسائل بعد.";
+  keys.forEach(function(k){var s=DATA.contacts[k];
+    var files=(s.files||[]).map(function(f){return f.name;}).join("، ");
+    var d=document.createElement("div"); d.className="item";
+    d.innerHTML="<b>"+esc(s.name||"")+"</b> — "+(s.method==="whatsapp"?"واتساب":"إيميل")+" — "+esc(s.contactInfo||"")+"<br>الموضوع: "+esc(s.subject||"")+"<br>"+esc(s.message||"")+(files?"<br>الملف المرفق: "+esc(files):"");
+    var b=document.createElement("button"); b.textContent="🗑️ حذف";
+    b.onclick=function(){deleteItem("contacts",k,"هذه الرسالة");};
+    d.appendChild(document.createElement("br")); d.appendChild(b); el.appendChild(d);
+  });
+}
+function renderAdmin(){
+  fillAreas();
+var sel=document.getElementById("svcCat"); sel.innerHTML="";
+  CATS.forEach(function(cat){var o=document.createElement("option");o.textContent=cat;sel.appendChild(o);});
+  bindImageFile("heroFile","hero","heroPreview",1600,"heroUrl");
+  bindImageFile("logoFile","logo","logoPreview",512,"logoUrl");
+  bindImageFile("svcFile","svc","svcPreview",1000,"svcImageUrl");
+  bindImageFile("adFile","ad","adPreview",1000,"adImageUrl");
+  Object.keys(FORMS).forEach(bindCrud);
+  if(!dbReady){
+    document.getElementById("published").textContent="قاعدة البيانات غير مربوطة — راجع firebase-config.js";
+    return;
+  }
+  loadSettings();
+  ["services","ads","jobs","lost","inquiries","news","contacts","doctors"].forEach(function(path){
+    db.ref(path).on("value",function(snap){DATA[path]=snap.val()||{};renderLists();});
+  });
+}
+function exportBackup(){
+  if(needDB())return;
+  db.ref().once("value").then(function(snap){
+    var txt=JSON.stringify(snap.val()||{},null,2);
+    document.getElementById("exportOut").textContent=txt;
+    var blob=new Blob([txt],{type:"application/json"}); var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="nasr-city-backup.json"; a.click();
+    document.getElementById("backupMsg").textContent="تم تنزيل النسخة الاحتياطية";
+  });
+}
+function restoreBackup(){
+  if(needDB())return;
+  var f=document.getElementById("restoreFile").files[0];
+  if(!f){alert("اختر ملف النسخة الاحتياطية JSON أولا");return;}
+  if(!confirm("تحذير: الاستعادة ستستبدل كل بيانات قاعدة البيانات الحالية بمحتوى الملف. هل أنت متأكد؟"))return;
+  if(!confirm("تأكيد أخير: هل تريد فعلا استبدال كل البيانات الحالية؟"))return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      db.ref().set(data).then(function(){
+        document.getElementById("backupMsg").textContent="تمت استعادة النسخة الاحتياطية بنجاح";
+        loadSettings();
+      }).catch(function(e){alert("تعذرت الاستعادة: "+e.message);});
+    }catch(e){alert("الملف ليس JSON صحيحا");}
+  };
+  reader.readAsText(f);
+}
+</script>
+
+<script>
+(function(){
+function escC(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function startComments(){
+  if(typeof db==="undefined"||!db){setTimeout(startComments,800);return;}
+  db.ref("comments").on("value",function(snap){
+    var v=snap.val()||{}, el=document.getElementById("commentsList");
+    var keys=Object.keys(v).reverse();
+    if(!keys.length){el.innerHTML="لا توجد تعليقات بعد";return;}
+    el.innerHTML="";
+    keys.forEach(function(k){
+      var c=v[k], d=document.createElement("div");
+      d.style.cssText="border:1px solid rgba(192,57,43,.35);border-radius:14px;padding:10px 12px;margin:8px 0";
+      var where=c.targetType==="site"?"على الموقع":(c.targetType==="service"?"على خدمة":(c.targetType==="doctor"?"على طبيب":"على إعلان"));
+      d.innerHTML="<b>"+escC(c.name||"من أهل مدينة نصر")+"</b> — "+where+(c.rating?" — تقييم "+escC(c.rating)+"/5":"")+"<div>"+escC(c.text)+"</div>";
+      var btn=document.createElement("button"); btn.textContent="🗑️ حذف التعليق";
+      btn.onclick=function(){if(confirm("حذف هذا التعليق؟"))db.ref("comments/"+k).remove();};
+      d.appendChild(btn); el.appendChild(d);
+    });
+  });
+}
+startComments();
+})();
+</script>
+<script>
+/* إدارة دليل أطباء مدينة نصر */
+var ADMIN_DOC_SPECS=["باطنة","أطفال وحديثي ولادة","نساء وتوليد","عظام","جراحة عامة","قلب وأوعية دموية","مخ وأعصاب","عيون","أنف وأذن وحنجرة","أسنان","جلدية وتناسلية","مسالك بولية","كلى","كبد وجهاز هضمي","صدر وحساسية","غدد صماء وسكر","روماتيزم ومناعة","أورام","تخدير وعناية مركزة","أشعة تشخيصية","تحاليل طبية","علاج طبيعي وتأهيل","نفسية وعصبية","طب أسرة","طب طوارئ","جراحة تجميل","جراحة أطفال","ذكورة وعقم","تغذية علاجية","سمعيات وتخاطب","أخرى"];
+var adminDoctors=[],editingDoctorId=null;
+document.getElementById("adminDocSpec").innerHTML=ADMIN_DOC_SPECS.map(function(sp){return "<option>"+sp+"</option>";}).join("");
+if(typeof fillAreas==="function")fillAreas();
+function escD(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function renderAdminDoctors(){
+  var list=adminDoctors.slice().sort(function(a,b){
+    var sp=String(a.specialty||"").localeCompare(String(b.specialty||""),"ar");
+    return sp!==0?sp:String(a.name||"").localeCompare(String(b.name||""),"ar");
+  });
+  document.getElementById("adminDoctorsList").innerHTML=list.length?list.map(function(d){
+    return "<div class='item'><b>🩺 "+escD(d.name)+"</b> — "+escD(d.specialty)+" — "+escD(d.area)
+      +"<br>"+escD(d.address||"")+" — "+escD(d.phone||"")
+      +"<br><button type='button' onclick=\"editDoctor('"+d._id+"')\">✏️ تعديل</button> "
+      +"<button type='button' onclick=\"deleteDoctor('"+d._id+"')\">🗑️ حذف</button></div>";
+  }).join(""):"<p>لا يوجد أطباء بعد.</p>";
+}
+function editDoctor(id){
+  var d=adminDoctors.filter(function(x){return x._id===id;})[0];if(!d)return;
+  editingDoctorId=id;
+  var f=document.getElementById("adminDoctorForm");
+  ["name","specialty","area","address","phone","whatsapp","hours","visitDays","description"].forEach(function(k){if(f.elements[k])f.elements[k].value=d[k]||"";});
+  document.getElementById("adminDocSaveBtn").textContent="💾 حفظ التعديل";
+  f.scrollIntoView({behavior:"smooth"});
+}
+function cancelDoctorEdit(){
+  editingDoctorId=null;
+  document.getElementById("adminDoctorForm").reset();
+  if(typeof fillAreas==="function")fillAreas();
+  document.getElementById("adminDocSaveBtn").textContent="🩺 أضف الطبيب";
+}
+function deleteDoctor(id){
+  if(typeof needDB==="function"&&needDB())return;
+  if(!confirm("حذف هذا الطبيب نهائيا من الدليل؟"))return;
+  db.ref("doctors/"+id).remove();
+}
+document.getElementById("adminDoctorForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var msg=document.getElementById("adminDocMsg");
+  if(typeof dbReady==="undefined"||!dbReady||typeof db==="undefined"||!db){msg.textContent="قاعدة البيانات غير مربوطة بعد — راجع firebase-config.js";return;}
+  var f=new FormData(e.target),data={updatedAt:new Date().toISOString()};
+  ["name","specialty","area","address","phone","whatsapp","hours","visitDays","description"].forEach(function(k){data[k]=(f.get(k)||"").toString().trim();});
+  if(editingDoctorId){
+    db.ref("doctors/"+editingDoctorId).update(data).then(function(){msg.textContent="تم حفظ التعديل";cancelDoctorEdit();}).catch(function(err){msg.textContent="تعذر الحفظ: "+err.message;});
+  }else{
+    data.createdAt=new Date().toISOString();
+    db.ref("doctors").push(data).then(function(){msg.textContent="تمت إضافة الطبيب";e.target.reset();if(typeof fillAreas==="function")fillAreas();}).catch(function(err){msg.textContent="تعذر الحفظ: "+err.message;});
+  }
+});
+(function waitDb(){
+  if(typeof db!=="undefined"&&db&&typeof dbReady!=="undefined"&&dbReady){
+    db.ref("doctors").on("value",function(snap){
+      var v=snap.val()||{};
+      adminDoctors=Object.keys(v).map(function(k){var o=v[k];o._id=k;return o;});
+      renderAdminDoctors();
+    });
+  }else{
+    renderAdminDoctors();
+  }
+})();
+</script>
+</body>
+</html>
