@@ -2893,12 +2893,18 @@ if(typeof dbReady!=="undefined"&&dbReady){
 <label class="need-want"><input type="radio" name="needType" value="مطلوب"> 🔎 مطلوب</label>
 <label class="need-have"><input type="radio" name="needType" value="موجود" checked> ✅ موجود</label>
 </div>
-<div class="field"><label>الماركة *</label><input name="brand" required placeholder="مثال: هيونداي"></div>
-<div class="field"><label>الموديل *</label><input name="model" required placeholder="مثال: إلنترا"></div>
+<div class="field"><label>الماركة *</label><input name="brand" list="carBrands" required placeholder="مثال: هيونداي"></div>
+<div class="field"><label>الموديل *</label><input name="model" list="carModels" required placeholder="مثال: إلنترا"></div>
 <div class="field"><label>سنة الصنع</label><input name="year" inputmode="numeric" placeholder="مثال: 2020"></div>
 <div class="field"><label>الحالة</label><select name="condition"><option>مستعملة</option><option>جديدة</option><option>كسر زيرو</option></select></div>
 <div class="field"><label>ناقل الحركة</label><select name="gear"><option>أوتوماتيك</option><option>مانيوال</option></select></div>
 <div class="field"><label>الوقود</label><select name="fuel"><option>بنزين</option><option>ديزل</option><option>غاز</option><option>كهرباء</option><option>هجين</option></select></div>
+<div class="field"><label>نوع الهيكل</label><select name="bodyType"><option>سيدان</option><option>هاتشباك</option><option>إس يو في / كروس أوفر</option><option>بيك أب</option><option>فان / ميكروباص</option><option>كوبيه</option><option>أخرى</option></select></div>
+<div class="field"><label>اللون</label><input name="color" placeholder="مثال: أبيض"></div>
+<div class="field"><label>سعة المحرك</label><input name="engine" placeholder="مثال: 1600 سي سي"></div>
+<div class="field"><label>انتهاء الرخصة</label><input name="license" placeholder="مثال: 2027"></div>
+<div class="field"><label>الملكية</label><select name="ownership"><option>مالك أول</option><option>مالك ثان</option><option>أكثر من مالك</option><option>معرض</option></select></div>
+<div class="field"><label>الدفع</label><select name="payment"><option>كاش</option><option>تقسيط</option><option>كاش أو تقسيط</option><option>بدل</option></select></div>
 <div class="field"><label>العداد (كم)</label><input name="mileage" inputmode="numeric" placeholder="مثال: 80000"></div>
 <div class="field"><label>السعر (اختياري)</label><input name="price" inputmode="numeric" placeholder="بالجنيه"></div>
 <div class="field"><label>الحي / المنطقة *</label><select name="area" class="area-select" required></select></div>
@@ -2908,7 +2914,7 @@ if(typeof dbReady!=="undefined"&&dbReady){
 <div class="field full"><label>وصف إضافي</label><textarea name="description" rows="3" placeholder="الحالة العامة، الصيانة، سبب البيع..."></textarea></div>
 <button class="btn" type="submit">✅ انشر إعلان السيارة الآن</button>
 <button class="btn-ghost" type="button" onclick="closeModal('carModal')">❌ إلغاء</button>
-</form>
+</form><datalist id="carBrands"><option value="هيونداي"><option value="كيا"><option value="تويوتا"><option value="نيسان"><option value="شيفروليه"><option value="رينو"><option value="بيجو"><option value="فيات"><option value="سكودا"><option value="فولكس فاجن"><option value="مرسيدس"><option value="بي إم دبليو"><option value="أودي"><option value="هوندا"><option value="ميتسوبيشي"><option value="سوزوكي"><option value="إم جي"><option value="شيري"><option value="جيلي"><option value="بي واي دي"><option value="أوبل"><option value="فورد"><option value="جيب"><option value="لاند روفر"><option value="إيسوزو"></datalist><datalist id="carModels"><option value="إلنترا"><option value="أكسنت"><option value="توسان"><option value="سيراتو"><option value="ريو"><option value="سبورتاج"><option value="كورولا"><option value="يارس"><option value="صني"><option value="سنترا"><option value="أوبترا"><option value="أفيو"><option value="لوجان"><option value="داستر"><option value="301"><option value="تيبو"><option value="أوكتافيا"><option value="جولف"><option value="باسات"><option value="لينا"><option value="فيرنا"><option value="لانسر"><option value="أتراج"><option value="ZS"><option value="تيجو"><option value="أريزو"><option value="إمبريال"><option value="سويفت"><option value="فيتارا"></datalist>
 <p id="carMsg" style="color:#0f766e;font-weight:700"></p>
 </div></div>
 <script>
@@ -2962,7 +2968,7 @@ if(typeof dbReady!=="undefined"&&dbReady){
     document.getElementById('carsEmpty').style.display=arr.length?'none':'block';
     arr.forEach(function(a){
       var d=document.createElement('div'); d.className='service'; d.setAttribute('data-icon','🚗');
-      var specs=[a.year?'📅 '+a.year:'',a.condition||'',a.gear?'⚙️ '+a.gear:'',a.fuel?'⛽ '+a.fuel:'',a.mileage?'🛣️ '+a.mileage+' كم':'',a.area?'📍 '+a.area:''].filter(Boolean).map(function(x){return '<span>'+escHtml(x)+'</span>';}).join('');
+      var specs=[a.year?'📅 '+a.year:'',a.condition||'',a.gear?'⚙️ '+a.gear:'',a.fuel?'⛽ '+a.fuel:'',a.mileage?'🛣️ '+a.mileage+' كم':'',a.bodyType||'',a.color?'🎨 '+a.color:'',a.engine?'🔩 '+a.engine:'',a.license?'🪪 رخصة حتى '+a.license:'',a.ownership||'',a.payment?'💳 '+a.payment:'',a.area?'📍 '+a.area:''].filter(Boolean).map(function(x){return '<span>'+escHtml(x)+'</span>';}).join('');
       d.innerHTML=(a.image?"<img class='svc-photo' loading='lazy' src='"+escHtml(a.image)+"' alt='صورة السيارة'>":'')
         +"<div class='svc-head'><div class='svc-logo' style='background:#2563eb'>🚗</div><div><span class='svc-cat' style='background:#2563eb'>سيارات</span>"+needBadge(a)
         +"<h3 class='svc-name'>"+escHtml(((a.brand||'')+' '+(a.model||'')).trim()||'إعلان سيارة')+"</h3></div></div>"
