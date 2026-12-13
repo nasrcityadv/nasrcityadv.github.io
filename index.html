@@ -919,6 +919,7 @@ body .banner-slide.active{opacity:1;visibility:visible;transform:scale(1);z-inde
 body .banner-slide picture,body .banner-slide .banner-img{width:100%;height:100%;display:block}
 body .banner-landmark .banner-img{object-fit:contain;background:#fff8e7}
 body .banner-ad-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body .banner-board-actions{position:absolute;z-index:3;bottom:18px;inset-inline-start:22px}
 body .banner-shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(16,36,62,.92) 0%,rgba(16,36,62,.78) 46%,rgba(16,36,62,.18) 78%,rgba(16,36,62,.05))}
 body .banner-content{position:absolute;z-index:2;inset-inline-start:clamp(18px,5vw,64px);top:50%;transform:translateY(-50%);width:min(620px,78%);color:#fff;text-align:right}
 body .banner-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--nc-orange),#ea580c);color:#fff;font-weight:900;border-radius:999px;padding:6px 16px;box-shadow:0 6px 16px rgba(0,0,0,.28);font-size:clamp(14px,2vw,18px)}
@@ -2135,7 +2136,7 @@ function bannerSlideHtml(slide,i){
     +(a.area?"<div class='banner-area'>📍 "+escHtml(a.area)+"</div>":"")
     +actions+"</div>";
   if(a.image){
-    return "<div class='banner-slide' data-banner-slide><img class='banner-ad-img' src='"+escHtml(a.image)+"' alt='"+escHtml(a.title||"صورة الإعلان")+"' loading='lazy'><div class='banner-shade'></div>"+content+"</div>";
+    return "<div class='banner-slide' data-banner-slide><img class='banner-ad-img' src='"+escHtml(a.image)+"' alt='"+escHtml(a.title||"صورة الإعلان")+"' loading='lazy'><div class='banner-board-actions'>"+actions+"</div></div>";
   }
   return "<div class='banner-slide banner-text-slide tone-"+(i%5)+"' data-banner-slide><div class='banner-big-icon' aria-hidden='true'>📢</div>"+content+"</div>";
 }
@@ -2150,7 +2151,7 @@ function startBannerAuto(){
   stopBannerAuto();
   if(bannerPaused||bannerSlides.length<2)return;
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  bannerTimer=setInterval(function(){showBannerSlide(bannerIndex+1);},5000);
+  bannerTimer=setInterval(function(){showBannerSlide(bannerIndex+1);},9000);
 }
 function updateBanner(force){
   var adSlides=bannerAdList();
