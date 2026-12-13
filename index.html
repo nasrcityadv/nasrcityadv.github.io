@@ -2461,16 +2461,26 @@ function botAnswer(raw){
 /* الشريط الإخباري يعرض أحدث الخدمات والإعلانات */
 function fillTicker(){
   function byNew(a,b){return new Date(b.createdAt||0)-new Date(a.createdAt||0);}
+  function item(label,name,rest){return '<span style="color:#dc2626;font-weight:900">'+escHtml(label+name)+'</span><span style="color:#1d4ed8;font-weight:800">'+escHtml(rest)+'</span>';}
   var items=[];
   (services||[]).slice().sort(byNew).slice(0,8).forEach(function(s){
-    items.push("🆕 خدمة جديدة: "+s.name+(s.category?" ("+s.category+")":"")+(s.area?" — 📍 "+s.area:"")+(s.address?" — "+s.address:"")+(s.phone?" — 📞 "+s.phone:""));
+    items.push(item("🆕 خدمة جديدة: ",s.name||"",(s.category?" ("+s.category+")":"")+(s.area?" — 📍 "+s.area:"")+(s.address?" — "+s.address:"")+(s.phone?" — 📞 "+s.phone:"")));
   });
-  (ads||[]).slice().sort(byNew).slice(0,5).forEach(function(a){
-    items.push("📢 إعلان جديد: "+(a.title||"")+(a.description?" — "+a.description:"")+(a.phone?" — 📞 "+a.phone:""));
+  (ads||[]).slice().sort(byNew).filter(function(a){return !isFeaturedAd(a);}).slice(0,5).forEach(function(a){
+    items.push(item("📢 إعلان جديد: ",a.title||"",(a.description?" — "+a.description:"")+(a.phone?" — 📞 "+a.phone:"")));
   });
-  var all=items.concat(NEWS);
+  (typeof doctors!=="undefined"?doctors:[]).slice().sort(byNew).slice(0,3).forEach(function(d){
+    items.push(item("🩺 طبيب جديد: ",d.name||""," — "+(d.specialty||"")+" — "+(d.area||"")+(d.phone?" — 📞 "+d.phone:"")));
+  });
+  (inquiries||[]).slice().sort(byNew).slice(0,3).forEach(function(x){
+    items.push(item("❓ استفسار جديد: ",x.title||x.question||x.text||"",(x.phone?" — 📞 "+x.phone:"")));
+  });
+  (jobs||[]).slice().sort(byNew).slice(0,3).forEach(function(x){
+    items.push(item("💼 وظيفة جديدة: ",x.title||x.job||x.text||"",(x.phone?" — 📞 "+x.phone:"")));
+  });
+  NEWS.forEach(function(n){items.push('<span style="color:#1d4ed8;font-weight:800">'+escHtml(n)+'</span>');});
   var el=document.getElementById("tickerMove");
-  if(el)el.textContent="  •  "+all.join("  •  ")+"  •  ";
+  if(el)el.innerHTML="  •  "+items.join("  •  ")+"  •  ";
 }
 fillTicker();
 setInterval(fillTicker,5000);
