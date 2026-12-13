@@ -706,5 +706,35 @@ document.getElementById("adminDoctorForm").addEventListener("submit",function(e)
   }
 })();
 </script>
+
+<div class="card" id="carsAdminCard" style="display:none">
+<h2>🚗 إعلانات السيارات</h2>
+<div id="carsAdminList">جار التحميل...</div>
+</div>
+<script>
+(function(){
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function start(){
+    if(typeof db==='undefined'||!db||typeof dbReady==='undefined'||!dbReady){setTimeout(start,800);return;}
+    var card=document.getElementById('carsAdminCard');
+    // إظهار البطاقة مع بقية اللوحة بعد الدخول: نلحقها بآخر محتوى ظاهر
+    var main=document.querySelector('main')||document.body; main.appendChild(card); card.style.display='block';
+    db.ref('cars').on('value',function(snap){
+      var v=snap.val()||{}, keys=Object.keys(v).reverse(), list=document.getElementById('carsAdminList');
+      if(!keys.length){list.innerHTML='لا توجد إعلانات سيارات منشورة حاليا.';return;}
+      list.innerHTML=keys.map(function(k){var a=v[k];
+        return '<div style="border:2px solid #bfdbfe;border-radius:16px;padding:12px;margin:10px 0;background:#eff6ff">'
+        +(a.image?'<img src="'+esc(a.image)+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px">':'')
+        +'<b style="color:#b91c1c">'+esc(((a.brand||'')+' '+(a.model||'')).trim())+'</b> '
+        +(a.needType?'<span style="background:'+(a.needType==='مطلوب'?'#f59e0b':'#22c55e')+';color:#fff;border-radius:999px;padding:2px 12px;font-weight:900">'+esc(a.needType)+'</span>':'')
+        +'<div>'+esc([a.year,a.condition,a.gear,a.fuel,a.mileage?a.mileage+' كم':'',a.price?a.price+' جنيه':'',a.area,a.phone].filter(Boolean).join(' — '))+'</div>'
+        +(a.description?'<div>'+esc(a.description)+'</div>':'')
+        +'<button onclick="if(confirm(\'حذف إعلان السيارة هذا؟\'))db.ref(\'cars/'+k+'\').remove()">🗑️ حذف</button></div>';
+      }).join('');
+    });
+  }
+  start();
+})();
+</script>
 </body>
 </html>
