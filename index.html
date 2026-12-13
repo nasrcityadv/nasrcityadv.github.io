@@ -1734,7 +1734,7 @@ function fillAreas(){document.querySelectorAll("select.area-select").forEach(fun
 function onAreaFilter(){activeArea=document.getElementById("areaFilter").value; render(); if(typeof renderDoctors==="function")renderDoctors(); updateUrl();}
 function areaBadge(x){return x&&x.area?"<div class='svc-meta'>📍 الحي / المنطقة: "+escHtml(x.area)+"</div>":"";}
 function videoSoon(){alert("الفيديو التعليمي لمدينة نصر قيد الإنتاج، وسيظهر هنا قريبا. في الوقت الحالي اضغط زر «أضف خدمة» أو «أضف إعلانك» واملأ النموذج، واختر الحي أو المنطقة، وسيظهر فورا.");}
-var DEFAULT_NEWS=["منصة مدينة نصر — كل خدمات وإعلانات مدينة نصر في مكان واحد","الإضافة مجانية لكل أهل مدينة نصر","عندك محل أو صنعة؟ أضف خدمتك واختر حيك وستظهر فورا في الدليل"];
+var DEFAULT_NEWS=["❤️ تنبيه: كلما زاد عدد المعجبين بخدمتك أو إعلانك كلما ظهر في بداية الصفحة","منصة مدينة نصر — كل خدمات وإعلانات مدينة نصر في مكان واحد","الإضافة مجانية لكل أهل مدينة نصر","عندك محل أو صنعة؟ أضف خدمتك واختر حيك وستظهر فورا في الدليل"];
 var NEWS=DEFAULT_NEWS.slice();
 var activeCat="الكل";
 var services=[], ads=[], jobs=[], lost=[], inquiries=[];
