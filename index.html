@@ -1931,8 +1931,8 @@ function render(){
   });
   var stEl=document.getElementById("statServices"); if(stEl) stEl.textContent=services.length;
   var adsEl=document.getElementById("ads"); adsEl.innerHTML="";
-  document.getElementById("adsEmpty").style.display = ads.length ? "none" : "block";
-  ads.filter(function(a){return activeArea==="الكل"||a.area===activeArea;}).forEach(function(a){
+  document.getElementById("adsEmpty").style.display = ads.filter(function(a){return !isFeaturedAd(a);}).length ? "none" : "block";
+  ads.filter(function(a){return !isFeaturedAd(a)&&(activeArea==="الكل"||a.area===activeArea);}).forEach(function(a){
     var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon","📢");
     var aimg=a.image ? "<img class='svc-photo' loading='lazy' decoding='async' src='"+escHtml(a.image)+"' alt='صورة الإعلان'>" : "";
     d.innerHTML=aimg
@@ -2142,7 +2142,7 @@ function bannerSlideHtml(slide,i){
     +(a.area?"<div class='banner-area'>📍 "+escHtml(a.area)+"</div>":"")
     +actions+"</div>";
   if(a.image){
-    return "<div class='banner-slide' data-banner-slide><img class='banner-ad-img' src='"+escHtml(a.image)+"' alt='"+escHtml(a.title||"صورة الإعلان")+"' loading='lazy'><div class='banner-board-actions'>"+actions+"</div></div>";
+    return "<div class='banner-slide' data-banner-slide><img class='banner-ad-img' src='"+escHtml(a.image)+"' alt='"+escHtml(a.title||"صورة الإعلان")+"' loading='lazy'></div>";
   }
   return "<div class='banner-slide banner-text-slide tone-"+(i%5)+"' data-banner-slide><div class='banner-big-icon' aria-hidden='true'>📢</div>"+content+"</div>";
 }
