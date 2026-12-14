@@ -792,5 +792,63 @@ document.getElementById("adminDoctorForm").addEventListener("submit",function(e)
   start();
 })();
 </script>
+<!-- ===== أزرار تكبير وتصغير وإغلاق — 2026-12-14 (طبقة أخيرة مستقلة) ===== -->
+<style id="zoom-tools-2026-12-14-style">
+#zoom-tools-2026-12-14{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:20px;background:rgba(240,253,244,.94);border:2px solid #86efac;box-shadow:0 10px 26px rgba(20,83,45,.28);font-family:'ae_AlMateen','Cairo',sans-serif;zoom:calc(1/var(--zt-scale,1))}
+#zoom-tools-2026-12-14 button{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;min-width:92px !important;min-height:48px !important;margin:0 !important;padding:8px 14px !important;border-radius:999px !important;border:2px solid #22c55e !important;background:#bbf7d0 !important;background-image:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;box-shadow:0 4px 0 #22c55e,0 8px 16px rgba(34,197,94,.30) !important;font-family:'ae_AlMateen','Cairo',sans-serif !important;font-size:16px !important;font-weight:900 !important;line-height:1.4 !important;cursor:pointer;transform:none !important;transition:background .15s,box-shadow .15s,opacity .15s}
+#zoom-tools-2026-12-14 button:hover{background-image:linear-gradient(180deg,#bbf7d0,#4ade80) !important}
+#zoom-tools-2026-12-14 button:active{box-shadow:0 1px 0 #22c55e !important}
+#zoom-tools-2026-12-14 button:focus-visible{outline:3px solid #14532d !important;outline-offset:2px}
+#zoom-tools-2026-12-14 button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none !important}
+#zoom-tools-2026-12-14 .zt-sym{font-size:20px;line-height:1;font-weight:900}
+#zoom-tools-2026-12-14 #zt-close{border-color:#fca5a5 !important;background:#fef2f2 !important;background-image:linear-gradient(180deg,#fff,#fee2e2) !important;color:#b91c1c !important;box-shadow:0 4px 0 #f87171,0 8px 16px rgba(185,28,28,.18) !important}
+#zoom-tools-2026-12-14 #zt-close:hover{background-image:linear-gradient(180deg,#fee2e2,#fecaca) !important}
+body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c55e}
+.zt-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:640px){
+  #zoom-tools-2026-12-14{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #zoom-tools-2026-12-14 button{min-width:88px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  #zoom-tools-2026-12-14,#zoom-tools-2026-12-14 button{transition:none !important;animation:none !important}
+}
+@media print{#zoom-tools-2026-12-14{display:none !important}}
+</style>
+<div id="zoom-tools-2026-12-14" role="toolbar" aria-label="أدوات حجم خط الصفحة">
+  <button type="button" id="zt-in" aria-label="تكبير خط الصفحة" title="تكبير خط الصفحة"><span class="zt-sym" aria-hidden="true">+</span>تكبير</button>
+  <button type="button" id="zt-out" aria-label="تصغير خط الصفحة" title="تصغير خط الصفحة"><span class="zt-sym" aria-hidden="true">−</span>تصغير</button>
+  <button type="button" id="zt-close" aria-label="إغلاق شريط التكبير والتصغير" title="إغلاق شريط التكبير والتصغير"><span class="zt-sym" aria-hidden="true">×</span>إغلاق</button>
+  <span class="zt-sr-only" id="zt-status" role="status" aria-live="polite"></span>
+</div>
+<script id="zoom-tools-2026-12-14-script">
+(function(){
+  var KEY='nasr-city-zoom-percent', MIN=80, MAX=140, STEP=10, percent=100;
+  var bar=document.getElementById('zoom-tools-2026-12-14');
+  var btnIn=document.getElementById('zt-in'), btnOut=document.getElementById('zt-out'),
+      btnClose=document.getElementById('zt-close'), status=document.getElementById('zt-status');
+  if(!bar||!btnIn||!btnOut||!btnClose)return;
+  function clamp(p){p=Math.round(p/STEP)*STEP;return Math.min(MAX,Math.max(MIN,p));}
+  function apply(save){
+    percent=clamp(percent);
+    var scale=percent/100;
+    document.documentElement.style.setProperty('--zt-scale',String(scale));
+    if('zoom' in document.body.style){document.body.style.zoom=String(scale);}
+    else{document.body.style.fontSize=percent+'%';}
+    btnIn.disabled=percent>=MAX;
+    btnOut.disabled=percent<=MIN;
+    if(status)status.textContent='حجم خط الصفحة '+percent+'٪';
+    if(save){try{localStorage.setItem(KEY,String(percent));}catch(e){}}
+  }
+  try{
+    var saved=parseInt(localStorage.getItem(KEY),10);
+    if(!isNaN(saved))percent=saved;
+  }catch(e){}
+  apply(false);
+  btnIn.addEventListener('click',function(){percent+=STEP;apply(true);});
+  btnOut.addEventListener('click',function(){percent-=STEP;apply(true);});
+  btnClose.addEventListener('click',function(){bar.style.display='none';});
+})();
+</script>
+<!-- ===== نهاية أزرار تكبير وتصغير وإغلاق ===== -->
 </body>
 </html>
