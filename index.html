@@ -3232,5 +3232,47 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
 })();
 </script>
 <!-- ===== نهاية أزرار تكبير وتصغير وإغلاق ===== -->
+<script>
+(function(){
+ var LIMIT=6, expanded={};
+ var IDS=['list','ads','doctorsList','carsList','jobList','lostList','inqList'];
+ function searching(){
+  var q=document.getElementById('q'); if(q&&q.value.trim())return true;
+  var d=document.getElementById('docSearch'); if(d&&d.value.trim())return true;
+  var s=document.getElementById('docSpecFilter'); if(s&&s.value)return true;
+  var a=document.getElementById('docAreaFilter'); if(a&&a.value)return true;
+  if(window.activeCat&&window.activeCat!=='الكل')return true;
+  return false;
+ }
+ function cards(box){
+  var c=box.querySelectorAll(':scope .service,:scope .ad-card,:scope .doc-card,:scope .car-card,:scope .simple-card');
+  if(c.length)return Array.prototype.slice.call(c);
+  return Array.prototype.slice.call(box.children).filter(function(e){return !e.classList.contains('show-more-btn')&&!e.classList.contains('empty')});
+ }
+ function apply(){
+  IDS.forEach(function(id){
+   var box=document.getElementById(id); if(!box)return;
+   var cs=cards(box), btn=box.querySelector(':scope > .show-more-btn');
+   var showAll=expanded[id]||searching();
+   cs.forEach(function(c,i){c.style.display=(!showAll&&i>=LIMIT)?'none':'';});
+   box.querySelectorAll('h3').forEach(function(h){
+    var g=h.nextElementSibling, vis=g&&Array.prototype.slice.call(g.querySelectorAll('.doc-card')).some(function(c){return c.style.display!=='none'});
+    h.style.display=vis?'':'none'; if(g)g.style.display=vis?'':'none';
+   });
+   if(cs.length>LIMIT&&!searching()){
+    if(!btn){btn=document.createElement('button');btn.className='btn show-more-btn';btn.style.cssText='display:block;margin:14px auto;min-width:220px';
+     btn.onclick=function(){expanded[id]=!expanded[id];apply();};
+     box.appendChild(btn);}
+    btn.textContent=expanded[id]?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+cs.length+')';
+    btn.style.display='block';
+   } else if(btn) btn.style.display='none';
+  });
+ }
+ var t; function later(){clearTimeout(t);t=setTimeout(apply,120);}
+ IDS.forEach(function(id){var b=document.getElementById(id); if(b)new MutationObserver(later).observe(b,{childList:true,subtree:true});});
+ document.addEventListener('input',later); document.addEventListener('change',later); document.addEventListener('click',later);
+ setInterval(apply,2500); later();
+})();
+</script>
 </body>
 </html>
