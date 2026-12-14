@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>منصة خدمات وإعلانات مدينة نصر | Nasr City</title>
 <meta name="keywords" content="مدينة نصر,خدمات مدينة نصر,إعلانات مدينة نصر,وظائف,عقارات,سيارات,أطباء">
 <meta name="robots" content="index,follow">
@@ -1291,6 +1291,182 @@ body #prayer .prayer-item:nth-child(6){background:linear-gradient(135deg,#ddd6fe
 body .service .svc-actions,body .doc-card .svc-actions{background:linear-gradient(135deg,#fff7cc,#fde68a) !important;border:2px groove #fff !important;outline:1px solid #f59e0b !important;border-radius:999px !important;padding:7px 10px !important;margin-top:8px !important;box-shadow:inset 0 2px 6px rgba(0,0,0,.12) !important;display:flex !important;flex-wrap:nowrap !important;gap:8px !important}
 body .service .print-action{margin-top:6px !important}
 body .service .svc-actions a,body .service .svc-actions button,body .doc-card .svc-actions a,body .doc-card .svc-actions button{flex:1 1 0 !important;background:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;border-radius:999px !important;box-shadow:0 4px 0 #22c55e !important;font-weight:800 !important;white-space:nowrap !important}
+</style>
+<style>
+/* ===== إصلاح التجاوب الكامل — 2026-12-14 (طبقة أخيرة، CSS فقط) =====
+   كمبيوتر 1024+ / تابلت 641-1023 / هاتف 360-640. لا تغيير في JS أو المعرفات.
+   محفوظ: مواقيت الصلاة، صورة واحدة، شريطا أزرار الخدمة البيضاويان المنفصلان،
+   البانر المتحرك، السيارات، الأزرار الخضراء الخفيفة، ae-almateen، RTL. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip !important;max-width:100%}
+body{min-width:0}
+img,video,iframe,table{max-width:100%}
+img{height:auto}
+p,li,h1,h2,h3,.svc-meta,.svc-name,.doc-card,.service,.card{overflow-wrap:break-word}
+input,select,textarea,button{max-width:100%;min-width:0}
+.wrap,.top-in,.top-frame,.banner-wrap{width:100%}
+.card,.service,.doc-card,.note{min-width:0}
+button,.btn,.btn2,.btn-ghost,.chip,.cta a{min-height:44px}
+body .banner-dot{min-height:20px !important;width:20px !important;height:20px !important}
+body .banner-dot.active{width:38px !important}
+body .frame-btn,body .title-admin{min-height:44px !important}
+body .svc-actions{flex-wrap:wrap !important}
+body .service .svc-actions a,body .service .svc-actions button{flex:1 1 28% !important;min-width:0 !important;min-height:48px !important;white-space:normal !important;font-size:13.5px !important;line-height:1.35 !important;padding:8px 6px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}
+body .doc-card .svc-actions a,body .doc-card .svc-actions button{flex:1 1 42% !important;min-width:0 !important;min-height:48px !important;white-space:normal !important;font-size:13.5px !important;line-height:1.35 !important;padding:8px 6px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}
+#tools>div[style]{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)) !important}
+.price-note{white-space:normal !important}
+.modal{padding:12px !important}
+body .modal .box{width:100% !important;max-width:760px !important;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.need-choice{flex-wrap:wrap !important}
+.need-choice label{flex:1 1 42% !important;min-height:52px}
+.method-choice label{flex:1 1 42% !important;min-width:0 !important;min-height:52px;display:flex;align-items:center;justify-content:center}
+input[type=file]{min-height:48px}
+#calcKeys button{min-height:48px !important;font-size:17px !important}
+#bigClock{font-size:clamp(28px,8vw,40px) !important}
+
+/* --- كمبيوتر صغير 1024-1279: التنقل 5+5 بدل 10 مضغوطة، ولا تداخل لإطار الحكمة --- */
+@media(min-width:1024px) and (max-width:1279px){
+  body{padding-left:0 !important}
+  body #wisdomFrame{position:relative !important;left:auto !important;top:auto !important;width:auto !important;max-width:640px !important;margin:18px auto !important}
+  body .top-frame .frame-row-a,body .top-frame .frame-row-b{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  body .top-frame .frame-btn{font-size:13.5px !important;min-height:48px !important;white-space:normal !important}
+}
+@media(min-width:1280px) and (max-width:1599px){
+  body{padding-left:0 !important}
+  body #wisdomFrame{position:relative !important;left:auto !important;top:auto !important;width:auto !important;max-width:640px !important;margin:18px auto !important}
+  body .top-frame .frame-btn{font-size:13px !important;min-height:48px !important;white-space:normal !important}
+}
+@media(min-width:1024px){
+  #list,#ads,#carsList,#doctorsList .doc-grid{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr)) !important;gap:16px !important}
+}
+
+/* --- تابلت وهاتف: الترويسة الضخمة لا تلتصق وتغطي الشاشة --- */
+@media(max-width:1023px){
+  body .topbar{position:static !important}
+  section,.card{scroll-margin-top:12px !important}
+  body .top-frame .frame-row-a,body .top-frame .frame-row-b{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  body .top-frame .frame-btn{font-size:13.5px !important;min-height:50px !important;white-space:normal !important;padding:7px 4px !important}
+  #list,#ads,#carsList,#doctorsList .doc-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px !important}
+  #cats{grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:10px !important}
+  .share-row.under-search{flex-wrap:wrap !important}
+  .share-row.under-search button,.share-row.under-search a{flex:1 1 30% !important;min-height:48px !important;font-size:13.5px !important;white-space:normal !important}
+  .stats{flex-wrap:wrap !important}
+  .stats div{flex:1 1 21% !important;white-space:normal !important;min-height:52px}
+  #add .btn,#add .btn2,#add .btn-ghost{width:calc(50% - 6px);min-height:52px;margin:4px 2px;justify-content:center;text-align:center;white-space:normal}
+  body .banner{min-height:360px}
+  body .banner-content{width:76%}
+  .footer-links{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  .footer-links a{min-height:44px !important;font-size:12.5px !important;white-space:normal !important}
+  #tools>div[style]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+
+/* --- هاتف 640 فأقل (يشمل 360-430) --- */
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding-inline:10px !important}
+  body .card{padding:18px 14px !important;border-radius:20px !important}
+  body .card h2{font-size:clamp(21px,6vw,26px) !important}
+  body .card p{font-size:16px}
+  header{padding:20px 12px 24px !important}
+  body .hero h1{font-size:clamp(26px,7.6vw,34px) !important;line-height:1.45}
+  body #heroSubtitle{font-size:16.5px;line-height:1.85}
+  .ticker-label{padding:8px 10px;font-size:13px}
+  body .top-in{padding:10px 8px !important}
+  body .top-in .top-frame{width:100% !important;margin-inline:0 !important;padding:10px 8px !important;border-radius:28px !important}
+  body .top-frame .frame-row-a,body .top-frame .frame-row-b{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important}
+  body .top-frame .frame-btn{font-size:13px !important;min-height:50px !important;padding:6px 3px !important;line-height:1.3 !important}
+  body .top-frame .frame-btn-icon{display:none !important}
+  body .top-in .title-clock,body .top-in .title-admin{min-height:44px !important;font-size:12.5px !important;padding:6px 9px !important}
+  body .site-slogan{font-size:12px !important}
+  .search-row{flex-wrap:nowrap !important;gap:8px !important}
+  .search-row input{flex:1 1 auto !important;min-width:0 !important;min-height:52px;font-size:16px !important}
+  .search-row .btn{flex:0 0 auto !important;min-height:52px !important;white-space:nowrap;padding-inline:16px !important}
+  body .area-row label{flex:1 1 100%;font-size:15px}
+  body .area-row select#areaFilter{flex:1 1 100% !important;min-height:52px;font-size:16px !important}
+  #doctors select{flex:1 1 100% !important;min-height:52px;font-size:16px !important}
+  .share-row.under-search{gap:8px !important}
+  .share-row.under-search button,.share-row.under-search a{flex:1 1 44% !important;font-size:13.5px !important;padding:8px 6px !important}
+  .stats div{flex:1 1 44% !important;padding:10px 6px !important}
+  .stats b{font-size:19px !important}
+  .stats span{font-size:13.5px !important}
+  #add .btn,#add .btn2,#add .btn-ghost{width:100%;margin:5px 0;font-size:15px !important}
+  .cats-actions{flex-wrap:wrap !important;gap:8px !important}
+  .cats-actions .btn{flex:1 1 44% !important;min-height:50px !important;font-size:13.5px !important;white-space:normal !important;padding:8px 6px !important}
+  .cats-actions .btn:first-child{flex-basis:100% !important}
+  #cats{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  .cat-btn{min-height:100px !important;font-size:13px !important;padding:10px 4px !important}
+  .cat-icon{width:48px !important;height:48px !important;font-size:24px !important}
+  #list,#ads,#carsList,#doctorsList .doc-grid{grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
+  body .service .svc-photo{height:auto !important;aspect-ratio:16/10}
+  .svc-logo{flex-basis:54px !important;width:54px !important;height:54px !important;font-size:28px !important}
+  .svc-name{font-size:19px !important}
+  body #prayer{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  body #prayer .prayer-item{min-height:56px;font-size:16px !important;padding:10px 6px !important;white-space:normal !important;flex-wrap:wrap}
+  body #prayer .prayer-icon{font-size:20px !important}
+  body #prayer .prayer-time{font-size:18px !important}
+  .emerg{gap:8px !important}
+  .emerg a{min-height:66px;display:flex !important;flex-direction:column;align-items:center;justify-content:center;font-size:20px !important;padding:10px 4px !important}
+  .emerg small{font-size:12.5px !important}
+  body .banner-wrap{width:calc(100% - 16px) !important;margin-top:14px}
+  body .banner-head h2{font-size:21px}
+  body .banner{aspect-ratio:auto !important;min-height:400px;border-radius:22px}
+  body .banner-content{width:calc(100% - 28px) !important;inset-inline-start:14px !important;padding-bottom:58px}
+  body .banner-content h3{font-size:clamp(22px,6.6vw,29px) !important}
+  body .banner-content p{font-size:14.5px;line-height:1.7;-webkit-line-clamp:3}
+  body .banner-badge{font-size:13.5px;padding:5px 12px}
+  body .banner-area{font-size:14.5px}
+  body .banner-actions{gap:8px}
+  body .banner-actions a,body .banner-actions button{flex:1 1 42%;min-height:48px !important;font-size:14.5px !important;padding:9px 10px !important;text-align:center}
+  body .banner-board-actions{bottom:64px !important;inset-inline-start:14px !important}
+  body .banner-arrow{top:auto !important;bottom:12px;transform:none !important;width:44px !important;height:44px !important;min-height:44px !important}
+  body .banner-arrow:hover{transform:scale(1.05) !important}
+  body .banner-prev{inset-inline-start:12px !important}
+  body .banner-next{inset-inline-end:12px !important}
+  body .banner-dots{bottom:22px}
+  #tools>div[style]{grid-template-columns:minmax(0,1fr) !important}
+  .info-table{font-size:14px !important}
+  .info-table th,.info-table td{white-space:normal !important;padding:7px 8px !important}
+  .info-table td:last-child{white-space:normal !important}
+  .currency-table th:first-child,.currency-table td:first-child{white-space:normal !important}
+  .currency-table th:last-child,.currency-table td:last-child{white-space:normal !important}
+  body .modal .box{padding:16px 14px !important;border-radius:20px !important}
+  .modal form,.pretty-form{grid-template-columns:minmax(0,1fr) !important}
+  input,select,textarea{font-size:16px !important;min-height:48px}
+  textarea{min-height:96px}
+  input[type=checkbox],input[type=radio]{min-height:0}
+  .comment-form .btn{width:100%;min-height:52px}
+  .cta a{width:100%;min-height:52px;display:inline-flex !important;align-items:center;justify-content:center;text-align:center}
+  .share-grid a,.share-grid button{min-height:74px;font-size:14px !important}
+  #wisdomFrame{width:100% !important;max-width:100% !important;margin:14px auto !important;padding:20px 14px 16px !important}
+  #wisdomClose{min-width:44px;min-height:44px}
+  #botPanel{width:min(380px,calc(100vw - 24px)) !important;left:12px !important;bottom:96px !important;max-height:calc(100dvh - 120px) !important}
+  #botBtn{left:12px !important;bottom:12px !important;padding:8px 12px !important}
+  #botBtn .bot-face{font-size:34px !important}
+  #toTop{width:52px;height:52px;bottom:12px}
+  .footer-links{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  .footer-links a{min-height:48px !important;font-size:12.5px !important;padding:8px 4px !important}
+  footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  body footer .credit-services{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px !important}
+  body footer .credit-services span{white-space:normal !important;font-size:12.5px !important;min-height:44px;display:flex !important;align-items:center;justify-content:center;padding:7px 5px !important}
+  .credit-actions{flex-wrap:wrap !important;justify-content:center}
+  .credit-actions a{min-height:48px;display:inline-flex !important;align-items:center;justify-content:center}
+  .credit-address{font-size:14px !important;overflow-wrap:break-word}
+}
+
+/* --- هاتف صغير 400 فأقل --- */
+@media(max-width:400px){
+  body .top-frame .frame-btn{font-size:12.5px !important;min-height:48px !important}
+  .cat-btn{min-height:94px !important;font-size:12.5px !important}
+  .cat-icon{width:44px !important;height:44px !important;font-size:22px !important}
+  body .banner{min-height:380px}
+  .share-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  .share-grid a,.share-grid button{font-size:13px !important;padding:12px 3px !important}
+}
+@media(max-width:380px){
+  .search-row{flex-wrap:wrap !important}
+  .search-row input,.search-row .btn{flex:1 1 100% !important;width:100%}
+}
 </style>
 </head>
 <body>

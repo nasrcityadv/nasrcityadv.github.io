@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>لوحة تحكم المدير | منصة مدينة نصر</title>
 <link rel="icon" href="nasr-city-favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="nasr-city-favicon.png">
@@ -45,6 +45,62 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #22c55e,0 6px 12px rg
 .stats div{background:#bbf7d0;border-radius:16px;padding:10px 16px;color:#14532d;font-weight:700}
 a{color:#33584e;font-weight:700}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===== إصلاح تجاوب لوحة التحكم — 2026-12-14 (CSS فقط، بلا لمس JS) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip !important;max-width:100%}
+body{min-width:0}
+img,video,iframe,table{max-width:100%}
+img{height:auto}
+p,li,h1,h2,h3,.item,.card,.note{overflow-wrap:break-word}
+input,select,textarea,button{max-width:100%;min-width:0}
+.wrap{width:100%}
+.card,.item{min-width:0}
+button{min-height:48px;padding:10px 16px}
+input,select,textarea{font-size:16px;min-height:52px}
+textarea{min-height:96px}
+input[type=checkbox],input[type=radio]{min-height:0}
+input[type=color]{min-height:52px}
+input[type=file]{min-height:52px;padding:9px}
+input[type=file]::file-selector-button{min-height:44px}
+.preview{width:100%;height:auto;object-fit:contain}
+pre{max-width:100%;overflow:auto;font-size:13px}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.featured-check{flex-wrap:wrap}
+.stats div{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+.item button{margin:4px 2px}
+@media(max-width:1023px){
+  .wrap{padding:14px 12px}
+  .stats div{flex:1 1 30%}
+}
+@media(max-width:640px){
+  header{padding:18px 14px}
+  .admin-brand{flex-direction:column;align-items:center;text-align:center;gap:8px}
+  .admin-logo{width:78px}
+  h1{font-size:clamp(22px,6.4vw,29px);line-height:1.5;text-align:center}
+  h2{font-size:clamp(19px,5.6vw,24px);line-height:1.55}
+  .admin-slogan{text-align:center}
+  header p{text-align:center}
+  .wrap{padding:10px}
+  .card{padding:16px 14px;border-radius:18px;margin:12px 0}
+  .grid2{grid-template-columns:minmax(0,1fr) !important;gap:4px}
+  .stats{gap:8px}
+  .stats div{flex:1 1 44%;padding:10px 8px}
+  button{font-size:15px;white-space:normal;text-align:center}
+  #loginCard button{width:100%;margin:6px 0}
+  .card>button,form>button{margin:5px 2px}
+  .item{padding:13px 11px}
+  .item img{width:100%;max-width:100%;max-height:220px;object-fit:cover}
+  .item button{min-width:calc(50% - 8px)}
+  .featured-check{align-items:flex-start}
+  footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(max-width:400px){
+  .item button{width:100%;margin:4px 0}
+  .card>button,form>button{width:100%;margin:5px 0}
+}
 </style>
 </head>
 <body>
