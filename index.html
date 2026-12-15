@@ -1698,6 +1698,8 @@ body .service .print-action,body .doc-card .print-action{margin-top:-18px !impor
 <div class="empty" id="doctorsEmpty">مفيش أطباء منشورين حاليا في هذا الاختيار — أضف أول طبيب وسيظهر فورا مرتبا بحسب تخصصه.<br><br><button class="btn" onclick="openModal('doctorModal')">🩺 أضف طبيبا الآن</button></div>
 </div>
 
+<div id="directoriesRoot"></div>
+
 <section class="card" id="cars-section">
 <h2>🚗 إعلانات السيارات</h2>
 <p style="text-align:center;font-weight:700">عندك سيارة للبيع أو بتدور على سيارة؟ انشر إعلانك مجانا وسيظهر فورا.</p>
@@ -3431,5 +3433,108 @@ setInterval(function(){
  setTimeout(ready,600);
 })();
 </script>
+<script src="directories.js"></script>
+<!-- ===== أدلة متخصصة بآليات بحث مثل دليل الأطباء ===== -->
+<style>
+.dir-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dir-nav a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#ecfdf5;border:2px solid #0f766e;color:#134e4a;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 2px 0 rgba(15,118,110,.35)}
+.dir-nav a:hover{background:#d1fae5}
+.dir-sec{scroll-margin-top:90px}
+.dir-controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.dir-controls input[type=search]{flex:2 1 240px}
+.dir-controls select{flex:1 1 180px;max-width:100%;background:#dbeafe;border:3px solid #0d9488;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:700;color:#134e4a;font-family:inherit;min-height:52px}
+.dir-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start;margin:8px 0}
+.dir-count{font-weight:900;color:#b91c1c;font-size:17px}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+@media(max-width:640px){.dir-grid{grid-template-columns:1fr}.dir-controls select,.dir-controls input[type=search]{flex:1 1 100%}}
+.dir-card{position:relative;overflow:hidden;border:2px solid rgba(192,57,43,.4);border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(15,118,110,.14);line-height:1.8;background:linear-gradient(135deg,#f0fdfa,#ffffff 78%)}
+body.dark .dir-card{background:#243040}
+body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
+.dir-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dir-actions .btn{width:auto}
+.dir-empty{padding:14px;text-align:center;font-weight:700}
+</style>
+<script>
+(function(){
+ var DATA=window.DIRECTORIES||[];
+ var root=document.getElementById('directoriesRoot'); if(!root||!DATA.length)return;
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function norm(s){return String(s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim();}
+ function waNum(p){var n=String(p||'').replace(/\D/g,'');if(n.indexOf('20')===0)return n;if(n.indexOf('0')===0)return '2'+n;return n;}
+ var state={};
+ DATA.forEach(function(sec){state[sec.id]={q:'',type:'',area:'',limit:6,all:false};});
+ function typesOf(sec){var t={};sec.items.forEach(function(x){if(x.type)t[x.type]=(t[x.type]||0)+1;});return Object.keys(t).sort(function(a,b){return t[b]-t[a];});}
+ function areasOf(sec){var t={};sec.items.forEach(function(x){if(x.area)t[x.area]=(t[x.area]||0)+1;});return Object.keys(t).sort(function(a,b){return t[b]-t[a];});}
+ function filtered(sec){
+  var st=state[sec.id],q=norm(st.q);
+  return sec.items.filter(function(x){
+   if(st.type&&x.type!==st.type)return false;
+   if(st.area&&x.area!==st.area)return false;
+   if(q){var hay=norm(x.name+' '+x.type+' '+x.area+' '+(x.address||'')+' '+(x.description||''));if(hay.indexOf(q)===-1)return false;}
+   return true;
+  }).sort(function(a,b){var t=String(a.type||'').localeCompare(String(b.type||''),'ar');return t!==0?t:String(a.name||'').localeCompare(String(b.name||''),'ar');});
+ }
+ function card(sec,x){
+  var wa=x.whatsapp||'';
+  var h='<div class="dir-card" style="border-color:'+sec.color+'66;background:linear-gradient(135deg,'+sec.soft+',#ffffff 78%)">';
+  h+='<div class="svc-head"><div class="svc-logo" style="background:'+sec.color+'">'+sec.icon+'</div><div>';
+  if(x.type)h+='<span class="svc-cat" style="background:'+sec.color+'">'+esc(x.type)+'</span> ';
+  if(x.area)h+='<span class="svc-cat" style="background:#c0392b">'+esc(x.area)+'</span>';
+  h+='<h3 class="svc-name">'+esc(x.name)+'</h3>';
+  if(x.rating)h+='<div class="stars">★ '+esc(x.rating)+(x.reviews?' <small>('+esc(x.reviews)+' تقييم)</small>':'')+'</div>';
+  h+='</div></div>';
+  if(x.address)h+='<div class="svc-meta">📍 العنوان: '+esc(x.address)+'</div>';
+  if(x.hours)h+='<div class="svc-meta">🕐 المواعيد: '+esc(x.hours)+'</div>';
+  if(x.description)h+='<div class="svc-meta">'+esc(x.description)+'</div>';
+  if(x.phone)h+='<div class="svc-meta">📞 الهاتف: <a href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a></div>';
+  h+='<div class="dir-actions">';
+  if(x.phone)h+='<a class="btn" href="tel:'+esc(x.phone)+'">📞 اتصال</a>';
+  if(wa)h+='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+waNum(wa)+'">💬 واتساب</a>';
+  if(x.website)h+='<a class="btn" target="_blank" rel="noopener" href="'+esc(x.website)+'">🌐 الموقع</a>';
+  if(x.lat&&x.lng)h+='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+esc(x.lat)+','+esc(x.lng)+'">🗺️ الخريطة</a>';
+  h+='</div></div>';
+  return h;
+ }
+ function render(sec){
+  var st=state[sec.id],list=filtered(sec);
+  var searching=!!(st.q||st.type||st.area);
+  var limit=st.all?list.length:st.limit;
+  var shown=list.slice(0,limit);
+  var box=document.getElementById('dir-list-'+sec.id);
+  var bar=document.getElementById('dir-bar-'+sec.id);
+  var searchingNow=searching;
+  bar.innerHTML='<span class="dir-count">المعروض '+shown.length+' من '+list.length+'</span>'
+   +(list.length>6&&!st.all?'<button class="btn" type="button" data-dir-all="'+sec.id+'">👁️ إظهار الكل ('+list.length+')</button>':'')
+   +(st.all&&list.length>6?'<button class="btn" type="button" data-dir-less="'+sec.id+'">🙈 إخفاء وإظهار الأحدث فقط</button>':'')
+   +(!st.all&&shown.length<list.length?'<button class="btn" type="button" data-dir-more="'+sec.id+'">إظهار المزيد</button>':'');
+  box.innerHTML=shown.length?shown.map(function(x){return card(sec,x);}).join(''):'<div class="dir-empty">لا توجد نتائج مطابقة في هذا القسم — جرّب كلمة بحث أخرى أو امسح التصفية.</div>';
+  bar.querySelectorAll('[data-dir-all]').forEach(function(b){b.onclick=function(){state[sec.id].all=true;render(sec);};});
+  bar.querySelectorAll('[data-dir-less]').forEach(function(b){b.onclick=function(){var s=state[sec.id];s.all=false;s.limit=(s.q||s.type||s.area)?60:6;render(sec);};});
+  bar.querySelectorAll('[data-dir-more]').forEach(function(b){b.onclick=function(){state[sec.id].limit+=60;render(sec);};});
+ }
+ function build(){
+  var nav='<div class="card" id="directories"><h2>📚 أدلة متخصصة</h2><p>أقسام خاصة مجمعة ومرتبة بالنوع، ولكل قسم بحث بالاسم والنوع والحي مثل دليل الأطباء.</p><div class="dir-nav">'
+   +DATA.map(function(sec){return '<a href="#dir-'+sec.id+'">'+sec.icon+' '+esc(sec.title)+' ('+sec.items.length+')</a>';}).join('')+'</div></div>';
+  var html=nav+DATA.map(function(sec){
+   var types=typesOf(sec),areas=areasOf(sec);
+   return '<div class="card dir-sec" id="dir-'+sec.id+'"><h2>'+sec.icon+' '+esc(sec.title)+' ('+sec.items.length+')</h2>'
+    +(sec.desc?'<p>'+esc(sec.desc)+'</p>':'')
+    +'<div class="dir-controls"><input type="search" id="dir-q-'+sec.id+'" placeholder="ابحث بالاسم أو النوع أو العنوان..." aria-label="بحث '+esc(sec.title)+'">'
+    +'<select id="dir-type-'+sec.id+'" aria-label="تصفية بحسب النوع"><option value="">كل الأنواع</option>'+types.map(function(t){return '<option>'+esc(t)+'</option>';}).join('')+'</select>'
+    +(areas.length>1?'<select id="dir-area-'+sec.id+'" aria-label="تصفية بحسب الحي أو المنطقة"><option value="">كل الأحياء والمناطق</option>'+areas.map(function(a){return '<option>'+esc(a)+'</option>';}).join('')+'</select>':'')
+    +'</div><div class="dir-bar" id="dir-bar-'+sec.id+'"></div><div class="dir-grid" id="dir-list-'+sec.id+'"></div></div>';
+  }).join('');
+  root.innerHTML=html;
+  DATA.forEach(function(sec){
+   var q=document.getElementById('dir-q-'+sec.id),t=document.getElementById('dir-type-'+sec.id),a=document.getElementById('dir-area-'+sec.id);
+   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=a?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area)?60:6;render(sec);}
+   q.addEventListener('input',upd);t.addEventListener('change',upd);if(a)a.addEventListener('change',upd);
+   render(sec);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- ===== نهاية الأدلة المتخصصة ===== -->
 </body>
 </html>
