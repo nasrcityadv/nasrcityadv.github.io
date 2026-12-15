@@ -1496,6 +1496,48 @@ input[type=file]{min-height:48px}
 .svc-head{flex-wrap:wrap !important}
 .svc-name{display:block !important;width:100% !important;background:#fff !important;border:2px solid #b91c1c !important;border-radius:14px !important;padding:6px 10px !important;box-sizing:border-box}
 </style>
+<style>
+/* إظهار اسم المحل قسرا أعلى البطاقة */
+.svc-head{display:block !important;text-align:center !important}
+.svc-logo{margin:0 auto 8px !important}
+.svc-name{position:relative !important;z-index:5 !important;opacity:1 !important;visibility:visible !important;height:auto !important;overflow:visible !important}
+.service::before,.doc-card::before{z-index:0 !important;pointer-events:none !important}
+.service>*,.doc-card>*{position:relative;z-index:1}
+</style>
+<style>
+/* ملاءمة النصوص والمساحات وتوفير الارتفاع */
+.search-guide{padding:8px 14px !important;margin:8px 0 !important}
+.search-guide>div:first-child{font-size:16px !important;margin-bottom:2px !important}
+.search-guide>div:last-child{font-size:13.5px !important;line-height:1.65 !important}
+.hero-img,.hero img{width:100% !important;max-height:520px !important;object-fit:cover !important}
+.svc-head{display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:center !important;gap:8px !important}
+.svc-logo{width:72px !important;height:72px !important;font-size:40px !important;margin:0 !important}
+.svc-cat,.new-badge{display:inline-block !important;vertical-align:middle}
+.svc-name{flex:1 1 100% !important;width:100% !important}
+body .service .svc-actions,body .doc-card .svc-actions{background:linear-gradient(135deg,#dcfce7,#bbf7d0) !important;outline-color:#22c55e !important}
+.svc-meta{margin:2px 0 !important;line-height:1.55 !important}
+.service,.doc-card{padding:12px !important}
+</style>
+<style>
+.svc-head>div:last-child{flex:1 1 100% !important;width:100% !important}
+.service,.doc-card{display:flex !important;flex-direction:column !important}
+.service .svc-head,.doc-card .svc-head{order:1}
+.service .svc-actions,.doc-card .svc-actions{order:2}
+.service .svc-meta,.doc-card .svc-meta{order:3}
+.service .print-action,.doc-card .print-action{order:4}
+</style>
+<style>
+/* مواءمة دائمة: حجم الزر لعرضه، استغلال الفراغات، كائنات متجاورة متناسقة، ألوان تظهر ما فوقها */
+.grid,.cards,.services-grid{align-items:stretch !important}
+.service,.doc-card,.card{height:100% !important;box-sizing:border-box}
+button,.btn,a.btn,.frame-btn,.cat-btn{padding:7px 14px !important;line-height:1.45 !important}
+section{padding-top:18px !important;padding-bottom:18px !important}
+h2{margin:6px 0 10px !important}
+p{line-height:1.65 !important}
+.svc-meta{color:#1f2937 !important;font-weight:600}
+body.dark .svc-meta{color:#e5e7eb !important}
+.stats>div{min-height:44px}
+</style>
 </head>
 <body>
 
