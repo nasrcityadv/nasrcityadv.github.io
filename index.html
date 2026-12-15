@@ -2091,8 +2091,8 @@ function updateUrl(){
   var url=new URL(location.href); url.searchParams.set("q",q); url.searchParams.set("cat",activeCat); url.searchParams.set("area",activeArea);
   history.replaceState(null,"",url.toString());
 }
-var searchTimer=null; function onSearch(){clearTimeout(searchTimer); searchTimer=setTimeout(function(){render(); if(typeof renderDoctors==="function")renderDoctors(); updateUrl();},250);}
-function doSearch(){render(); updateUrl(); document.getElementById("services").scrollIntoView({behavior:"smooth"});}
+var searchTimer=null; function onSearch(){if(window.SmartSearch){SmartSearch.onGlobalInput();return;} clearTimeout(searchTimer); searchTimer=setTimeout(function(){render(); if(typeof renderDoctors==="function")renderDoctors(); updateUrl();},250);}
+function doSearch(){if(window.SmartSearch){SmartSearch.applyGlobal();var sm=document.getElementById("smartSummary");(sm&&sm.classList.contains("on")?sm:document.getElementById("services")).scrollIntoView({behavior:"smooth"});return;} render(); updateUrl(); document.getElementById("services").scrollIntoView({behavior:"smooth"});}
 function shareSearch(){
   var link=location.href;
   if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){document.getElementById("shareMsg").textContent="تم نسخ رابط نتيجة البحث";});}
@@ -2213,7 +2213,7 @@ function render(){
   var q=(document.getElementById("q").value||"").trim();
   var list=document.getElementById("list"); list.innerHTML="";
   var items=services.filter(function(s){
-    return (activeCat==="الكل"||s.category===activeCat) && (activeArea==="الكل"||s.area===activeArea) && (!q || (s.name+" "+(s.category||"")+" "+(s.area||"")+" "+(s.description||"")+" "+(s.address||"")).indexOf(q)>-1);
+    return (activeCat==="الكل"||s.category===activeCat) && (activeArea==="الكل"||s.area===activeArea) && (!q || (window.SmartSearch?SmartSearch.matchObj(s,q):(s.name+" "+(s.category||"")+" "+(s.area||"")+" "+(s.description||"")+" "+(s.address||"")).indexOf(q)>-1));
   });
   items.sort(function(a,b){
     var la=(typeof likes!=="undefined"?(likes[serviceKey(a)]||0):0),lb=(typeof likes!=="undefined"?(likes[serviceKey(b)]||0):0);
@@ -2247,7 +2247,7 @@ function render(){
   var stEl=document.getElementById("statServices"); if(stEl) stEl.textContent=services.length;
   var adsEl=document.getElementById("ads"); adsEl.innerHTML="";
   document.getElementById("adsEmpty").style.display = ads.filter(function(a){return !isFeaturedAd(a);}).length ? "none" : "block";
-  ads.filter(function(a){return !isFeaturedAd(a)&&(activeArea==="الكل"||a.area===activeArea);}).forEach(function(a){
+  ads.filter(function(a){var gq=(document.getElementById("q")||{}).value||"";return !isFeaturedAd(a)&&(activeArea==="الكل"||a.area===activeArea)&&(!gq.trim()||!window.SmartSearch||SmartSearch.matchObj(a,gq));}).forEach(function(a){
     var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon","📢");
     var aimg=a.image ? "<img class='svc-photo' loading='lazy' decoding='async' src='"+escHtml(a.image)+"' alt='صورة الإعلان'>" : "";
     d.innerHTML=aimg
@@ -2272,7 +2272,7 @@ function render(){
 }
 function renderSimple(id,arr,icon,fn){
   var el=document.getElementById(id); if(!el) return; el.innerHTML="";
-  arr.filter(function(x){return activeArea==="الكل"||!x.area||x.area===activeArea;}).forEach(function(x){var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon",icon); d.textContent=fn(x); el.appendChild(d);});
+  arr.filter(function(x){var gq=((document.getElementById("q")||{}).value||"").trim();var lbl={lostList:"مفقودات",jobList:"وظائف",inqList:"استفسارات"}[id]||"";return (activeArea==="الكل"||!x.area||x.area===activeArea)&&(!gq||!window.SmartSearch||SmartSearch.match(lbl+" "+fn(x),gq));}).forEach(function(x){var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon",icon); d.textContent=fn(x); el.appendChild(d);});
 }
 function openModal(id){document.getElementById(id).classList.add("open");}
 function closeModal(id){document.getElementById(id).classList.remove("open");}
@@ -2938,16 +2938,16 @@ function renderDoctors(){
   var gq=((document.getElementById("q")||{}).value||"").trim();
   var spec=(document.getElementById("docSpecFilter")||{}).value||"";
   var area=(document.getElementById("docAreaFilter")||{}).value||"";
-  function docHay(d){return (d.name+" "+d.specialty+" "+d.area+" "+(d.address||"")+" "+(d.description||""));}
-  var gqHits=gq?doctors.some(function(d){return docHay(d).indexOf(gq)>-1;}):false;
+  function docHay(d){return ("طبيب اطباء doctor docteur "+d.name+" "+d.specialty+" "+d.area+" "+(d.address||"")+" "+(d.description||""));}
+  var gqHits=!!gq;
   var list=doctors.filter(function(d){
     if(spec&&d.specialty!==spec)return false;
     if(area&&area!=="الكل"&&d.area!==area)return false;
     if(typeof activeArea!=="undefined"&&activeArea&&activeArea!=="الكل"&&d.area!==activeArea)return false;
     var hay=docHay(d);
-    if(q&&hay.indexOf(q)===-1)return false;
+    if(q&&!(window.SmartSearch?SmartSearch.match(hay,q):hay.indexOf(q)>-1))return false;
     /* البحث العام يصفّي الأطباء إذا طابق طبيبا، ولا يخفي القسم عند بحث خدمة أخرى */
-    if(gqHits&&hay.indexOf(gq)===-1)return false;
+    if(gqHits&&!(window.SmartSearch?SmartSearch.match(hay,gq):hay.indexOf(gq)>-1))return false;
     return true;
   }).sort(function(a,b){
     var sp=String(a.specialty||"").localeCompare(String(b.specialty||""),"ar");
@@ -3262,7 +3262,7 @@ if(typeof dbReady!=="undefined"&&dbReady){
   function needBadge(x){return x&&x.needType?'<span class="need-badge '+(x.needType==='مطلوب'?'want':'have')+'">'+escHtml(x.needType)+'</span>':'';}
   window.renderCars=function(){
     var list=document.getElementById('carsList'); if(!list)return; list.innerHTML='';
-    var arr=(window.cars||[]).slice();
+    var arr=(window.cars||[]).slice();var gq=((document.getElementById('q')||{}).value||'').trim();if(gq&&window.SmartSearch)arr=arr.filter(function(a){return SmartSearch.match('سيارات سياره '+(a.brand||'')+' '+(a.model||'')+' '+(a.description||'')+' '+(a.area||'')+' '+(a.condition||'')+' '+(a.color||''),gq);});
     document.getElementById('carsEmpty').style.display=arr.length?'none':'block';
     arr.forEach(function(a){
       var d=document.createElement('div'); d.className='service'; d.setAttribute('data-icon','🚗');
@@ -3358,6 +3358,8 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
   var s=document.getElementById('docSpecFilter'); if(s&&s.value)return true;
   var a=document.getElementById('docAreaFilter'); if(a&&a.value)return true;
   if(window.activeCat&&window.activeCat!=='الكل')return true;
+  var extra=document.querySelectorAll('.section-search input,#reSearch,[id^="dir-q-"]');
+  for(var i=0;i<extra.length;i++)if(extra[i].value&&extra[i].value.trim())return true;
   return false;
  }
  function cards(box){
@@ -3370,7 +3372,7 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
    var box=document.getElementById(id); if(!box)return;
    var cs=cards(box), btn=box.parentNode.querySelector(':scope > .show-more-btn');
    var showAll=expanded[id]||searching();
-   cs.forEach(function(c,i){c.style.display=(!showAll&&i>=LIMIT)?'none':'';});
+   cs.forEach(function(c,i){c.style.display=(c.dataset.secHidden==='1'||(!showAll&&i>=LIMIT))?'none':'';});
    box.querySelectorAll('h3').forEach(function(h){
     var g=h.nextElementSibling, vis=g&&Array.prototype.slice.call(g.querySelectorAll('.doc-card')).some(function(c){return c.style.display!=='none'});
     h.style.display=vis?'':'none'; if(g)g.style.display=vis?'':'none';
@@ -3425,7 +3427,7 @@ setInterval(function(){
    h.after(wrap);
    var input=wrap.querySelector('input');
    function filt(){var q=input.value.trim();
-     sec.querySelectorAll('.service,.ad-card,.doc-card,.car-card,.simple-card').forEach(function(c){c.style.display=(!q||c.textContent.indexOf(q)>-1)?'':'none';});}
+     sec.querySelectorAll('.service,.ad-card,.doc-card,.car-card,.simple-card').forEach(function(c){var hay=(sec.querySelector('h2')?sec.querySelector('h2').textContent:'')+' '+c.textContent;var hit=(!q||(window.SmartSearch?SmartSearch.match(hay,q):hay.indexOf(q)>-1));c.dataset.secHidden=hit?'':'1';c.style.display=hit?'':'none';});}
    input.addEventListener('input',filt); wrap.querySelector('button').onclick=filt;
   });
  }
@@ -3462,7 +3464,7 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
  function norm(s){return String(s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim();}
  function waNum(p){var n=String(p||'').replace(/\D/g,'');if(n.indexOf('20')===0)return n;if(n.indexOf('0')===0)return '2'+n;return n;}
  var state={};
- DATA.forEach(function(sec){state[sec.id]={q:'',type:'',area:'',limit:6,all:false};});
+ DATA.forEach(function(sec){state[sec.id]={q:'',gq:'',type:'',area:'',limit:6,all:false};});
  function typesOf(sec){var t={};sec.items.forEach(function(x){if(x.type)t[x.type]=(t[x.type]||0)+1;});return Object.keys(t).sort(function(a,b){return t[b]-t[a];});}
  function areasOf(sec){var t={};sec.items.forEach(function(x){if(x.area)t[x.area]=(t[x.area]||0)+1;});return Object.keys(t).sort(function(a,b){return t[b]-t[a];});}
  function filtered(sec){
@@ -3470,7 +3472,9 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   return sec.items.filter(function(x){
    if(st.type&&x.type!==st.type)return false;
    if(st.area&&x.area!==st.area)return false;
-   if(q){var hay=norm(x.name+' '+x.type+' '+x.area+' '+(x.address||'')+' '+(x.description||''));if(hay.indexOf(q)===-1)return false;}
+   var rawHay=sec.title+' '+x.name+' '+x.type+' '+x.area+' '+(x.address||'')+' '+(x.description||'');
+   if(st.q&&!(window.SmartSearch?SmartSearch.match(rawHay,st.q):norm(rawHay).indexOf(q)>-1))return false;
+   if(st.gq&&!(window.SmartSearch?SmartSearch.match(rawHay,st.gq):norm(rawHay).indexOf(norm(st.gq))>-1))return false;
    return true;
   }).sort(function(a,b){var t=String(a.type||'').localeCompare(String(b.type||''),'ar');return t!==0?t:String(a.name||'').localeCompare(String(b.name||''),'ar');});
  }
@@ -3497,7 +3501,7 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
  }
  function render(sec){
   var st=state[sec.id],list=filtered(sec);
-  var searching=!!(st.q||st.type||st.area);
+  var searching=!!(st.q||st.type||st.area||st.gq);
   var limit=st.all?list.length:st.limit;
   var shown=list.slice(0,limit);
   var box=document.getElementById('dir-list-'+sec.id);
@@ -3509,7 +3513,7 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
    +(!st.all&&shown.length<list.length?'<button class="btn" type="button" data-dir-more="'+sec.id+'">إظهار المزيد</button>':'');
   box.innerHTML=shown.length?shown.map(function(x){return card(sec,x);}).join(''):'<div class="dir-empty">لا توجد نتائج مطابقة في هذا القسم — جرّب كلمة بحث أخرى أو امسح التصفية.</div>';
   bar.querySelectorAll('[data-dir-all]').forEach(function(b){b.onclick=function(){state[sec.id].all=true;render(sec);};});
-  bar.querySelectorAll('[data-dir-less]').forEach(function(b){b.onclick=function(){var s=state[sec.id];s.all=false;s.limit=(s.q||s.type||s.area)?60:6;render(sec);};});
+  bar.querySelectorAll('[data-dir-less]').forEach(function(b){b.onclick=function(){var s=state[sec.id];s.all=false;s.limit=(s.q||s.type||s.area||s.gq)?60:6;render(sec);};});
   bar.querySelectorAll('[data-dir-more]').forEach(function(b){b.onclick=function(){state[sec.id].limit+=60;render(sec);};});
  }
  function build(){
@@ -3527,14 +3531,323 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   root.innerHTML=html;
   DATA.forEach(function(sec){
    var q=document.getElementById('dir-q-'+sec.id),t=document.getElementById('dir-type-'+sec.id),a=document.getElementById('dir-area-'+sec.id);
-   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=a?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area)?60:6;render(sec);}
+   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=a?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?60:6;render(sec);}
    q.addEventListener('input',upd);t.addEventListener('change',upd);if(a)a.addEventListener('change',upd);
    render(sec);
   });
  }
+ window.DirectoriesSearch={
+  setQuery:function(q){var counts={};DATA.forEach(function(sec){var st=state[sec.id];st.gq=q||'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?60:6;render(sec);counts[sec.id]=filtered(sec).length;});return counts;},
+  counts:function(){var counts={};DATA.forEach(function(sec){counts[sec.id]=filtered(sec).length;});return counts;}
+ };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 </script>
 <!-- ===== نهاية الأدلة المتخصصة ===== -->
+<!-- ===== بحث شامل ذكي: عربي / English / Français + عقارات وسيارات + محاذاة يسار للأجنبي ===== -->
+<style>
+.smart-nav{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;justify-content:center}
+.smart-nav a{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;font-weight:900;font-size:17px;text-decoration:none;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25);min-height:50px}
+.smart-nav a.cars-link{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.smart-nav a.re-link{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.smart-nav a.dir-link{background:linear-gradient(135deg,#0f766e,#115e59)}
+.smart-summary{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:12px 14px;background:#fffbeb;border:2px solid #f59e0b;border-radius:18px}
+.smart-summary.on{display:flex}
+.smart-summary .ss-title{font-weight:900;color:#b91c1c;font-size:16px}
+.smart-summary button.ss-chip{border:2px solid #0f766e;background:#ecfdf5;color:#134e4a;border-radius:999px;padding:6px 14px;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.smart-summary button.ss-chip:hover{background:#d1fae5}
+.smart-summary button.ss-clear{border:2px solid #b91c1c;background:#fef2f2;color:#b91c1c;border-radius:999px;padding:6px 14px;font-weight:900;font-family:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.ltr-card{direction:ltr !important;text-align:left !important}
+.ltr-card .svc-head,.ltr-card .dir-actions,.ltr-card .svc-actions{flex-direction:row !important;justify-content:flex-start !important;text-align:left !important}
+.ltr-card .svc-meta,.ltr-card .svc-name,.ltr-card .stars{text-align:left !important}
+#realestate-section{scroll-margin-top:90px}
+.re-controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.re-controls input[type=search]{flex:2 1 240px}
+.re-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+@media(max-width:640px){.re-grid{grid-template-columns:1fr}.smart-nav a{flex:1 1 42%;justify-content:center;font-size:16px;padding:10px 8px}}
+</style>
+<script>
+(function(){
+'use strict';
+/* ---------- التطبيع والمرادفات ---------- */
+var normCache=new Map();
+function norm(s){
+ s=String(s==null?'':s);
+ var hit=normCache.get(s); if(hit!==undefined)return hit;
+ var out=s.toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ً-ٰٟ]/g,'').replace(/ـ/g,'')
+  .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+  .replace(/['’`.-]/g,' ')
+  .replace(/([\u0600-\u06FF])([A-Za-z])/g,'$1 $2').replace(/([A-Za-z])([\u0600-\u06FF])/g,'$1 $2')
+  .replace(/\s+/g,' ').trim();
+ if(normCache.size>6000)normCache.clear();
+ normCache.set(s,out); return out;
+}
+var GROUPS=[
+ ['مطعم','مطاعم','restaurant','restaurants','resto','اكل','طعام','food'],
+ ['بيتزا','pizza','pizzeria'],
+ ['برجر','burger','burgers','hamburger'],
+ ['اسماك','سمك','ماكولات بحريه','fish','seafood','poisson','fruits de mer'],
+ ['حلويات','حلو','sweets','dessert','desserts','patisserie','gateau','ايس كريم','ice cream','glace','جيلاتو','gelato'],
+ ['قهوه','كافيه','كوفي','coffee','cafe','cafeteria'],
+ ['مشويات','كباب','grill','grilled','barbecue','bbq'],
+ ['شاورما','shawarma','chawarma'],
+ ['كشري','koshary','kushari'],
+ ['فول','طعميه','falafel','foul'],
+ ['عصائر','عصير','juice','jus'],
+ ['مكتبه','مكتبات','كتب','كتاب','bookstore','bookshop','books','librairie','bibliotheque','قرطاسيه','stationery','papeterie'],
+ ['مدرسه','مدارس','school','schools','ecole','ecoles'],
+ ['جامعه','university','universite','معهد','institute','institut'],
+ ['مدرس','مدرسون','مركز تعليمي','دروس','teacher','teachers','tutoring','cours','professeur','سنتر','center','centre'],
+ ['لغات','language','languages','langues','انجليزي','english','anglais','فرنسي','french','francais'],
+ ['نادي','نوادي','جيم','رياضه','رياضي','gym','club','fitness','sport','sports','salle de sport'],
+ ['سياره','سيارات','car','cars','voiture','voitures','auto','automobile'],
+ ['عقار','عقارات','شقه','شقق','فيلا','real estate','apartment','apartments','appartement','immobilier','تسويق عقاري'],
+ ['سفر','سياحه','رحلات','travel','tourism','tourist','voyage','voyages','tourisme','حج','عمره','hajj','umrah','طيران','flight','flights','vol','هجره','immigration'],
+ ['محامي','محامون','محاماه','قانوني','lawyer','lawyers','attorney','avocat','avocats','juridique','استشارات قانونيه'],
+ ['جزاره','جزار','لحوم','لحم','butcher','meat','boucherie','boucher','viande'],
+ ['مول','مولات','مركز تسوق','mall','malls','shopping','centre commercial'],
+ ['خياطه','خياط','رفا','ترزي','اتيليه','tailor','tailoring','couture','couturier','ملابس','clothes','vetements','فساتين','dresses','robes'],
+ ['طبيب','اطباء','دكتور','عياده','doctor','doctors','clinic','docteur','medecin','clinique','تخصص','specialty','specialite'],
+ ['صيدليه','صيدليات','دواء','pharmacy','pharmacies','pharmacie','medicament'],
+ ['مستشفى','hospital','hopital','معمل','تحاليل','laboratory','laboratoire','اشعه','radiology','radiologie'],
+ ['فندق','فنادق','hotel','hotels','hotellerie'],
+ ['بنك','بنوك','bank','banks','banque','مصرفي','banking'],
+ ['شركه','شركات','company','companies','entreprise','entreprises','مقر رئيسي','headquarters'],
+ ['وظيفه','وظائف','عمل','job','jobs','emploi','travail','توظيف','recruitment'],
+ ['مفقودات','مفقود','موجودات','lost','found','perdu','trouve'],
+ ['استفسار','استفسارات','سؤال','inquiry','inquiries','question','questions'],
+ ['خدمه','خدمات','service','services'],
+ ['اعلان','اعلانات','عروض','عرض','ads','advertisement','offres','annonces'],
+ ['مدينه نصر','nasr city','cite nasr'],
+ ['عباس العقاد','abbas el akkad','abbas','akkad','عقاد'],
+ ['مكرم عبيد','makram ebeid','makram','ebeid'],
+ ['مصطفى النحاس','mostafa el nahas','mostafa','nahas','نحاس'],
+ ['حسن المامون','hassan el mamoun','mamoun','مامون'],
+ ['الطيران','el tayaran','tayaran'],
+ ['يوسف عباس','youssef abbas','youssef'],
+ ['صلاح سالم','salah salem','salem'],
+ ['ذاكر حسين','zaker hussein','zaker','ذاكر'],
+ ['احمد فخري','ahmed fakhry','fakhry'],
+ ['رابعه العدويه','rabaa','عدويه'],
+ ['زهراء','zahraa'],
+ ['الحي السابع','seventh district','حي سابع'],
+ ['الحي الثامن','eighth district','حي ثامن'],
+ ['الحي العاشر','tenth district','حي عاشر'],
+ ['سيتي ستارز','city stars','citystars'],
+ ['السراج مول','serag mall','serag'],
+ ['جنينه مول','genena mall','genena'],
+ ['طيبه مول','tiba mall','tiba'],
+ ['الوفاء والامل','wafaa','وفاء'],
+ ['عزبه الهجانه','hagana','هجانه'],
+ ['حي السفارات','embassies','سفارات'],
+ ['حي الواحه','oasis','واحه'],
+ ['شارع','street','rue','st'],
+ ['ميدان','square','place'],
+ ['قاهره','القاهره','cairo','le caire'],
+ ['قفادة','gofada','qafada'],
+ ['مغاغه','maghagha'],
+ ['المنيا','minya','menia'],
+ ['بني مزار','beni mazar'],
+ ['ابا','aba']
+].map(function(g){return g.map(norm);});
+var tokenGroups={};
+GROUPS.forEach(function(g){g.forEach(function(t){if(t.indexOf(' ')===-1&&t.length>1){(tokenGroups[t]=tokenGroups[t]||[]).push(g);}});});
+function stripAl(w){return w.indexOf('ال')===0&&w.length>4?w.slice(2):w;}
+function wordHit(hWords,tok){
+ var tv=[tok,stripAl(tok)];
+ for(var i=0;i<hWords.length;i++){var w=hWords[i],wv=[w,stripAl(w)];
+  for(var a=0;a<wv.length;a++)for(var b=0;b<tv.length;b++){
+   var x=wv[a],y=tv[b]; if(!x||!y)continue;
+   if(x===y)return true;
+   if(y.length>=4&&x.indexOf(y)===0)return true;
+   if(x.length>=4&&y.indexOf(x)===0)return true;
+  }}
+ return false;
+}
+function termHit(hWords,term){
+ return term.split(' ').filter(Boolean).every(function(w){return wordHit(hWords,w);});
+}
+function match(hay,query){
+ var q=norm(query); if(!q)return true;
+ var hWords=norm(hay).split(' ').filter(Boolean);
+ /* عبارات مركبة في الاستعلام مثل real estate / nasr city */
+ GROUPS.forEach(function(g){g.forEach(function(t){
+  if(t.indexOf(' ')>-1&&(' '+q+' ').indexOf(' '+t+' ')>-1)q=q.replace(t,g[0]);
+ });});
+ var tokens=q.split(' ').filter(Boolean);
+ return tokens.every(function(tok){
+  if(wordHit(hWords,tok))return true;
+  var gs=tokenGroups[tok]||[];
+  for(var i=0;i<gs.length;i++){var g=gs[i];
+   for(var j=0;j<g.length;j++){if(g[j]&&termHit(hWords,g[j]))return true;}}
+  return false;
+ });
+}
+function objText(o){
+ if(!o||typeof o!=='object')return String(o||'');
+ var parts=[];
+ for(var k in o){if(k==='image'||k==='_id'||k==='lat'||k==='lng')continue;
+  var v=o[k]; if(typeof v==='string'||typeof v==='number')parts.push(v);}
+ return parts.join(' ');
+}
+function matchObj(o,query){return match(objText(o),query);}
+
+/* ---------- عناصر الواجهة ---------- */
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var summary,navRow,reSection,reList,reEmpty,reSearch,reCount;
+function buildUI(){
+ var q=el('q'); if(!q||el('smartSummary'))return;
+ q.placeholder='ابحث بالعربية أو English أو Français في كل الأقسام...';
+ var row=q.closest('.search-row')||q.parentNode;
+ navRow=document.createElement('div');navRow.className='smart-nav';navRow.id='smartNav';
+ navRow.innerHTML='<a class="cars-link" href="#cars-section">🚗 إعلانات السيارات</a>'
+  +'<a class="re-link" href="#realestate-section">🏠 العقارات</a>'
+  +'<a class="dir-link" href="#directories">📚 أدلة متخصصة</a>';
+ row.after(navRow);
+ summary=document.createElement('div');summary.className='smart-summary';summary.id='smartSummary';
+ summary.setAttribute('aria-live','polite');
+ navRow.after(summary);
+ /* قسم العقارات بعد قسم السيارات */
+ var cars=el('cars-section');
+ if(cars&&!el('realestate-section')){
+  reSection=document.createElement('section');reSection.className='card';reSection.id='realestate-section';
+  var isNasr=!!document.querySelector('a[href="#dir-realestate"]')||(window.DIRECTORIES||[]).some(function(s){return s.id==='realestate';});
+  reSection.innerHTML='<h2>🏠 العقارات <span id="reCount"></span></h2>'
+   +'<p style="text-align:center;font-weight:700">شقق وفيلات ومحلات للبيع والإيجار من إعلانات المنصة، وابحث فيها بالعربية أو English أو Français.</p>'
+   +'<div class="re-controls"><input type="search" id="reSearch" placeholder="ابحث في العقارات: شقة، فيلا، appartement...">'
+   +'<button class="btn" type="button" onclick="openModal(\'propertyModal\')">🏠 أضف إعلان عقار</button>'
+   +(isNasr?'<a class="btn" href="#dir-realestate" style="text-decoration:none">🏢 مكاتب التسويق العقاري</a>':'')
+   +'</div><div class="re-grid" id="reList"></div>'
+   +'<div class="empty" id="reEmpty">لا توجد إعلانات عقارات منشورة حاليا — أضف أول إعلان عقار وسيظهر فورا هنا وفي الإعلانات.</div>';
+  cars.after(reSection);
+  reList=el('reList');reEmpty=el('reEmpty');reSearch=el('reSearch');reCount=el('reCount');
+  var t;reSearch.addEventListener('input',function(){clearTimeout(t);t=setTimeout(renderRealEstate,150);});
+ }
+}
+function isProperty(a){
+ if(!a)return false;
+ if(a.type==='بيع'||a.type==='إيجار')return true;
+ var h=norm((a.title||'')+' '+(a.description||'')+' '+(a.category||''));
+ return /(عقار|شقه|فيلا|دوبلكس|روف|appartement|apartment|villa|immobilier)/.test(h);
+}
+function propertyAds(){return (window.ads||[]).filter(isProperty);}
+function renderRealEstate(){
+ if(!reList)return;
+ var gq=(el('q')||{}).value||'',rq=reSearch?reSearch.value:'';
+ var all=propertyAds();
+ var list=all.filter(function(a){return matchObj(a,gq)&&matchObj(a,rq);});
+ if(reCount)reCount.textContent='('+all.length+')';
+ reEmpty.style.display=list.length?'none':'block';
+ reEmpty.textContent=all.length?'لا توجد عقارات مطابقة لبحثك — جرّب كلمة أخرى أو امسح البحث.':'لا توجد إعلانات عقارات منشورة حاليا — أضف أول إعلان عقار وسيظهر فورا هنا وفي الإعلانات.';
+ reList.innerHTML=list.slice(0,60).map(function(a){
+  var title=a.title||((a.type||'عقار')+' — '+(a.area||''));
+  return '<div class="service re-card"><div class="svc-head"><div class="svc-logo" style="background:#ea580c">🏠</div><div>'
+   +'<span class="svc-cat" style="background:#ea580c">'+esc(a.type||'عقار')+'</span>'
+   +(a.area?' <span class="svc-cat" style="background:#c0392b">'+esc(a.area)+'</span>':'')
+   +'<h3 class="svc-name">'+esc(title)+'</h3></div></div>'
+   +(a.description?'<div class="svc-meta">'+esc(a.description)+'</div>':'')
+   +(a.phone?'<div class="svc-meta">📞 <a href="tel:'+esc(a.phone)+'">'+esc(a.phone)+'</a></div>':'')
+   +'<div class="dir-actions svc-actions">'
+   +(a.phone?'<a class="btn" href="tel:'+esc(a.phone)+'">📞 اتصال</a>':'')
+   +((a.whatsapp||a.phone)?'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+String(a.whatsapp||a.phone).replace(/\D/g,'').replace(/^0/,'20')+'">💬 واتساب</a>':'')
+   +'</div></div>';
+ }).join('');
+ tagCards();
+}
+/* ---------- ملخص النتائج ---------- */
+function countMatching(arr,q,label){
+ return (arr||[]).filter(function(x){return match((label||'')+' '+objText(x),q);}).length;
+}
+function updateSummary(q){
+ if(!summary)return;
+ q=(q||'').trim();
+ if(!q){summary.className='smart-summary';summary.innerHTML='';return;}
+ var dirCounts=(window.DirectoriesSearch&&window.DirectoriesSearch.counts)?window.DirectoriesSearch.counts():{};
+ var chips=[];
+ function chip(label,target,count){if(count>0)chips.push({label:label,target:target,count:count});}
+ chip('🛎️ الخدمات','services',countMatching(window.services,q,'خدمات'));
+ chip('📢 الإعلانات','ads-section',countMatching((window.ads||[]).filter(function(a){return !a.featured;}),q,'اعلانات عروض'));
+ chip('🩺 الأطباء','doctors',countMatching(window.doctors,q,'اطباء طبيب'));
+ chip('🚗 السيارات','cars-section',countMatching(window.cars,q,'سيارات سياره'));
+ chip('🏠 العقارات','realestate-section',propertyAds().filter(function(a){return matchObj(a,q);}).length);
+ chip('💼 الوظائف','jobs',countMatching(window.jobs,q,'وظائف وظيفه'));
+ chip('🔍 المفقودات','lost',countMatching(window.lost,q,'مفقودات'));
+ chip('❓ الاستفسارات','inquiry',countMatching(window.inquiries,q,'استفسارات'));
+ (window.DIRECTORIES||[]).forEach(function(sec){
+  chip(sec.icon+' '+sec.title.replace(/ في مدينة نصر$/,'').replace(/^دليل /,''),'dir-'+sec.id,dirCounts[sec.id]||0);
+ });
+ var total=chips.reduce(function(s,c){return s+c.count;},0);
+ summary.className='smart-summary on';
+ summary.innerHTML='<span class="ss-title">'+(total?('وجدنا '+total+' نتيجة عن «'+esc(q)+'» في:'):'لا نتائج عن «'+esc(q)+'» — جرّب كلمة أخرى بالعربية أو English أو Français')+'</span>'
+  +chips.map(function(c){return '<button type="button" class="ss-chip" data-target="'+c.target+'">'+esc(c.label)+' ('+c.count+')</button>';}).join('')
+  +'<button type="button" class="ss-clear" id="ssClear">✕ مسح البحث</button>';
+ summary.querySelectorAll('.ss-chip').forEach(function(b){b.onclick=function(){
+  var t=el(b.getAttribute('data-target')); if(t)t.scrollIntoView({behavior:'smooth'});};});
+ var clr=el('ssClear'); if(clr)clr.onclick=clearGlobal;
+}
+function applyGlobal(){
+ var q=(el('q')||{}).value||'';
+ if(typeof window.render==='function')window.render();
+ if(typeof window.renderDoctors==='function')window.renderDoctors();
+ if(typeof window.renderCars==='function')window.renderCars();
+ if(window.DirectoriesSearch)window.DirectoriesSearch.setQuery(q.trim());
+ renderRealEstate();
+ updateSummary(q);
+ if(typeof window.updateUrl==='function')window.updateUrl();
+ tagCards();
+}
+function clearGlobal(){
+ var q=el('q'); if(q)q.value='';
+ if(reSearch)reSearch.value='';
+ applyGlobal();
+ if(q)q.focus();
+}
+var searchTimer2;
+function onGlobalInput(){clearTimeout(searchTimer2);searchTimer2=setTimeout(applyGlobal,150);}
+
+/* ---------- محاذاة يسار للبطاقات الأجنبية + صور كسولة ---------- */
+function tagCards(){
+ document.querySelectorAll('.service,.doc-card,.dir-card,.ad-card,.simple-card,.car-card,.re-card').forEach(function(card){
+  var title=card.querySelector('.svc-name,h3');
+  var text=title?title.textContent:'';
+  var sig=text.length+':'+text.slice(0,40);
+  if(card.dataset.ltrSig!==sig){
+   card.dataset.ltrSig=sig;
+   var latin=(text.match(/[A-Za-z]/g)||[]).length;
+   var arabic=(text.match(/[\u0600-\u06FF]/g)||[]).length;
+   if(latin>=3&&latin>arabic){card.classList.add('ltr-card');card.setAttribute('dir','ltr');}
+   else{card.classList.remove('ltr-card');card.removeAttribute('dir');}
+  }
+ });
+ document.querySelectorAll('img:not([loading])').forEach(function(img){img.loading='lazy';img.decoding='async';});
+}
+var tagTimer;
+function scheduleTag(){clearTimeout(tagTimer);tagTimer=setTimeout(tagCards,120);}
+
+window.SmartSearch={norm:norm,match:match,matchObj:matchObj,objText:objText,
+ onGlobalInput:onGlobalInput,applyGlobal:applyGlobal,clearGlobal:clearGlobal,
+ renderRealEstate:renderRealEstate,tagCards:tagCards};
+
+function init(){
+ buildUI();renderRealEstate();tagCards();
+ var q=el('q');
+ if(q&&q.value.trim())applyGlobal();
+ new MutationObserver(scheduleTag).observe(document.body,{childList:true,subtree:true});
+ /* تحديث العقارات والملخص عند وصول بيانات Firebase أثناء بحث قائم */
+ var lastSig='';
+ setInterval(function(){
+  var sig=[(window.ads||[]).length,(window.services||[]).length,(window.doctors||[]).length,(window.cars||[]).length].join('/');
+  if(sig!==lastSig){var first=lastSig==='';lastSig=sig;renderRealEstate();
+   if(!first&&q&&q.value.trim())applyGlobal();}
+ },1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- ===== نهاية البحث الشامل الذكي ===== -->
 </body>
 </html>
