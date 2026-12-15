@@ -1468,6 +1468,25 @@ input[type=file]{min-height:48px}
   .search-row input,.search-row .btn{flex:1 1 100% !important;width:100%}
 }
 </style>
+<style>
+/* مرونة الموبايل: صفوف أزرار متعددة مقروءة بلا تداخل */
+@media(max-width:760px){
+ .frame-row,.nav-pill,.under-search,.share-row{display:flex !important;flex-wrap:wrap !important;gap:6px !important}
+ .frame-btn{flex:1 1 30% !important;min-width:0 !important;font-size:12.5px !important;padding:9px 4px !important;white-space:normal !important;text-align:center}
+ .under-search button,.under-search a{flex:1 1 30% !important;font-size:12px !important;padding:9px 4px !important;white-space:normal !important}
+ .svc-actions{flex-wrap:wrap !important}
+ .svc-actions a,.svc-actions button{flex:1 1 30% !important;font-size:12px !important;padding:8px 4px !important;white-space:normal !important}
+ .footer-links{display:flex !important;flex-wrap:wrap !important;gap:6px !important}
+ .footer-links a{flex:1 1 30% !important;text-align:center;font-size:12px !important}
+ .stats{flex-wrap:wrap !important}
+ .stats>div{flex:1 1 40% !important}
+ button,a.btn,.btn-ghost{line-height:1.5}
+ input,select,textarea{font-size:16px !important}
+}
+@media(max-width:420px){
+ .frame-btn,.under-search button,.under-search a,.footer-links a{flex:1 1 45% !important}
+}
+</style>
 </head>
 <body>
 
