@@ -1487,6 +1487,15 @@ input[type=file]{min-height:48px}
  .frame-btn,.under-search button,.under-search a,.footer-links a{flex:1 1 45% !important}
 }
 </style>
+<style>
+/* اسم المحل أو الصيدلية أو المكان واضح في البطاقة */
+.svc-name{font-size:22px !important;font-weight:900 !important;color:#b91c1c !important;text-align:center !important;line-height:1.5 !important;margin:4px 0 8px !important}
+@media(max-width:760px){.svc-name{font-size:19px !important}}
+</style>
+<style>
+.svc-head{flex-wrap:wrap !important}
+.svc-name{display:block !important;width:100% !important;background:#fff !important;border:2px solid #b91c1c !important;border-radius:14px !important;padding:6px 10px !important;box-sizing:border-box}
+</style>
 </head>
 <body>
 
@@ -1536,10 +1545,17 @@ input[type=file]{min-height:48px}
 <a class="btn-ghost" href="#lost">🔍 مفقودات وموجودات</a>
 <span id="shareMsg" style="color:#065f46;font-weight:700"></span>
 </div>
+<div class="search-guide" style="background:linear-gradient(180deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;border-radius:18px;padding:14px 18px;margin:14px 0;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.08)">
+<div style="font-size:19px;font-weight:900;color:#b91c1c;margin-bottom:8px">🔍 إزاي تدور على خدمة أو إعلان أو طبيب؟</div>
+<div style="font-size:15.5px;line-height:2;color:#1f2937;font-weight:700">
+١- اكتب في خانة البحث فوق اسم المحل أو الصيدلية أو الخدمة أو الطبيب اللي بتدور عليه، واضغط «يلا بينا» وستظهر النتيجة فورا.<br>
+٢- أو اضغط زر «الخدمات» واختر التصنيف المناسب، وللأطباء اضغط «دليل الأطباء» وابحث بالاسم أو التخصص أو البلد.<br>
+٣- وجدت خدمة عجبتك؟ اضغط زر «التعليقات» واكتب رأيك، واضغط «أعجبني ❤️» — كلما زاد عدد المعجبين ظهرت الخدمة في بداية الصفحة.
+</div></div>
 <div class="stats">
 <div><b id="statServices">0</b><span>خدمة على الدليل</span></div>
 <div><b>70</b><span>تصنيف</span></div><div><b>68</b><span>حي ومنطقة</span></div>
-<div><b>100%</b><span>مجاني لأهل مدينة نصر</span></div>
+<div><b id="statAds">0</b><span>إعلان</span></div><div><b id="statJobs">0</b><span>وظيفة</span></div><div><b id="statDoctors">0</b><span>طبيب</span></div><div><b>100%</b><span>مجاني لأهل مدينة نصر</span></div>
 </div>
 </div>
 </div>
@@ -3292,6 +3308,14 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
  document.addEventListener('input',later); document.addEventListener('change',later); document.addEventListener('click',later);
  setInterval(apply,2500); later();
 })();
+</script>
+<script>
+setInterval(function(){
+ var a=document.getElementById('statAds'),j=document.getElementById('statJobs'),d=document.getElementById('statDoctors');
+ if(a&&typeof ads!=='undefined')a.textContent=ads.filter(function(x){return !x.featured}).length;
+ if(j&&typeof jobs!=='undefined')j.textContent=jobs.length;
+ if(d&&typeof doctors!=='undefined')d.textContent=doctors.length;
+},800);
 </script>
 </body>
 </html>
