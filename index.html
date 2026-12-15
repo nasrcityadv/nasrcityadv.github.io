@@ -1567,6 +1567,14 @@ body .service .print-action a,body .service .print-action button{background:line
 body .service .svc-actions,body .doc-card .svc-actions,body .service .print-action,body .doc-card .print-action{outline:none !important;border:none !important;box-shadow:none !important}
 body .service .print-action,body .doc-card .print-action{margin-top:-18px !important}
 </style>
+<style>
+/* البوت والساعة والإدارة وليلي في الأعلى وتحتهم شريط بيضاوي ملائم */
+.title-tools #botBtn{position:static !important;animation:none !important;padding:6px 12px !important;border-radius:999px !important}
+.title-tools #botBtn .bot-face{font-size:26px !important}
+.top-frame{background:linear-gradient(135deg,#f3f4f6,#e5e7eb) !important;border-radius:36px !important;padding:10px 14px !important;margin-top:8px !important}
+.section-search{display:flex;gap:8px;margin:8px 0}
+.section-search input{flex:1}
+</style>
 </head>
 <body>
 
@@ -3387,6 +3395,41 @@ setInterval(function(){
  if(j&&typeof jobs!=='undefined')j.textContent=jobs.length;
  if(d&&typeof doctors!=='undefined')d.textContent=doctors.length;
 },800);
+</script>
+<script>
+(function(){
+ function ready(){
+  var tools=document.querySelector('.title-tools'),bot=document.getElementById('botBtn');
+  if(tools&&bot&&bot.parentNode!==tools){bot.innerHTML='<span class="bot-face">👨‍🔧</span> مبتكر';tools.appendChild(bot);}
+  var dark=document.querySelector('button[onclick="toggleDark()"]');
+  if(tools&&dark&&dark.parentNode!==tools)tools.appendChild(dark);
+  // حذف أزرار مكررة تحت البحث (موجودة في الشريط العلوي)
+  document.querySelectorAll('.under-search a,.under-search button').forEach(function(b){
+    var t=b.textContent; if(/الطوارئ|أضف خدمتك|السيارات|مفقودات/.test(t))b.remove();
+  });
+  // الأطباء: زر بحث بدل إضافة (الإضافة في الشريط العلوي)
+  var ds=document.getElementById('docSearch');
+  if(ds){ds.placeholder='ابحث باسم الطبيب أو التخصص أو البلد...';
+   var addBtn=ds.parentNode.querySelector('button');
+   if(addBtn){addBtn.textContent='🔍 بحث';addBtn.onclick=function(){renderDoctors();document.getElementById('doctorsList').scrollIntoView({behavior:'smooth'});};}
+  }
+  // مربع بحث لكل قسم
+  var secs=[['services','ابحث في الخدمات باسم المحل أو الخدمة...'],['ads-section','ابحث في الإعلانات...'],['jobs','ابحث في الوظائف...'],['lost','ابحث في المفقودات...'],['inquiry','ابحث في الاستفسارات...'],['cars-section','ابحث في السيارات بالموديل أو النوع...']];
+  secs.forEach(function(pair){
+   var sec=document.getElementById(pair[0]); if(!sec||sec.querySelector('.section-search'))return;
+   var h=sec.querySelector('h2'); if(!h)return;
+   var wrap=document.createElement('div');wrap.className='section-search';
+   wrap.innerHTML='<input type="search" placeholder="'+pair[1]+'"><button class="btn" type="button">🔍 بحث</button>';
+   h.after(wrap);
+   var input=wrap.querySelector('input');
+   function filt(){var q=input.value.trim();
+     sec.querySelectorAll('.service,.ad-card,.doc-card,.car-card,.simple-card').forEach(function(c){c.style.display=(!q||c.textContent.indexOf(q)>-1)?'':'none';});}
+   input.addEventListener('input',filt); wrap.querySelector('button').onclick=filt;
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+ setTimeout(ready,600);
+})();
 </script>
 </body>
 </html>
