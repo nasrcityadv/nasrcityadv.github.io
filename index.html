@@ -3355,7 +3355,7 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
 <script>
 (function(){
  var LIMIT=6, expanded={};
- var IDS=['list','ads','doctorsList','carsList','jobList','lostList','inqList'];
+ var IDS=['list','ads','doctorsList','carsList','reList','jobList','lostList','inqList'];
  function searching(){
   var q=document.getElementById('q'); if(q&&q.value.trim())return true;
   var d=document.getElementById('docSearch'); if(d&&d.value.trim())return true;
@@ -3371,21 +3371,47 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
   if(c.length)return Array.prototype.slice.call(c);
   return Array.prototype.slice.call(box.children).filter(function(e){return !e.classList.contains('show-more-btn')&&!e.classList.contains('empty')});
  }
+ var expandedSearch={};
+ function cardName(c){var h=c.querySelector('.svc-name,h3,h4,strong');return (h?h.textContent:c.textContent).replace(/\s+/g,' ').trim();}
+ function reorder(box,cs,sorted){
+  var parents=[];
+  cs.forEach(function(c){if(parents.indexOf(c.parentNode)===-1)parents.push(c.parentNode);});
+  parents.forEach(function(p){
+   var kids=cs.filter(function(c){return c.parentNode===p;});
+   var want=kids.slice().sort(function(a,b){
+    return sorted?cardName(a).localeCompare(cardName(b),'ar'):(+a.dataset.origIdx)-(+b.dataset.origIdx);
+   });
+   var same=want.every(function(c,i){return c===kids[i];});
+   if(!same)want.forEach(function(c){p.appendChild(c);});
+  });
+  box._sorted=sorted;
+ }
  function apply(){
+  if(!searching())IDS.forEach(function(id){if(expandedSearch[id]){expanded[id]=false;expandedSearch[id]=false;}});
   IDS.forEach(function(id){
    var box=document.getElementById(id); if(!box)return;
-   var cs=cards(box), btn=box.parentNode.querySelector(':scope > .show-more-btn');
-   var showAll=expanded[id]||searching();
-   cs.forEach(function(c,i){c.style.display=(c.dataset.secHidden==='1'||(!showAll&&i>=LIMIT))?'none':'';});
+   var cs=cards(box), btn=box.parentNode.querySelector(':scope > .show-more-btn[data-showall-for="'+id+'"]');
+   if(box._origCounter==null)box._origCounter=0;
+   cs.forEach(function(c){if(c.dataset.origIdx==null)c.dataset.origIdx=box._origCounter++;});
+   reorder(box,cs,!!expanded[id]);
+   cs=cards(box);
+   var match=cs.filter(function(c){return c.dataset.secHidden!=='1';});
+   var shown=0;
+   cs.forEach(function(c){
+    if(c.dataset.secHidden==='1'){c.style.display='none';return;}
+    shown++;
+    c.style.display=(expanded[id]||shown<=LIMIT)?'':'none';
+   });
    box.querySelectorAll('h3').forEach(function(h){
     var g=h.nextElementSibling, vis=g&&Array.prototype.slice.call(g.querySelectorAll('.doc-card')).some(function(c){return c.style.display!=='none'});
     h.style.display=vis?'':'none'; if(g)g.style.display=vis?'':'none';
    });
-   if(cs.length>LIMIT&&!searching()){
-    if(!btn){btn=document.createElement('button');btn.className='btn show-more-btn';btn.style.cssText='display:inline-block;margin:6px 0 10px auto;width:auto;min-width:0';
-     btn.onclick=function(){expanded[id]=!expanded[id];apply();};
+   if(match.length>=1){
+    if(!btn){btn=document.createElement('button');btn.type='button';btn.className='btn show-more-btn';btn.setAttribute('data-showall-for',id);
+     btn.style.cssText='display:block;margin:6px 0 10px auto;width:fit-content;max-width:100%;min-width:0;white-space:normal';
+     btn.onclick=function(){expanded[id]=!expanded[id];if(expanded[id]&&searching())expandedSearch[id]=true;apply();};
      box.parentNode.insertBefore(btn,box);}
-    btn.textContent=expanded[id]?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+cs.length+')';
+    btn.textContent=expanded[id]?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+match.length+') مرتبة أبجديا';
     btn.style.display='block';
    } else if(btn) btn.style.display='none';
   });
@@ -3512,8 +3538,8 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   var bar=document.getElementById('dir-bar-'+sec.id);
   var searchingNow=searching;
   bar.innerHTML='<span class="dir-count">المعروض '+shown.length+' من '+list.length+'</span>'
-   +(list.length>6&&!st.all?'<button class="btn" type="button" data-dir-all="'+sec.id+'">👁️ إظهار الكل ('+list.length+')</button>':'')
-   +(st.all&&list.length>6?'<button class="btn" type="button" data-dir-less="'+sec.id+'">🙈 إخفاء وإظهار الأحدث فقط</button>':'')
+   +(list.length>=1&&!st.all?'<button class="btn" type="button" data-dir-all="'+sec.id+'">👁️ إظهار الكل ('+list.length+') مرتبة بالنوع ثم الاسم</button>':'')
+   +(st.all&&list.length>=1?'<button class="btn" type="button" data-dir-less="'+sec.id+'">🙈 إخفاء وإظهار الأحدث فقط</button>':'')
    +(!st.all&&shown.length<list.length?'<button class="btn" type="button" data-dir-more="'+sec.id+'">إظهار المزيد</button>':'');
   box.innerHTML=shown.length?shown.map(function(x){return card(sec,x);}).join(''):'<div class="dir-empty">لا توجد نتائج مطابقة في هذا القسم — جرّب كلمة بحث أخرى أو امسح التصفية.<br><br><button class="btn" type="button" data-dir-empty-clear="'+sec.id+'">✕ مسح بحث هذا القسم</button></div>';
   var _ec=box.querySelector('[data-dir-empty-clear]');if(_ec)_ec.onclick=function(){var _cb=document.querySelector('[data-dir-clear="'+sec.id+'"]');if(_cb)_cb.click();};
