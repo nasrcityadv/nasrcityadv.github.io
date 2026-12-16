@@ -3471,7 +3471,7 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   var st=state[sec.id],q=norm(st.q);
   return sec.items.filter(function(x){
    if(st.type&&x.type!==st.type)return false;
-   if(st.area&&x.area!==st.area)return false;
+   if(st.area&&x.area!==st.area&&norm(x.address||'').indexOf(norm(st.area))===-1)return false;
    var rawHay=sec.title+' '+x.name+' '+x.type+' '+x.area+' '+(x.address||'')+' '+(x.description||'');
    if(st.q&&!(window.SmartSearch?SmartSearch.match(rawHay,st.q):norm(rawHay).indexOf(q)>-1))return false;
    if(st.gq&&!(window.SmartSearch?SmartSearch.match(rawHay,st.gq):norm(rawHay).indexOf(norm(st.gq))>-1))return false;
@@ -3523,16 +3523,20 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
    var types=typesOf(sec),areas=areasOf(sec);
    return '<div class="card dir-sec" id="dir-'+sec.id+'"><h2>'+sec.icon+' '+esc(sec.title)+' ('+sec.items.length+')</h2>'
     +(sec.desc?'<p>'+esc(sec.desc)+'</p>':'')
-    +'<div class="dir-controls"><input type="search" id="dir-q-'+sec.id+'" placeholder="ابحث بالاسم أو النوع أو العنوان..." aria-label="بحث '+esc(sec.title)+'">'
-    +'<select id="dir-type-'+sec.id+'" aria-label="تصفية بحسب النوع"><option value="">كل الأنواع</option>'+types.map(function(t){return '<option>'+esc(t)+'</option>';}).join('')+'</select>'
-    +(areas.length>1?'<select id="dir-area-'+sec.id+'" aria-label="تصفية بحسب الحي أو المنطقة"><option value="">كل الأحياء والمناطق</option>'+areas.map(function(a){return '<option>'+esc(a)+'</option>';}).join('')+'</select>':'')
+    +'<div class="dir-controls combo-controls"><select id="dir-type-'+sec.id+'" aria-label="اختر الصنف"><option value="">كل الأصناف</option>'+types.map(function(t){return '<option>'+esc(t)+'</option>';}).join('')+'</select>'
+    +'<select id="dir-area-'+sec.id+'" aria-label="اختر الحي أو المنطقة">'+(typeof areaOptionsHtml==='function'?areaOptionsHtml(true):'<option value="الكل">كل الأحياء والمناطق</option>'+areas.map(function(a){return '<option>'+esc(a)+'</option>';}).join(''))+'</select>'
+    +'<input type="search" id="dir-q-'+sec.id+'" placeholder="اسم الخدمة..." aria-label="بحث '+esc(sec.title)+'">'
+    +'<button class="btn combo-search" type="button" data-dir-search="'+sec.id+'">🔍 بحث</button>'
+    +'<button class="btn-ghost combo-clear" type="button" data-dir-clear="'+sec.id+'">✕ مسح</button>'
     +'</div><div class="dir-bar" id="dir-bar-'+sec.id+'"></div><div class="dir-grid" id="dir-list-'+sec.id+'"></div></div>';
   }).join('');
   root.innerHTML=html;
   DATA.forEach(function(sec){
    var q=document.getElementById('dir-q-'+sec.id),t=document.getElementById('dir-type-'+sec.id),a=document.getElementById('dir-area-'+sec.id);
-   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=a?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?60:6;render(sec);}
+   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=(a&&a.value!=='الكل')?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?60:6;render(sec);}
    q.addEventListener('input',upd);t.addEventListener('change',upd);if(a)a.addEventListener('change',upd);
+   var sb=document.querySelector('[data-dir-search="'+sec.id+'"]');if(sb)sb.onclick=function(){upd();var l=document.getElementById('dir-list-'+sec.id);if(l)l.scrollIntoView({behavior:'smooth',block:'start'});};
+   var cb=document.querySelector('[data-dir-clear="'+sec.id+'"]');if(cb)cb.onclick=function(){q.value='';t.value='';if(a)a.value='الكل';upd();};
    render(sec);
   });
  }
@@ -3621,6 +3625,26 @@ var GROUPS=[
  ['استفسار','استفسارات','سؤال','inquiry','inquiries','question','questions'],
  ['خدمه','خدمات','service','services'],
  ['اعلان','اعلانات','عروض','عرض','ads','advertisement','offres','annonces'],
+ ['انترنت','مركز انترنت','سايبر','internet','cyber','internet cafe','طباعه','تصوير','printing','photocopy','impression'],
+ ['ستائر','ستاره','curtains','curtain','rideaux','تنجيد','upholstery','tapisserie','اقمشه','fabric','tissu','مفروشات'],
+ ['دعايه','اعلان دعائي','advertising','publicite','خطاط','خط','calligrapher','calligraphy','لافتات','بانر','banner','signage','enseigne','جرافيك','graphic design','تصميم'],
+ ['مخبز','مخابز','bakery','boulangerie','عيش','خبز','bread','pain'],
+ ['سوبر ماركت','بقاله','بقالات','supermarket','grocery','epicerie','ماركت','market'],
+ ['معمل','تحاليل','اشعه','laboratory','radiology','laboratoire','radiologie'],
+ ['حضانه','حضانات','nursery','preschool','kindergarten','creche','روضه'],
+ ['حلاقه','حلاق','كوافير','تجميل','barber','hair salon','beauty salon','coiffure','سبا','spa'],
+ ['صرافه','تحويل اموال','money exchange','currency exchange','change'],
+ ['موبايلات','موبايل','هواتف','mobile','phones','telephone','الكترونيات','electronics','electronique'],
+ ['اثاث','ديكور','furniture','meubles','decoration'],
+ ['اجهزه كهربائيه','appliances','electromenager','ادوات منزليه','kitchen','cuisine'],
+ ['ذهب','مجوهرات','gold','jewelry','bijoux','ساعات','watches','montres','نظارات','بصريات','optician','lunettes'],
+ ['عطور','عطر','perfume','parfum','مستحضرات','cosmetics','cosmetique','هدايا','gifts','cadeaux','ورود','زهور','florist','fleurs'],
+ ['وقود','بنزين','محطه بنزين','gas station','petrol','essence','عطاره','اعشاب','herbal','herbes','العاب اطفال','toys','jouets'],
+ ['صيانه سيارات','قطع غيار','auto repair','car repair','garage','اطارات','كاوتش','tires','pneus'],
+ ['سباكه','سباك','plumber','plombier','كهرباء','كهربائي','electrician','electricien','نجاره','نجار','carpenter','menuisier','دهانات','painter','peinture','مواد بناء','hardware','quincaillerie','تنظيف','cleaning','nettoyage','مكافحه حشرات','pest control'],
+ ['بيطري','حيوانات اليفه','veterinarian','vet','veterinaire','pet','animaux','مشتل','حدائق','garden','jardin'],
+ ['تدريب','دورات','training','formation','تحفيظ قران','قران','quran','ترجمه','translation','traduction','محاسبه','accounting','comptabilite','برمجه','software','programmation','تسويق','marketing'],
+ ['ملابس','احذيه','clothing','shoes','chaussures','ازياء','fashion','mode'],
  ['مدينه نصر','nasr city','cite nasr'],
  ['عباس العقاد','abbas el akkad','abbas','akkad','عقاد'],
  ['مكرم عبيد','makram ebeid','makram','ebeid'],
@@ -3718,7 +3742,10 @@ function buildUI(){
   var isNasr=!!document.querySelector('a[href="#dir-realestate"]')||(window.DIRECTORIES||[]).some(function(s){return s.id==='realestate';});
   reSection.innerHTML='<h2>🏠 العقارات <span id="reCount"></span></h2>'
    +'<p style="text-align:center;font-weight:700">شقق وفيلات ومحلات للبيع والإيجار من إعلانات المنصة، وابحث فيها بالعربية أو English أو Français.</p>'
-   +'<div class="re-controls"><input type="search" id="reSearch" placeholder="ابحث في العقارات: شقة، فيلا، appartement...">'
+   +'<div class="re-controls combo-controls"><select id="reType" aria-label="اختر نوع العقار"><option value="">كل الأنواع</option><option>بيع</option><option>إيجار</option></select>'
+   +'<select id="reArea" aria-label="اختر الحي أو المنطقة">'+(typeof areaOptionsHtml==='function'?areaOptionsHtml(true):'<option value="الكل">كل الأحياء والمناطق</option>')+'</select>'
+   +'<input type="search" id="reSearch" placeholder="اسم أو وصف العقار...">'
+   +'<button class="btn combo-search" type="button" id="reSearchBtn">🔍 بحث</button>'
    +'<button class="btn" type="button" onclick="openModal(\'propertyModal\')">🏠 أضف إعلان عقار</button>'
    +(isNasr?'<a class="btn" href="#dir-realestate" style="text-decoration:none">🏢 مكاتب التسويق العقاري</a>':'')
    +'</div><div class="re-grid" id="reList"></div>'
@@ -3726,6 +3753,8 @@ function buildUI(){
   cars.after(reSection);
   reList=el('reList');reEmpty=el('reEmpty');reSearch=el('reSearch');reCount=el('reCount');
   var t;reSearch.addEventListener('input',function(){clearTimeout(t);t=setTimeout(renderRealEstate,150);});
+  ['reType','reArea'].forEach(function(id){var s2=el(id);if(s2)s2.addEventListener('change',renderRealEstate);});
+  var rb=el('reSearchBtn');if(rb)rb.onclick=function(){renderRealEstate();if(reList)reList.scrollIntoView({behavior:'smooth'});};
  }
 }
 function isProperty(a){
@@ -3739,7 +3768,8 @@ function renderRealEstate(){
  if(!reList)return;
  var gq=(el('q')||{}).value||'',rq=reSearch?reSearch.value:'';
  var all=propertyAds();
- var list=all.filter(function(a){return matchObj(a,gq)&&matchObj(a,rq);});
+ var rt=(el('reType')||{}).value||'',ra=(el('reArea')||{}).value||'';
+ var list=all.filter(function(a){return matchObj(a,gq)&&matchObj(a,rq)&&(!rt||a.type===rt)&&(!ra||ra==='الكل'||a.area===ra||matchObj(a,ra));});
  if(reCount)reCount.textContent='('+all.length+')';
  reEmpty.style.display=list.length?'none':'block';
  reEmpty.textContent=all.length?'لا توجد عقارات مطابقة لبحثك — جرّب كلمة أخرى أو امسح البحث.':'لا توجد إعلانات عقارات منشورة حاليا — أضف أول إعلان عقار وسيظهر فورا هنا وفي الإعلانات.';
@@ -3849,5 +3879,167 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- ===== نهاية البحث الشامل الذكي ===== -->
+<!-- ===== تنسيق البحث: صنف ثم حي ثم اسم ثم زر بحث ===== -->
+<style>
+.combo-controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:stretch}
+.combo-controls select{flex:1 1 190px;max-width:100%;background:#dbeafe;border:3px solid #0d9488;border-radius:999px;padding:12px 18px;font-size:16.5px;font-weight:700;color:#134e4a;font-family:inherit;min-height:52px}
+.combo-controls input[type=search]{flex:2 1 220px;min-height:52px}
+.combo-controls .combo-search{flex:0 1 auto;min-height:52px;padding:12px 26px;font-size:17px}
+.combo-controls .combo-clear{flex:0 1 auto;min-height:52px}
+@media(max-width:640px){.combo-controls select,.combo-controls input[type=search]{flex:1 1 100%}.combo-controls .combo-search{flex:1 1 60%}.combo-controls .combo-clear{flex:1 1 30%}}
+.cat-dir-badge{display:inline-block;background:#0f766e;color:#fff;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:900;margin-inline-start:6px;vertical-align:middle}
+#catDirLink{display:none;margin:10px 0;padding:11px 16px;background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;font-weight:800;text-align:center}
+#catDirLink a{color:#0f766e;font-weight:900}
+body.dark .combo-controls select{background:#1f2937;color:#a7f3d0}
+body.dark #catDirLink{background:#1f2937}
+</style>
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var CAT_DIR={'المدارس':'schools','الصيدليات':'pharmacies','المخابز':'bakeries','المكتبات':'libraries','المحامين':'lawyers','المدرسين':'teachers','الدكاترة':'doctors','مواد البناء':'homefix','البقالات':'supermarkets','المطاعم':'restaurants','معامل وأشعة':'labs','مستشفيات ووحدات صحية':'hospitals','خضار وفاكهة':'foodshops','جزارة ودواجن':'butchers','ملابس وأحذية':'clothing','موبايلات وإلكترونيات':'mobiles','حضانات':'nurseries','حلاقة وتجميل':'beauty','زراعة وبيطري':'vet','جامعات ومعاهد':'universities','بنوك وصرافة':'banks','فنادق وشقق فندقية':'hotels','مولات ومراكز تسوق':'malls','رياضة وجيم':'clubs','شركات ومكاتب':'companies','عقارات وسماسرة':'realestate','سيارات ومعارض':'autorepair','صيانة سيارات':'autorepair','أثاث وديكور':'furniture','سباكة وكهرباء ونجارة ودهانات':'homefix','تنظيف ومكافحة حشرات':'homefix','ترجمة وطباعة وتصوير':'training','محاسبة':'training','تسويق وتصميم وبرمجة':'training','بيطري وحيوانات أليفة':'vet','أجهزة كهربائية':'appliances','أدوات منزلية':'appliances','عطور ومستحضرات':'perfumes','هدايا وورود':'perfumes','سوبر ماركت':'supermarkets','أسماك ولحوم':'foodshops','حلويات':'foodshops','مراكز تدريب ولغات':'training','خدمات قانونية وتأمين':'lawyers','أدوات مكتبية وقرطاسية':'libraries','مقاهي وكافيهات':'cafes','ذهب ومجوهرات':'gold','ساعات ونظارات':'gold','ألعاب وأطفال':'gas','خياطة وتطريز':'tailors','تحفيظ قرآن':'training','عطارة وأعشاب':'gas','حدائق ومشاتل':'vet','وقود وغاز':'gas','كمبيوتر وإنترنت':'internet'};
+function dirSec(id){return (window.DIRECTORIES||[]).filter(function(s){return s.id===id;})[0];}
+function areaSelect(id,label){
+ var s=document.createElement('select');s.id=id;s.setAttribute('aria-label',label||'اختر الحي أو المنطقة');
+ s.innerHTML=(typeof areaOptionsHtml==='function')?areaOptionsHtml(true):'<option value="الكل">كل الأحياء والمناطق</option>';
+ return s;
+}
+function clearBtn(fn){var b=document.createElement('button');b.type='button';b.className='btn-ghost combo-clear';b.textContent='✕ مسح';b.onclick=fn;return b;}
+
+/* البحث العام: قسم ثم حي ثم اسم ثم زر */
+function globalRow(){
+ var q=el('q');if(!q||el('globalClass'))return;
+ var row=q.closest('.search-row');if(!row)return;
+ row.classList.add('combo-controls');
+ var cls=document.createElement('select');cls.id='globalClass';cls.setAttribute('aria-label','اختر القسم');
+ var opts=[['','كل الأقسام'],['services','🛎️ الخدمات'],['doctors','🩺 الأطباء'],['directories','📚 الأدلة المتخصصة'],['cars-section','🚗 السيارات'],['realestate-section','🏠 العقارات'],['ads-section','📢 الإعلانات'],['jobs','💼 الوظائف'],['lost','🔍 المفقودات'],['inquiry','❓ الاستفسارات']];
+ (window.DIRECTORIES||[]).forEach(function(sec){opts.push(['dir-'+sec.id,sec.icon+' '+sec.title]);});
+ cls.innerHTML=opts.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join('');
+ row.insertBefore(cls,q);
+ var area=el('areaFilter');
+ if(area){row.insertBefore(area,q);var ar=document.querySelector('.area-row');if(ar)ar.style.display='none';}
+ q.placeholder='اسم الخدمة أو المحل أو الطبيب...';
+ var btn=row.querySelector('button');
+ if(btn){btn.textContent='🔍 بحث';btn.classList.add('combo-search');
+  btn.onclick=function(){if(window.SmartSearch)SmartSearch.applyGlobal();
+   var t=cls.value?el(cls.value):null;
+   (t||el('services')||row).scrollIntoView({behavior:'smooth'});};}
+ cls.addEventListener('change',function(){var t=cls.value?el(cls.value):null;if(t)t.scrollIntoView({behavior:'smooth'});});
+ row.appendChild(clearBtn(function(){cls.value='';if(area){area.value='الكل';if(typeof onAreaFilter==='function')onAreaFilter();}
+  if(window.SmartSearch)SmartSearch.clearGlobal();}));
+}
+
+/* الأطباء: تخصص ثم حي ثم اسم ثم زر */
+function doctorsRow(){
+ var ds=el('docSearch'),spec=el('docSpecFilter'),area=el('docAreaFilter');
+ if(!ds||!spec||!area||el('docCombo'))return;
+ var wrap=document.createElement('div');wrap.className='combo-controls';wrap.id='docCombo';
+ ds.placeholder='اسم الطبيب...';
+ var oldRow=ds.closest('.search-row');
+ var btn=oldRow?oldRow.querySelector('button'):null;
+ wrap.appendChild(spec);wrap.appendChild(area);wrap.appendChild(ds);
+ if(btn){btn.textContent='🔍 بحث';btn.classList.add('combo-search');wrap.appendChild(btn);}
+ wrap.appendChild(clearBtn(function(){ds.value='';spec.value='';area.value='الكل';if(typeof renderDoctors==='function')renderDoctors();}));
+ if(oldRow)oldRow.replaceWith(wrap);
+ var specRow=area.parentNode; /* الحاوية القديمة إن بقيت فارغة */
+}
+
+/* الخدمات: تصنيف ثم حي ثم اسم ثم زر + شارة الدليل */
+function servicesRow(){
+ var sec=el('services');if(!sec||el('svcCombo'))return;
+ var wrap=document.createElement('div');wrap.className='combo-controls';wrap.id='svcCombo';
+ var cls=document.createElement('select');cls.id='svcClass';cls.setAttribute('aria-label','اختر التصنيف');
+ cls.innerHTML='<option value="الكل">كل التصنيفات</option>'+(window.CATS||[]).map(function(c){
+  var d=CAT_DIR[c]&&dirSec(CAT_DIR[c]);
+  return '<option value="'+esc(c)+'">'+esc(c)+(d?' ('+d.items.length+' في الدليل)':'')+'</option>';}).join('');
+ var area=areaSelect('svcArea');
+ var name=document.createElement('input');name.type='search';name.id='svcName';name.placeholder='اسم الخدمة أو المحل...';
+ var btn=document.createElement('button');btn.type='button';btn.className='btn combo-search';btn.textContent='🔍 بحث';
+ function apply(scroll){
+  if(typeof activeCat!=='undefined')window.activeCat=cls.value;
+  var af=el('areaFilter');if(af){af.value=area.value;if(typeof onAreaFilter==='function')onAreaFilter();}
+  var q=el('q');if(q&&q.value!==name.value){q.value=name.value;if(typeof onSearch==='function')onSearch();}
+  if(typeof fillCats==='function')fillCats();
+  if(typeof render==='function')render();
+  catDirLink(cls.value);
+  if(scroll){var l=el('list');if(l)l.scrollIntoView({behavior:'smooth'});}
+ }
+ cls.addEventListener('change',function(){apply(false);});
+ area.addEventListener('change',function(){apply(false);});
+ var t;name.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){apply(false);},200);});
+ btn.onclick=function(){apply(true);};
+ wrap.appendChild(cls);wrap.appendChild(area);wrap.appendChild(name);wrap.appendChild(btn);
+ wrap.appendChild(clearBtn(function(){cls.value='الكل';area.value='الكل';name.value='';apply(false);}));
+ var h=sec.querySelector('h2');if(h)h.after(wrap);
+ var link=document.createElement('div');link.id='catDirLink';wrap.after(link);
+}
+function catDirLink(cat){
+ var link=el('catDirLink');if(!link)return;
+ var d=cat&&CAT_DIR[cat]&&dirSec(CAT_DIR[cat]);
+ if(d){link.style.display='block';
+  link.innerHTML='📚 يوجد دليل متخصص ممتلئ لهذا التصنيف: <a href="#dir-'+d.id+'">'+d.icon+' '+esc(d.title)+' ('+d.items.length+' جهة) — افتحه وابحث فيه بالصنف والحي والاسم</a>';}
+ else link.style.display='none';
+}
+function catBadges(){
+ document.querySelectorAll('#cats .cat-btn').forEach(function(b){
+  if(b.querySelector('.cat-dir-badge'))return;
+  var nameEl=b.querySelector('.cat-name');if(!nameEl)return;
+  var d=CAT_DIR[nameEl.textContent.trim()]&&dirSec(CAT_DIR[nameEl.textContent.trim()]);
+  if(d){var s=document.createElement('span');s.className='cat-dir-badge';s.textContent=d.items.length;b.appendChild(s);
+   b.title='في الدليل المتخصص '+d.items.length+' جهة';}
+ });
+}
+
+/* أقسام الإعلانات والوظائف والمفقودات والاستفسارات والسيارات */
+function sectionRows(){
+ var defs=[['ads-section','ads',['type','category']],['jobs','jobs',['type','category']],
+  ['lost','lost',['type','category']],['inquiry','inquiries',['category','type']],
+  ['cars-section','cars',['brand','type','condition']]];
+ defs.forEach(function(def){
+  var sec=el(def[0]);if(!sec)return;
+  var wrap=sec.querySelector('.section-search');if(!wrap||wrap.dataset.combo)return;
+  wrap.dataset.combo='1';wrap.classList.add('combo-controls');
+  var input=wrap.querySelector('input'),btn=wrap.querySelector('button');
+  input.placeholder='اسم الخدمة أو الإعلان...';
+  var typeSel=document.createElement('select');typeSel.setAttribute('aria-label','اختر الصنف');
+  function fillTypes(){
+   var vals={};(window[def[1]]||[]).forEach(function(x){def[2].forEach(function(k){if(x&&x[k])vals[x[k]]=1;});});
+   var cur=typeSel.value;
+   typeSel.innerHTML='<option value="">كل الأصناف</option>'+Object.keys(vals).sort().map(function(v){return '<option>'+esc(v)+'</option>';}).join('');
+   typeSel.value=cur;
+  }
+  fillTypes();
+  var area=areaSelect('sec-area-'+def[0]);
+  wrap.insertBefore(typeSel,input);wrap.insertBefore(area,input);
+  if(btn){btn.textContent='🔍 بحث';btn.classList.add('combo-search');}
+  function extra(){
+   var tv=typeSel.value,av=area.value;
+   sec.querySelectorAll('.service,.ad-card,.doc-card,.car-card,.simple-card').forEach(function(c){
+    if(c.style.display==='none'&&c.dataset.secHidden==='1')return;
+    var hay=c.textContent;
+    var hit=(!tv||(window.SmartSearch?SmartSearch.match(hay,tv):hay.indexOf(tv)>-1))
+     &&(!av||av==='الكل'||(window.SmartSearch?SmartSearch.match(hay,av):hay.indexOf(av)>-1));
+    c.style.display=hit?'':'none';
+   });
+  }
+  typeSel.addEventListener('change',function(){input.dispatchEvent(new Event('input'));extra();});
+  area.addEventListener('change',function(){input.dispatchEvent(new Event('input'));extra();});
+  input.addEventListener('input',function(){setTimeout(extra,0);});
+  if(btn)btn.addEventListener('click',function(){setTimeout(extra,0);});
+  wrap.appendChild(clearBtn(function(){input.value='';typeSel.value='';area.value='الكل';
+   input.dispatchEvent(new Event('input'));extra();}));
+  setInterval(fillTypes,4000);
+ });
+}
+
+function init(){globalRow();doctorsRow();servicesRow();sectionRows();catBadges();
+ var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(catBadges,200);})
+  .observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,50);});
+else setTimeout(init,50);
+})();
+</script>
+<!-- ===== نهاية تنسيق البحث ===== -->
 </body>
 </html>
