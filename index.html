@@ -4206,6 +4206,7 @@ groups.forEach(function(g){
    var sec=_norm(it.sec),nm=_norm(it.name);
    it._idx=idx;
    it._rank=(nm.indexOf(_nq)>-1)?3:((sec.indexOf(_nq)>-1)?2:1);
+   if(_docIntent&&/(طبيب|دكتور|عياد|مستشف|clinic|doctor|medecin)/.test(nm+' '+sec))it._rank=Math.max(it._rank,3);
    g._score=Math.max(g._score,it._rank);
  });
  g.items.sort(function(a,b){return (b._rank-a._rank)||(a._idx-b._idx);});
