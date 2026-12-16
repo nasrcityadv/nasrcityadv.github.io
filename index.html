@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>منصة خدمات وإعلانات مدينة نصر | Nasr City</title>
+<title>منصة خدمات وإعلانات مدينة نصر | أدلة متخصصة وإذاعة القرآن الكريم</title>
 <meta name="keywords" content="مدينة نصر,خدمات مدينة نصر,إعلانات مدينة نصر,وظائف,عقارات,سيارات,أطباء">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
@@ -1643,6 +1643,22 @@ body .service .print-action,body .doc-card .print-action{margin-top:-18px !impor
 
 <div class="wrap">
 
+<section class="card featured-services" id="featured-services" aria-label="⭐ خدمات مميزة لأهالي مدينة نصر">
+<h2>⭐ خدمات مميزة لأهالي مدينة نصر</h2>
+<p class="feat-intro">خدمات يومية مهمة في مكان واحد وبضغطة واحدة: إذاعة القرآن الكريم المصرية، ومواقيت الصلاة، وأرقام الطوارئ، وأقرب خدمة، والطقس وحاسبة الزكاة. الإضافة مجاناً، والمميز في البنر وحده بمقابل رمزي عبر الإدارة.</p>
+<div class="quran-radio" id="quran-radio">
+<div class="qr-title">📻 إذاعة القرآن الكريم المصرية</div>
+<div class="qr-controls">
+<button type="button" class="btn qr-play" id="quranPlayBtn" aria-label="تشغيل إذاعة القرآن الكريم المصرية">▶️ تشغيل الإذاعة</button>
+<button type="button" class="btn-ghost qr-vol" id="quranVolDown" aria-label="خفض الصوت">🔉 خفض الصوت</button>
+<button type="button" class="btn-ghost qr-vol" id="quranVolUp" aria-label="رفع الصوت">🔊 رفع الصوت</button>
+<a class="btn-ghost qr-official" href="https://misrquran.gov.eg/" target="_blank" rel="noopener">الاستماع من الموقع الرسمي للإذاعة</a>
+</div>
+<p class="qr-msg" id="quranMsg" aria-live="polite">اضغط «تشغيل الإذاعة» للاستماع مباشرة. لا يبدأ الصوت إلا بضغطك.</p>
+<audio id="quranAudio" preload="none"></audio>
+</div>
+<div class="feat-links"><a class="feat-link" href="#prayer-section">🕌 مواقيت الصلاة</a><a class="feat-link" href="#emergency">📞 أرقام الطوارئ</a><a class="feat-link" href="#near">📍 أقرب خدمة ليك</a><a class="feat-link" href="#tools">🌤️ الطقس وحاسبة الزكاة</a><a class="feat-link" href="#directories">📚 الأدلة المتخصصة (769)</a></div>
+</section>
 <div class="card" id="add">
 <h2>أضف للدليل — النشر فوري</h2>
 <p>املأ النموذج واضغط إرسال، وستظهر خدمتك أو إعلانك فورا في الدليل، ويمكنك البحث عنها مباشرة. لا توجد موافقة ولا انتظار ولا ترحيل يدوي.</p>
@@ -1924,8 +1940,8 @@ body .service .print-action,body .doc-card .print-action{margin-top:-18px !impor
 <input name="phone" required inputmode="tel" pattern="01[0-9]{9}" title="اكتب رقم مصري يبدأ بـ 01 ويتكون من 11 رقما" placeholder="01xxxxxxxxx">
 <label>رقم واتساب (اختياري)</label>
 <input name="whatsapp" inputmode="tel" placeholder="01xxxxxxxxx">
-<label>العنوان بالتفصيل *</label>
-<input name="address" required placeholder="مثال: 137 شارع مصطفى النحاس، بجوار...">
+<label>العنوان بالتفصيل (اختياري)</label>
+<input name="address" placeholder="مثال: 137 شارع مصطفى النحاس، بجوار...">
 <label>مواعيد العمل</label>
 <input name="hours" placeholder="مثال: يوميا من 9 صباحا حتى 10 مساء">
 <label>صورة واحدة للخدمة من جهازك (اختياري) — تُضغط تلقائيا لحجم صغير وتظهر في بطاقة الخدمة المنشورة</label>
@@ -2073,15 +2089,22 @@ function fillTicker(){document.getElementById("tickerMove").textContent="  •  
 var CAT_STYLE={"المدارس":["🎓","#2563eb","#e8f0fe"],"الجمعيات الخيرية":["❤️","#16a34a","#e8f7ec"],"الصيدليات":["💊","#0d9488","#e2f5f1"],"المخابز":["🍞","#ea580c","#fdeede"],"المكتبات":["📖","#7c3aed","#f0e8fd"],"المحامين":["⚖️","#374151","#e9edf1"],"المدرسين":["✏️","#7c3aed","#f0e8fd"],"الدكاترة":["🩺","#0d9488","#e2f5f1"],"مواد البناء":["🏗️","#ea580c","#fdeede"],"المهنيين":["🔧","#d97706","#fdf0d7"],"محلات":["🛍️","#db2777","#fdeaf2"],"البقالات":["🛒","#16a34a","#e8f7ec"],"المطاعم":["🍴","#dc2626","#fdeaea"],"معامل وأشعة":["🧪","#7c3aed","#f0e8fd"],"مستشفيات ووحدات صحية":["🛏️","#dc2626","#fdeaea"],"نقل وتوصيل ومواصلات":["🚚","#2563eb","#e8f0fe"],"خضار وفاكهة":["🥕","#16a34a","#e8f7ec"],"جزارة ودواجن":["🥩","#dc2626","#fdeaea"],"ملابس وأحذية":["👕","#7c3aed","#f0e8fd"],"موبايلات وإلكترونيات":["📱","#2563eb","#e8f0fe"],"حضانات":["👶","#db2777","#fdeaf2"],"حلاقة وتجميل":["✂️","#7c3aed","#f0e8fd"],"زراعة وبيطري":["🌾","#16a34a","#e8f7ec"],"قاعات وتصوير ومناسبات":["📸","#7c3aed","#f0e8fd"],"صيانة أجهزة وتكييف":["❄️","#0284c7","#e2f3fd"],"نظافة منزلية":["🧹","#0d9488","#e2f5f1"],"خدمات حكومية":["🏢","#374151","#e9edf1"],"أخرى":["📌","#374151","#e9edf1"],"الكل":["🔍","#374151","#e9edf1"],"جامعات ومعاهد":["🎓","#1d4ed8","#e3ecfd"],"بنوك وصرافة":["🏦","#0f766e","#e0f2ef"],"فنادق وشقق فندقية":["🏨","#b45309","#fdf0d7"],"مولات ومراكز تسوق":["🛍️","#db2777","#fdeaf2"],"سينما وترفيه":["🎬","#7c3aed","#f0e8fd"],"رياضة وجيم":["🏋️","#16a34a","#e8f7ec"],"شركات ومكاتب":["🏢","#374151","#e9edf1"],"عقارات وسماسرة":["🏠","#ea580c","#fdeede"],"سيارات ومعارض":["🚗","#2563eb","#e8f0fe"],"صيانة سيارات":["🔩","#d97706","#fdf0d7"],"أثاث وديكور":["🛋️","#92400e","#f7ead9"],"سباكة وكهرباء ونجارة ودهانات":["🪛","#0284c7","#e2f3fd"],"تنظيف ومكافحة حشرات":["🧼","#0d9488","#e2f5f1"],"توصيل وشحن":["📦","#b45309","#fdf0d7"],"ترجمة وطباعة وتصوير":["🌐","#1d4ed8","#e3ecfd"],"محاسبة":["🧮","#0f766e","#e0f2ef"],"تسويق وتصميم وبرمجة":["📣","#db2777","#fdeaf2"],"أمن وحراسة":["🛡️","#374151","#e9edf1"],"رعاية مسنين وتمريض منزلي":["🤲","#16a34a","#e8f7ec"],"بيطري وحيوانات أليفة":["🐾","#65a30d","#eff7dc"],"أجهزة كهربائية":["🔌","#0284c7","#e2f3fd"],"أدوات منزلية":["🍽️","#ea580c","#fdeede"],"عطور ومستحضرات":["🧴","#db2777","#fdeaf2"],"هدايا وورود":["💐","#e11d48","#fde8ee"],"سوبر ماركت":["🧺","#16a34a","#e8f7ec"],"أسماك ولحوم":["🐟","#0284c7","#e2f3fd"],"حلويات":["🍰","#db2777","#fdeaf2"],"مراكز تدريب ولغات":["🗣️","#7c3aed","#f0e8fd"],"خدمات قانونية وتأمين":["📋","#374151","#e9edf1"],"أدوات مكتبية وقرطاسية":["🖊️","#2563eb","#e8f0fe"],"مقاهي وكافيهات":["☕","#92400e","#f7ead9"],"ذهب ومجوهرات":["💍","#b45309","#fdf0d7"],"ساعات ونظارات":["⌚","#374151","#e9edf1"],"ألعاب وأطفال":["🧸","#db2777","#fdeaf2"],"خياطة وتطريز":["🧵","#7c3aed","#f0e8fd"],"تحفيظ قرآن":["📖","#16a34a","#e8f7ec"],"عطارة وأعشاب":["🌿","#65a30d","#eff7dc"],"حدائق ومشاتل":["🌳","#16a34a","#e8f7ec"],"وقود وغاز":["⛽","#dc2626","#fdeaea"],"نقل أثاث وعفش":["🛻","#2563eb","#e8f0fe"],"إصلاح موبايلات":["🛠️","#0284c7","#e2f3fd"],"كمبيوتر وإنترنت":["💻","#1d4ed8","#e3ecfd"]};
 function fillCats(){
   var c=document.getElementById("cats"); c.innerHTML="";
-  ["الكل"].concat(CATS).forEach(function(cat){
-    var s=CAT_STYLE[cat]||["📌","#374151","#e9edf1"];
-    var b=document.createElement("button"); b.type="button"; b.className="cat-btn"+(cat===activeCat?" on":"");
-    b.style.borderColor=s[1]; b.style.background=s[2];
-    b.innerHTML="<span class='cat-icon' style='background:"+s[1]+"'>"+s[0]+"</span><span class='cat-name'>"+cat+"</span>";
-    b.onclick=function(){activeCat=cat; fillCats(); render(); updateUrl();}; c.appendChild(b);
-  });
-  var s=document.getElementById("catSelect"); s.innerHTML="";
-  CATS.forEach(function(cat){var o=document.createElement("option"); o.textContent=cat; s.appendChild(o);});
+var _counts={}; (typeof services!=="undefined"?services:[]).forEach(function(x){if(x.category)_counts[x.category]=(_counts[x.category]||0)+1;});
+var _present=CATS.filter(function(cat){return _counts[cat]>0;});
+Object.keys(_counts).forEach(function(cat){if(_present.indexOf(cat)===-1)_present.push(cat);});
+_present.sort(function(a,b){return (_counts[b]-_counts[a])||a.localeCompare(b,"ar");});
+["الكل"].concat(_present).forEach(function(cat){
+var b=document.createElement("button"); b.type="button"; b.className="cat-btn"+(cat===activeCat?" on":"");
+b.style.borderColor="#0f766e"; b.style.background="#ecfdf5";
+var _n=cat==="الكل"?(typeof services!=="undefined"?services.length:0):_counts[cat];
+b.innerHTML="<span class='cat-name'>"+cat+" ("+_n+")</span>";
+b.onclick=function(){activeCat=cat; fillCats(); render(); updateUrl();}; c.appendChild(b);
+});
+if(_present.length<CATS.length){var _all=document.createElement("button");_all.type="button";_all.className="cat-btn";_all.innerHTML="<span class='cat-name'>كل التصنيفات ("+CATS.length+") — الفارغة في نموذج الإضافة</span>";_all.onclick=function(){var sel=document.getElementById("catSelect");openModal("serviceModal");if(sel)sel.focus();};c.appendChild(_all);}
+var s=document.getElementById("catSelect"); var _prev=s.value; s.innerHTML="";
+var _ph=document.createElement("option"); _ph.value=""; _ph.textContent="اختر التصنيف"; _ph.disabled=true; _ph.selected=true; s.appendChild(_ph);
+CATS.forEach(function(cat){var o=document.createElement("option"); o.value=cat; o.textContent=cat; s.appendChild(o);});
+if(_prev&&CATS.indexOf(_prev)>-1)s.value=_prev;
 }
 function getParams(){var p=new URLSearchParams(location.search); return {q:p.get("q")||"",cat:p.get("cat")||"الكل",area:p.get("area")||"الكل"};}
 function updateUrl(){
@@ -2283,7 +2306,9 @@ function saveToDB(path,data,msgId,modalId){
   data.createdAt=new Date().toISOString();
   if(dbReady){
     db.ref(path).push(data).then(function(){
-      document.getElementById(msgId).textContent="تم النشر مباشرة — ظهرت الآن في الدليل ويمكنك البحث عنها فورا.";
+document.getElementById(msgId).textContent="تم النشر مباشرة — ظهرت الآن في الدليل ويمكنك البحث عنها فورا.";
+var _f=document.querySelector('form');document.querySelectorAll('.modal.open').forEach(function(m){m.classList.remove('open');});
+var _sec=document.getElementById(path==='ads'?'ads-section':'services');if(_sec)setTimeout(function(){_sec.scrollIntoView({behavior:'smooth'});},350);
     }).catch(function(err){
       document.getElementById(msgId).textContent="تعذر الحفظ في قاعدة البيانات: "+err.message;
     });
@@ -2304,8 +2329,9 @@ function bindForm(formId,msgId,path){
     e.preventDefault();
     var fd=new FormData(e.target); var data={}; fd.forEach(function(v,k){data[k]=v;});
     if(path==="ads"){var fc=e.target.querySelector('input[name="featured"]'); data.featured=!!(fc&&fc.checked);}
-    saveToDB(path,data,msgId);
-    e.target.reset();
+var _btn=e.target.querySelector('button[type="submit"],.sticky-submit button');if(_btn){_btn.disabled=true;setTimeout(function(){_btn.disabled=false;},2500);}
+saveToDB(path,data,msgId);
+setTimeout(function(){e.target.reset();e.target.dataset.dupConfirmed='';},600);
   });
 }
 bindForm("serviceForm","serviceMsg","services");
@@ -2335,7 +2361,7 @@ function applyAdminTheme(t){
 function listen(path,assign){
   db.ref(path).on("value",function(snap){
     var v=snap.val()||{}; assign(Object.keys(v).map(function(k){var o=v[k]; o._id=k; return o;}).reverse());
-    if(path==="services")window.__servicesLoaded=true;
+    if(path==="services")window.__servicesLoaded=true; if(typeof fillCats==="function")fillCats();
     if(path==="ads")window.__adsLoaded=true;
     render();
   });
@@ -2908,7 +2934,7 @@ setInterval(fillTicker,5000);
 <label>الحي / المنطقة *</label>
 <select name="area" class="area-select" required></select>
 <label>عنوان العيادة *</label>
-<input name="address" required placeholder="مثال: شارع مصطفى النحاس، بجوار...">
+<input name="address" placeholder="مثال: شارع مصطفى النحاس، بجوار...">
 <label>رقم الهاتف / الحجز *</label>
 <input name="phone" required inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx">
 <label>رقم واتساب (اختياري)</label>
@@ -2937,6 +2963,10 @@ function fillDoctorSpecs(){
   var af=document.getElementById("docAreaFilter");
   if(af&&typeof areaOptionsHtml==="function")af.innerHTML=areaOptionsHtml(true);
 }
+window.__docLimit=window.__docLimit||6; window.__docAll=false;
+function docMore(){window.__docLimit+=20;renderDoctors();}
+function docShowAll(){window.__docAll=true;window.__docLimit=60;renderDoctors();var step=function(){if(window.__docLimit<10000){window.__docLimit+=60;renderDoctors();if(window.__docLimit< (window.__docTotal||0))requestAnimationFrame(step);}};requestAnimationFrame(step);}
+function docShowLess(){window.__docAll=false;window.__docLimit=6;renderDoctors();document.getElementById("doctors").scrollIntoView({behavior:"smooth"});}
 function renderDoctors(){
   var box=document.getElementById("doctorsList"); if(!box)return;
   var q=((document.getElementById("docSearch")||{}).value||"").trim();
@@ -2958,9 +2988,12 @@ function renderDoctors(){
     var sp=String(a.specialty||"").localeCompare(String(b.specialty||""),"ar");
     return sp!==0?sp:String(a.name||"").localeCompare(String(b.name||""),"ar");
   });
-  document.getElementById("doctorsEmpty").style.display=(list.length||!window.__doctorsLoaded)?"none":"block";
-  var html="",lastSpec=null;
-  list.forEach(function(d){
+var _sig=[q,spec,area,gq].join("|"); if(window.__docSig!==_sig){window.__docSig=_sig;window.__docLimit=6;window.__docAll=false;}
+window.__docTotal=list.length;
+var _shownList=list.slice(0,window.__docLimit);
+document.getElementById("doctorsEmpty").style.display=(list.length||!window.__doctorsLoaded)?"none":"block";
+var html="",lastSpec=null;
+_shownList.forEach(function(d){
     if(d.specialty!==lastSpec){
       if(lastSpec!==null)html+="</div>";
       lastSpec=d.specialty;
@@ -2988,7 +3021,14 @@ function renderDoctors(){
       +"</div>";
   });
   if(lastSpec!==null)html+="</div>";
-  box.innerHTML=html;
+  box.innerHTML=html+docBarHtml(list.length,_shownList.length);
+}
+function docBarHtml(total,shown){
+ if(!total)return "";
+ var h='<div class="dir-bar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:12px 0"><span class="dir-count">المعروض '+shown+' من '+total+' طبيباً</span>';
+ if(shown<total)h+='<button class="btn" type="button" onclick="docMore()">عرض المزيد (20)</button><button class="btn" type="button" onclick="docShowAll()">👁️ إظهار الكل ('+total+')</button>';
+ if(shown>6)h+='<button class="btn-ghost" type="button" onclick="docShowLess()">🙈 إخفاء وإظهار أول 6 فقط</button>';
+ return h+'</div>';
 }
 fillDoctorSpecs();
 if(typeof fillAreas==="function")fillAreas();
@@ -3356,7 +3396,7 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
 <script>
 (function(){
  var LIMIT=6, expanded={};
- var IDS=['list','ads','doctorsList','carsList','reList','jobList','lostList','inqList'];
+ var IDS=['list','ads','carsList','reList','jobList','lostList','inqList']; /* الأطباء بعرض تدريجي داخل renderDoctors */
  function searching(){
   var q=document.getElementById('q'); if(q&&q.value.trim())return true;
   var d=document.getElementById('docSearch'); if(d&&d.value.trim())return true;
@@ -3545,8 +3585,8 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   box.innerHTML=shown.length?shown.map(function(x){return card(sec,x);}).join(''):'<div class="dir-empty">لا توجد نتائج مطابقة في هذا القسم — جرّب كلمة بحث أخرى أو امسح التصفية.<br><br><button class="btn" type="button" data-dir-empty-clear="'+sec.id+'">✕ مسح بحث هذا القسم</button></div>';
   var _ec=box.querySelector('[data-dir-empty-clear]');if(_ec)_ec.onclick=function(){var _cb=document.querySelector('[data-dir-clear="'+sec.id+'"]');if(_cb)_cb.click();};
   bar.querySelectorAll('[data-dir-all]').forEach(function(b){b.onclick=function(){state[sec.id].all=true;render(sec);};});
-  bar.querySelectorAll('[data-dir-less]').forEach(function(b){b.onclick=function(){var s=state[sec.id];s.all=false;s.limit=(s.q||s.type||s.area||s.gq)?60:6;render(sec);};});
-  bar.querySelectorAll('[data-dir-more]').forEach(function(b){b.onclick=function(){state[sec.id].limit+=60;render(sec);};});
+  bar.querySelectorAll('[data-dir-less]').forEach(function(b){b.onclick=function(){var s=state[sec.id];s.all=false;s.limit=(s.q||s.type||s.area||s.gq)?20:6;render(sec);};});
+  bar.querySelectorAll('[data-dir-more]').forEach(function(b){b.onclick=function(){state[sec.id].limit+=20;render(sec);};});
  }
  function build(){
   var nav='<div class="card" id="directories"><h2>📚 أدلة متخصصة</h2><p>أقسام خاصة مجمعة ومرتبة بالنوع، ولكل قسم بحث بالاسم والنوع والحي مثل دليل الأطباء.</p><div class="dir-nav">'
@@ -3565,7 +3605,7 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   root.innerHTML=html;
   DATA.forEach(function(sec){
    var q=document.getElementById('dir-q-'+sec.id),t=document.getElementById('dir-type-'+sec.id),a=document.getElementById('dir-area-'+sec.id);
-   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=(a&&a.value!=='الكل')?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?60:6;render(sec);}
+   function upd(){var st=state[sec.id];st.q=q.value.trim();st.type=t.value;st.area=(a&&a.value!=='الكل')?a.value:'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?20:6;render(sec);}
    q.addEventListener('input',upd);t.addEventListener('change',upd);if(a)a.addEventListener('change',upd);
    var sb=document.querySelector('[data-dir-search="'+sec.id+'"]');if(sb)sb.onclick=function(){upd();var l=document.getElementById('dir-list-'+sec.id);if(l)l.scrollIntoView({behavior:'smooth',block:'start'});};
    var cb=document.querySelector('[data-dir-clear="'+sec.id+'"]');if(cb)cb.onclick=function(){q.value='';t.value='';if(a)a.value='الكل';upd();};
@@ -3573,7 +3613,7 @@ body.dark .dir-nav a{background:#1f2937;color:#a7f3d0}
   });
  }
  window.DirectoriesSearch={
-  setQuery:function(q){var counts={};DATA.forEach(function(sec){var st=state[sec.id];st.gq=q||'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?60:6;render(sec);counts[sec.id]=filtered(sec).length;});return counts;},
+  setQuery:function(q){var counts={};DATA.forEach(function(sec){var st=state[sec.id];st.gq=q||'';st.all=false;st.limit=(st.q||st.type||st.area||st.gq)?20:6;render(sec);counts[sec.id]=filtered(sec).length;});return counts;},
   counts:function(){var counts={};DATA.forEach(function(sec){counts[sec.id]=filtered(sec).length;});return counts;}
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
@@ -4157,8 +4197,30 @@ function refresh(force){
    +'<button type="button" class="btn" onclick="clearAllSearch()">✕ مسح البحث وعرض الكل</button>';
   return;
  }
- var cards=[];
- groups.forEach(function(g){g.items.forEach(function(it){if(cards.length<12)cards.push(it);});});
+var _norm=function(x){return String(x||'').replace(/ة/g,'ه').replace(/[ً-ٟ]/g,'').toLowerCase();};
+var _nq=_norm(q);
+var _docIntent=/طبيب|اطباء|دكتور|عياده|تخصص|doctor|docteur|medecin|clinic/.test(_nq);
+groups.forEach(function(g){
+ g._score=0;
+ g.items.forEach(function(it,idx){
+   var sec=_norm(it.sec),nm=_norm(it.name);
+   it._idx=idx;
+   it._rank=(nm.indexOf(_nq)>-1)?3:((sec.indexOf(_nq)>-1)?2:1);
+   g._score=Math.max(g._score,it._rank);
+ });
+ g.items.sort(function(a,b){return (b._rank-a._rank)||(a._idx-b._idx);});
+ if(g.key==='doctors'&&!_docIntent)g._score-=5;
+ if(g.key==='doctors'&&_docIntent)g._score+=5;
+});
+groups.sort(function(a,b){return b._score-a._score;});
+var cards=[],_docShown=0;
+groups.forEach(function(g){g.items.forEach(function(it){
+ if(cards.length>=12)return;
+ if(g.key==='doctors'&&!_docIntent&&_docShown>=2&&groups.some(function(x){return x.key!=='doctors'&&x.items.length;}))return;
+ if(g.key==='doctors')_docShown++;
+ cards.push(it);
+});});
+if(cards.length<12)groups.forEach(function(g){if(g.key==='doctors'&&!_docIntent)return;g.items.forEach(function(it){if(cards.length<12&&cards.indexOf(it)===-1)cards.push(it);});});
  panel.innerHTML='<div class="ur-title">وجدنا '+total+' نتيجة عن «'+esc(q)+'» — أول النتائج هنا مباشرة:</div>'
   +'<div class="ur-counts">'+groups.map(function(g){return esc(g.label)+' ('+g.items.length+')';}).join(' • ')
   +' — وكل النتائج مصفاة أيضا في أقسامها أسفل الصفحة.</div>'
@@ -4487,5 +4549,292 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- ===== نهاية قاعدة المحاذاة والألوان وعداد الزوار ===== -->
+<!-- ===== تحسينات تقرير قفادة 2026-12-17 ===== -->
+
+<style id="report-improvements-20261217-style">
+/* خط عناوين مقروء وألوان هادئة؛ أسماء المحلات تبقى حمراء كبيرة بقاعدة صلاح */
+html body h1,html body h2,html body h3{font-family:'Cairo','Tajawal',Tahoma,sans-serif !important}
+html body .card>h2,html body #tools h3,html body .modal .box h2{color:#0b5f57 !important}
+html body.dark .card>h2,html body.dark #tools h3,html body.dark .modal .box h2{color:#7dd3c8 !important}
+html body .svc-name{color:#b91c1c !important;font-size:22px !important;font-weight:900 !important;text-align:center !important}
+body{font-size:17px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 600px}
+#featured-services{scroll-margin-top:110px}
+.feat-intro{text-align:justify;line-height:1.9}
+.quran-radio{background:linear-gradient(180deg,#ecfdf5,#f0fdf4);border:2px solid #0f766e;border-radius:18px;padding:14px;margin:10px 0;text-align:center}
+body.dark .quran-radio{background:#12312c}
+.qr-title{font-size:21px;font-weight:900;color:#0b5f57;text-align:center;margin-bottom:10px}
+body.dark .qr-title{color:#7dd3c8}
+.qr-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.qr-controls>*{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.qr-play{font-size:18px !important;padding:12px 22px !important}
+.qr-msg{margin:10px 0 0;text-align:center;font-weight:700;line-height:1.8}
+.feat-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.feat-link{display:inline-flex;align-items:center;min-height:46px;padding:9px 16px;border-radius:999px;background:#fffbeb;border:2px solid #d97706;color:#7c2d12;font-weight:900;text-decoration:none;text-align:center}
+body.dark .feat-link{background:#2a2113;color:#fcd34d}
+/* تنقل مختصر */
+#navPill .nav-main,#navPill .nav-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#navPill .nav-more{margin-top:8px}
+#navPill .nav-more[hidden]{display:none !important}
+#navPill a,#navPill button{min-height:44px;text-align:center;justify-content:center}
+.add-menu{position:relative;display:inline-flex}
+.add-menu-list{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:300;background:#fff;border:2px solid #0f766e;border-radius:16px;padding:8px;min-width:230px;box-shadow:0 14px 34px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:6px}
+.add-menu-list[hidden]{display:none !important}
+.add-menu-list a,.add-menu-list button{justify-content:flex-start !important;text-align:right !important;width:100%}
+body.dark .add-menu-list{background:#1f2937}
+/* أدوات عائمة لا تغطي المحتوى */
+#zoom-tools-2026-12-14{display:none !important}
+body.show-zoom #zoom-tools-2026-12-14{display:flex !important}
+@media(max-width:900px){#wisdomFrame{position:static !important;width:auto !important;max-width:100% !important;margin:12px auto !important}}
+#toTop{bottom:calc(18px + env(safe-area-inset-bottom,0px)) !important}
+/* نماذج: زر نشر ثابت ومسميات في المنتصف بلون مميز */
+.modal .box form label{display:block;text-align:center !important;color:#0b5f57 !important;font-weight:900;margin-top:12px}
+body.dark .modal .box form label{color:#7dd3c8 !important}
+.modal .box form .sticky-submit{position:sticky;bottom:0;background:inherit;padding:10px 0 4px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.modal .box form .sticky-submit button{min-height:52px;font-size:17px !important;flex:1 1 200px;justify-content:center;text-align:center}
+.modal .box details.optional-fields{border:2px dashed #94a3b8;border-radius:16px;padding:10px 14px;margin-top:14px}
+.modal .box details.optional-fields>summary{cursor:pointer;text-align:center;font-weight:900;color:#0b5f57;min-height:44px;display:flex;align-items:center;justify-content:center}
+.form-video-link{display:block;text-align:center;font-weight:900;margin:8px 0}
+/* أدوات بطاقة إضافية */
+.card-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.card-tools button{min-height:44px;text-align:center;justify-content:center}
+.fav-on{background:#fef3c7 !important;color:#92400e !important;border:2px solid #d97706 !important}
+.published-ago{font-weight:800;color:#475569;text-align:center}
+body.dark .published-ago{color:#cbd5e1}
+/* وضع مبسط لكبار السن */
+body.simple-mode{font-size:20px !important;line-height:1.9}
+body.simple-mode button,body.simple-mode .btn,body.simple-mode .btn2,body.simple-mode .btn-ghost,body.simple-mode a.btn,body.simple-mode input,body.simple-mode select,body.simple-mode textarea{min-height:56px !important;font-size:19px !important}
+body.simple-mode .svc-name{font-size:27px !important}
+body.simple-mode .svc-meta{font-size:19px !important;line-height:1.9}
+body.simple-mode a[href^="tel:"]{font-size:22px !important;font-weight:900}
+body.simple-mode .card{border:3px solid #0b5f57 !important}
+body.simple-mode .ticker,body.simple-mode .search-guide{display:none !important}
+.simple-banner{display:none;text-align:center;font-weight:900;background:#fffbeb;border:2px solid #d97706;border-radius:14px;padding:10px;margin:10px 0;color:#7c2d12}
+body.simple-mode .simple-banner{display:block}
+#offlineBar{display:none;background:#7c2d12;color:#fff;text-align:center;font-weight:900;padding:10px;position:sticky;top:0;z-index:400}
+#offlineBar.on{display:block}
+@media(max-width:640px){.qr-controls>*{flex:1 1 42%}.feat-link{flex:1 1 42%;justify-content:center}.stats div{min-width:96px}}
+</style>
+
+
+<script id="report-improvements-20261217-script">
+(function(){
+'use strict';
+var SITE='nasr', PLACE='مدينة نصر';
+var STREAM='https://radio.xecod.com/station/quran-cairo', STREAM2='https://stream.radiojar.com/8s5u5tpdtwzuv';
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function arr(x){return Array.isArray(x)?x:[];}
+/* ===== إذاعة القرآن: تحميل عند أول ضغطة فقط، بديل عند الفشل، بلا تشغيل تلقائي ===== */
+function initRadio(){
+ var audio=el('quranAudio'),btn=el('quranPlayBtn'),msg=el('quranMsg');
+ if(!audio||!btn||btn.dataset.ready)return; btn.dataset.ready='1';
+ var triedFallback=false, playing=false;
+ audio.volume=0.85;
+ function setBtn(){btn.textContent=playing?'⏸️ إيقاف الإذاعة':'▶️ تشغيل الإذاعة';btn.setAttribute('aria-label',playing?'إيقاف إذاعة القرآن الكريم المصرية':'تشغيل إذاعة القرآن الكريم المصرية');}
+ function fail(){
+   if(!triedFallback){triedFallback=true;msg.textContent='تعذر البث الأول، نجرب البث الاحتياطي الآن...';audio.src=STREAM2;audio.load();audio.play().catch(fail);return;}
+   playing=false;setBtn();msg.innerHTML='تعذر تشغيل البث الآن. جرّب مرة أخرى بعد قليل، أو استمع من <a href="https://misrquran.gov.eg/" target="_blank" rel="noopener">الموقع الرسمي للإذاعة</a>.';
+ }
+ btn.addEventListener('click',function(){
+   if(playing){audio.pause();audio.removeAttribute('src');audio.load();playing=false;triedFallback=false;setBtn();msg.textContent='توقفت الإذاعة. اضغط «تشغيل الإذاعة» للاستماع مرة أخرى.';return;}
+   msg.textContent='جاري الاتصال بإذاعة القرآن الكريم المصرية...';
+   if(!audio.getAttribute('src')){audio.src=STREAM;}
+   audio.play().then(function(){playing=true;setBtn();msg.textContent='أنت تستمع الآن إلى إذاعة القرآن الكريم المصرية.';}).catch(fail);
+ });
+ audio.addEventListener('playing',function(){playing=true;setBtn();msg.textContent='أنت تستمع الآن إلى إذاعة القرآن الكريم المصرية.';});
+ audio.addEventListener('error',function(){if(playing||audio.getAttribute('src'))fail();});
+ var up=el('quranVolUp'),down=el('quranVolDown');
+ if(up)up.addEventListener('click',function(){audio.volume=Math.min(1,Math.round((audio.volume+0.15)*100)/100);msg.textContent='مستوى الصوت '+Math.round(audio.volume*100)+'% — وعلى آيفون تحكم بأزرار صوت الجهاز.';});
+ if(down)down.addEventListener('click',function(){audio.volume=Math.max(0,Math.round((audio.volume-0.15)*100)/100);msg.textContent='مستوى الصوت '+Math.round(audio.volume*100)+'% — وعلى آيفون تحكم بأزرار صوت الجهاز.';});
+}
+/* ===== تنقل مختصر + أضف للدليل + المزيد + وضع مبسط ===== */
+function openM(id){if(typeof openModal==='function')openModal(id);}
+function initNav(){
+ var nav=el('navPill'); if(!nav||nav.dataset.simplified)return; nav.dataset.simplified='1';
+ var addItems=[['serviceModal','🛎️ أضف خدمة'],['adModal','📢 أضف إعلان'],['doctorModal','🩺 أضف طبيب'],['carModal','🚗 أضف إعلان سيارة'],['propertyModal','🏠 أضف إعلان عقار'],['jobModal','💼 أضف وظيفة'],['lostModal','🔍 أضف مفقودات'],['inquiryModal','❓ أضف استفسار']];
+ var moreLinks=SITE==='gofada'
+  ? [['#services','🛎️ كل الخدمات'],['#directories','📚 الأدلة المتخصصة'],['#cars-section','🚗 السيارات'],['#ads-section','📢 العروض والإعلانات'],['#lost','🔍 مفقودات'],['#jobs','💼 وظائف'],['#inquiry','❓ استفسارات'],['#prayer-section','🕌 مواقيت الصلاة'],['#tools','🧰 خدمات مفيدة'],['#ethics','🤝 أخلاقيات الاستخدام'],['#site-comments','💬 التعليقات'],['#contact','📩 اتصل بنا'],['add-service.mp4','🎬 كيف تضيف خدمتك'],['add-ad.mp4','🎬 كيف تضيف إعلانك']]
+  : [['#services','🛎️ كل الخدمات'],['#directories','📚 الأدلة المتخصصة (769)'],['#cars-section','🚗 السيارات'],['#realestate-section','🏠 العقارات'],['#ads-section','📢 العروض والإعلانات'],['#lost','🔍 مفقودات'],['#jobs','💼 وظائف'],['#inquiry','❓ استفسارات'],['#prayer-section','🕌 مواقيت الصلاة'],['#tools','🧰 خدمات مفيدة'],['#ethics','🤝 أخلاقيات الاستخدام'],['#site-comments','💬 التعليقات'],['#contact','📩 اتصل بنا']];
+ nav.innerHTML=
+  '<div class="nav-main">'
+  +'<a class="on" href="#home">🏠 الرئيسية</a>'
+  +'<a href="#services">🛎️ الخدمات</a>'
+  +'<a href="#doctors">🩺 دليل الأطباء</a>'
+  +'<a href="#featured-services">📻 إذاعة القرآن الكريم المصرية</a>'
+  +'<a href="#emergency">📞 أرقام الطوارئ</a>'
+  +'<span class="add-menu"><button type="button" id="addMenuBtn" aria-haspopup="true" aria-expanded="false">➕ أضف للدليل</button>'
+  +'<span class="add-menu-list" id="addMenuList" hidden>'+addItems.map(function(x){return '<button type="button" data-add-modal="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</span></span>'
+  +'<button type="button" id="simpleModeBtn" aria-pressed="false">🔎 وضع مبسّط لكبار السن</button>'
+  +'<button type="button" id="navMoreBtn" aria-expanded="false">المزيد ▾</button>'
+  +'</div>'
+  +'<div class="nav-more" id="navMore" hidden>'
+  +moreLinks.map(function(x){return '<a href="'+x[0]+'"'+(/\.mp4$/.test(x[0])?' target="_blank" rel="noopener"':'')+'>'+x[1]+'</a>';}).join('')
+  +'<button type="button" id="zoomToggleBtn">🔍 أداة التكبير والتصغير</button>'
+  +'<button type="button" id="favFilterBtn" aria-pressed="false">⭐ مفضلتي فقط</button>'
+  +'</div>'
+  +'<div class="simple-banner">الوضع المبسّط مفعّل: خط أكبر وأزرار أطول وأرقام هاتف بارزة. إذاعة القرآن والبحث والإضافة كما هي في الأعلى.</div>';
+ var addBtn=el('addMenuBtn'),addList=el('addMenuList');
+ addBtn.addEventListener('click',function(e){e.stopPropagation();var open=addList.hidden;addList.hidden=!open;addBtn.setAttribute('aria-expanded',open?'true':'false');});
+ document.addEventListener('click',function(e){if(!addList.contains(e.target)){addList.hidden=true;addBtn.setAttribute('aria-expanded','false');}});
+ addList.querySelectorAll('[data-add-modal]').forEach(function(b){b.addEventListener('click',function(){addList.hidden=true;openM(b.getAttribute('data-add-modal'));});});
+ var moreBtn=el('navMoreBtn'),more=el('navMore');
+ moreBtn.addEventListener('click',function(){var open=more.hidden;more.hidden=!open;moreBtn.setAttribute('aria-expanded',open?'true':'false');moreBtn.textContent=open?'المزيد ▴':'المزيد ▾';});
+ el('zoomToggleBtn').addEventListener('click',function(){document.body.classList.toggle('show-zoom');});
+ var simpleBtn=el('simpleModeBtn');
+ function setSimple(on){document.body.classList.toggle('simple-mode',on);simpleBtn.setAttribute('aria-pressed',on?'true':'false');simpleBtn.textContent=on?'🔎 إيقاف الوضع المبسّط':'🔎 وضع مبسّط لكبار السن';try{localStorage.setItem(SITE+'_simple_mode',on?'1':'0');}catch(e){}}
+ simpleBtn.addEventListener('click',function(){setSimple(!document.body.classList.contains('simple-mode'));});
+ try{if(localStorage.getItem(SITE+'_simple_mode')==='1')setSimple(true);}catch(e){}
+ var favBtn=el('favFilterBtn');
+ favBtn.addEventListener('click',function(){var on=document.body.classList.toggle('fav-only');favBtn.setAttribute('aria-pressed',on?'true':'false');applyFavFilter();if(on)document.getElementById('services').scrollIntoView({behavior:'smooth'});});
+}
+/* ===== مفضلة محلية + بلاغ + سماع + مشاركة كاملة على كل بطاقة ===== */
+function favs(){try{return JSON.parse(localStorage.getItem(SITE+'_favorites')||'[]');}catch(e){return[];}}
+function saveFavs(f){try{localStorage.setItem(SITE+'_favorites',JSON.stringify(f));}catch(e){}}
+function cardKey(card){var n=card.querySelector('.svc-name,h3,h4');var name=n?n.textContent.trim():'';var tel=card.querySelector('a[href^="tel:"]');return name+'|'+(tel?tel.getAttribute('href'):'');}
+function applyFavFilter(){
+ var on=document.body.classList.contains('fav-only'),f=favs();
+ document.querySelectorAll('.service,.doc-card,.dir-card,.ad-card,.car-card,.simple-card').forEach(function(c){
+   if(on&&f.indexOf(cardKey(c))===-1){c.dataset.favHidden='1';c.style.display='none';}
+   else if(c.dataset.favHidden==='1'){c.dataset.favHidden='';c.style.display='';}
+ });
+}
+function agoText(card){
+ var t=card.textContent; if(/نُشر قبل|جديد/.test(t))return;
+}
+function enhanceCards(){
+ document.querySelectorAll('.service,.doc-card,.dir-card,.ad-card,.car-card,.simple-card').forEach(function(card){
+   if(card.querySelector('.card-tools'))return;
+   var nameEl=card.querySelector('.svc-name,h3,h4'); var name=nameEl?nameEl.textContent.trim():'خدمة';
+   var key=cardKey(card), f=favs(), isFav=f.indexOf(key)>-1;
+   var tools=document.createElement('div');tools.className='card-tools';
+   tools.innerHTML='<button type="button" class="btn-ghost fav-btn'+(isFav?' fav-on':'')+'" aria-pressed="'+(isFav?'true':'false')+'">'+(isFav?'⭐ في المفضلة':'☆ احفظ في المفضلة')+'</button>'
+    +'<button type="button" class="btn-ghost listen-btn">🔊 سماع الاسم والعنوان</button>'
+    +'<button type="button" class="btn-ghost share-full-btn">🔗 مشاركة بنص كامل</button>'
+    +'<button type="button" class="btn-ghost report-btn">⚠️ بلّغ عن بيانات خاطئة</button>';
+   card.appendChild(tools);
+   tools.querySelector('.fav-btn').addEventListener('click',function(){
+     var cur=favs(),i=cur.indexOf(key);
+     if(i>-1)cur.splice(i,1);else cur.push(key);
+     saveFavs(cur);var on=cur.indexOf(key)>-1;
+     this.className='btn-ghost fav-btn'+(on?' fav-on':'');this.textContent=on?'⭐ في المفضلة':'☆ احفظ في المفضلة';this.setAttribute('aria-pressed',on?'true':'false');
+     applyFavFilter();
+   });
+   tools.querySelector('.listen-btn').addEventListener('click',function(){
+     var meta=Array.prototype.map.call(card.querySelectorAll('.svc-meta'),function(m){return m.textContent.trim();}).join('. ');
+     var text=name+'. '+meta;
+     if('speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=0.92;speechSynthesis.speak(u);}
+     else alert(text);
+   });
+   tools.querySelector('.share-full-btn').addEventListener('click',function(){
+     var url=location.origin+location.pathname+'?q='+encodeURIComponent(name);
+     var text=card.textContent.replace(/\s+/g,' ').trim().slice(0,600)+'\nرابط مباشر: '+url;
+     if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+     else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){alert('تم نسخ نص الخدمة ورابطها المباشر.');});}
+     else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+   });
+   tools.querySelector('.report-btn').addEventListener('click',function(){
+     var url=location.origin+location.pathname+'?q='+encodeURIComponent(name);
+     var text='بلاغ عن بيانات خاطئة في دليل '+PLACE+':\nالاسم: '+name+'\nالرابط: '+url+'\nالبيان الخاطئ هو: ';
+     window.open('https://wa.me/201152673101?text='+encodeURIComponent(text),'_blank');
+   });
+ });
+ applyFavFilter();
+}
+/* ===== إخفاء الأقسام الفارغة من الواجهة الأولى دون حذفها ===== */
+function hideEmptySections(){
+ var q=(el('q')||{}).value||'';
+ var map=[['cars-section',arr(window.cars)],['ads-section',arr(window.ads)],['lost',arr(window.lost)],['jobs',arr(window.jobs)],['inquiry',arr(window.inquiries)],['realestate-section',arr(window.propertyAds||window.realestate)]];
+ if(SITE==='nasr')map.push(['doctors',arr(window.doctors)]);
+ map.forEach(function(pair){
+   var sec=el(pair[0]); if(!sec)return;
+   var target=location.hash==='#'+pair[0];
+   var hide=!q.trim()&&!target&&pair[1].length===0&&window.__dataLoaded!==false;
+   /* لا نخفي قبل وصول البيانات: ننتظر ظهور إحصاء أو بطاقات في أي قسم */
+   var anyData=arr(window.services).length+arr(window.ads).length+arr(window.doctors).length>0;
+   sec.style.display=(hide&&anyData)?'none':'';
+ });
+}
+/* ===== إحصاءات مفيدة فقط ===== */
+function tidyStats(){
+ document.querySelectorAll('.stats div').forEach(function(d){
+   var t=d.textContent.replace(/\s+/g,' ');
+   if(/100%|مجاني لأهل/.test(t))d.style.display='none';
+   if(/تصنيف/.test(t)&&SITE==='gofada')d.style.display='none';
+ });
+ var vc=el('visitorCount');
+ if(vc){var n=parseInt((vc.textContent||'').replace(/[^\d]/g,''),10);var box=el('visitorStat')||vc.closest('div');if(box&&(!n||n<50))box.style.display='none';else if(box)box.style.display='';}
+ if(SITE==='nasr'&&arr(window.DIRECTORIES).length&&!el('dirStat')){
+   var stats=document.querySelector('.stats');
+   if(stats){var total=window.DIRECTORIES.reduce(function(s,x){return s+arr(x.items).length;},0);
+     var d=document.createElement('div');d.id='dirStat';d.innerHTML='<b>'+total+'</b><span>جهة في '+window.DIRECTORIES.length+' دليلاً متخصصاً</span>';stats.appendChild(d);}
+ }
+}
+/* ===== نماذج: خطوتان، فيديو شرح، تنبيه تكرار هاتف دون منع النشر ===== */
+function enhanceForms(){
+ [['serviceForm','add-service.mp4','🎬 شاهد فيديو: كيف تضيف خدمتك'],['adForm','add-ad.mp4','🎬 شاهد فيديو: كيف تضيف إعلانك']].forEach(function(cfg){
+   var form=el(cfg[0]); if(!form||form.dataset.enhanced)return; form.dataset.enhanced='1';
+   if(SITE==='gofada'&&!form.querySelector('.form-video-link')){
+     var a=document.createElement('a');a.className='form-video-link';a.href=cfg[1];a.target='_blank';a.rel='noopener';a.textContent=cfg[2];form.insertBefore(a,form.firstChild);
+   }
+   /* الخطوة الثانية: الحقول الاختيارية في تفاصيل قابلة للفتح */
+   var optionalNames=['whatsapp','hours','image','description','owner','duration'];
+   var details=document.createElement('details');details.className='optional-fields';
+   details.innerHTML='<summary>الخطوة الثانية (اختياري): بيانات إضافية — اضغط للفتح</summary>';
+   var moved=0;
+   optionalNames.forEach(function(n){
+     var input=form.querySelector('[name="'+n+'"]'); if(!input)return;
+     var label=input.previousElementSibling;
+     if(label&&label.tagName==='LABEL')details.appendChild(label);
+     details.appendChild(input);moved++;
+     var note=input.nextElementSibling;
+     if(note&&(note.tagName==='SMALL'||note.tagName==='P'))details.appendChild(note);
+   });
+   var submitBtn=form.querySelector('button[type="submit"],button:not([type])');
+   if(moved&&submitBtn)form.insertBefore(details,submitBtn);
+   if(submitBtn&&!submitBtn.closest('.sticky-submit')){
+     var wrap=document.createElement('div');wrap.className='sticky-submit';
+     submitBtn.parentNode.insertBefore(wrap,submitBtn);wrap.appendChild(submitBtn);
+     var cancel=wrap.nextElementSibling;
+     if(cancel&&cancel.tagName==='BUTTON')wrap.appendChild(cancel);
+   }
+   var head=document.createElement('p');head.style.cssText='text-align:center;font-weight:900;line-height:1.9';
+   head.textContent='الخطوة الأولى: الاسم والتصنيف ورقم الهاتف فقط، ثم اضغط زر النشر الثابت أسفل النموذج. النشر فوري بلا موافقة.';
+   if(cfg[0]==='adForm')head.textContent='الخطوة الأولى: عنوان الإعلان وتفاصيله ورقم الهاتف فقط، ثم اضغط زر النشر الثابت أسفل النموذج. النشر فوري بلا موافقة.';
+   form.insertBefore(head,form.firstChild);
+ });
+}
+function duplicatePhoneGuard(){
+ ['serviceForm','adForm','doctorForm'].forEach(function(id){
+   var form=el(id); if(!form||form.dataset.dupGuard)return; form.dataset.dupGuard='1';
+   form.addEventListener('submit',function(e){
+     var phoneInput=form.querySelector('[name="phone"]'); if(!phoneInput)return;
+     var phone=phoneInput.value.replace(/\D/g,''); if(!phone)return;
+     var pools=[].concat(arr(window.services),arr(window.ads),arr(window.doctors));
+     var found=pools.filter(function(x){return String(x.phone||x.whatsapp||'').replace(/\D/g,'')===phone;})[0];
+     if(found&&!form.dataset.dupConfirmed){
+       var ok=confirm('تنبيه: رقم الهاتف هذا مسجل أصلاً باسم «'+(found.name||found.title||'خدمة مسجلة')+'». النشر الفوري لن يُمنع، فهل تريد المتابعة والنشر رغم التكرار؟');
+       if(!ok){e.preventDefault();e.stopImmediatePropagation();return;}
+       form.dataset.dupConfirmed='1';
+     }
+   },true);
+ });
+}
+/* ===== دون اتصال: شريط تنبيه + Service Worker شبكة أولاً ===== */
+function initOffline(){
+ var bar=document.createElement('div');bar.id='offlineBar';bar.textContent='أنت الآن دون اتصال بالإنترنت — تتصفح نسخة محفوظة، وقد لا تكون أحدث البيانات.';document.body.insertBefore(bar,document.body.firstChild);
+ function upd(){bar.className=navigator.onLine?'':'on';}
+ window.addEventListener('online',upd);window.addEventListener('offline',upd);upd();
+ if('serviceWorker' in navigator&&location.protocol==='https:'){
+   navigator.serviceWorker.register('sw.js').catch(function(){});
+ }
+}
+function init(){initRadio();initNav();enhanceForms();duplicatePhoneGuard();initOffline();enhanceCards();hideEmptySections();tidyStats();
+ setInterval(function(){enhanceCards();hideEmptySections();tidyStats();},1500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<!-- ===== نهاية تحسينات تقرير قفادة 2026-12-17 ===== -->
 </body>
 </html>
