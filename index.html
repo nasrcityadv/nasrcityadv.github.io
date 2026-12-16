@@ -1635,6 +1635,7 @@ body .service .print-action,body .doc-card .print-action{margin-top:-18px !impor
 <div><b id="statServices">0</b><span>خدمة على الدليل</span></div>
 <div><b>70</b><span>تصنيف</span></div><div><b>68</b><span>حي ومنطقة</span></div>
 <div><b id="statAds">0</b><span>إعلان</span></div><div><b id="statJobs">0</b><span>وظيفة</span></div><div><b id="statDoctors">0</b><span>طبيب</span></div><div><b>100%</b><span>مجاني لأهل مدينة نصر</span></div>
+<div id="visitorStat" hidden><b id="visitorCount">—</b><span>👁️ زائر</span></div>
 </div>
 </div>
 </div>
@@ -4190,5 +4191,286 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- ===== نهاية إصلاح البحث والفراغ ===== -->
+<!-- ===== قاعدة صلاح 2026-12-16: محاذاة حسب اللغة + ألوان كحلي/تركوازي/ذهبي + عداد زوار ===== -->
+<style id="nasr-align-colors-20261216">
+/* --- محاذاة حسب اللغة: عربي يمين، إنجليزي/فرنسي يسار، والطويل justified --- */
+html body .lang-ar{direction:rtl !important;text-align:right !important;unicode-bidi:plaintext}
+html body .lang-ltr{direction:ltr !important;text-align:left !important;unicode-bidi:plaintext}
+html body .lang-ar.lang-justify{text-align:justify !important;text-align-last:right !important;text-justify:inter-word;hyphens:none}
+html body .lang-ltr.lang-justify{text-align:justify !important;text-align-last:left !important;text-justify:inter-word;hyphens:none}
+html body .lang-ar a[href^="tel:"],html body .lang-ar a[href^="mailto:"],html body .lang-ltr a[href^="tel:"],
+html body .lang-ar a[href^="http"],html body .lang-ltr a[href^="http"]{direction:ltr;unicode-bidi:isolate}
+html body .lang-ltr .svc-name,html body .ltr-card .svc-name,html body .lang-ltr .ur-name{text-align:left !important}
+html body .lang-ltr .svc-head,html body .lang-ltr .dir-actions,html body .lang-ltr .svc-actions,
+html body .lang-ltr .ur-actions{flex-direction:row !important;justify-content:flex-start !important;text-align:left !important}
+html body .lang-ar .dir-actions,html body .lang-ar .svc-actions,html body .lang-ar .ur-actions{direction:rtl}
+html body input.lang-ltr,html body textarea.lang-ltr{text-align:left !important;direction:ltr !important}
+html body input.lang-ar,html body textarea.lang-ar{text-align:right !important;direction:rtl !important}
+/* العناوين والأزرار القصيرة تبقى بمحاذاتها التصميمية (وسط/كبسولات) بلا justify */
+html body h1,html body h2,html body h3,html body button,html body .btn,html body .btn-ghost,
+html body .chip,html body .frame-btn,html body .cat-btn,html body .svc-cat{text-align:center}
+html body .card>h2,html body #tools h3{text-align:center !important}
+/* موبايل بلا تمرير أفقي */
+html,body{overflow-x:hidden !important;max-width:100%}
+html body img,html body table,html body iframe,html body video{max-width:100%}
+html body .lang-ar,html body .lang-ltr{overflow-wrap:break-word;word-break:normal}
+html body .dir-grid,html body .re-grid,html body #unifiedResults .ur-grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+html body .dir-card,html body .service,html body .doc-card,html body .ur-card,html body .card{min-width:0;max-width:100%}
+/* عداد الزوار */
+html body #visitorStat[hidden]{display:none !important}
+html body #visitorStat b{color:#0b5f57 !important}
+html body.dark #visitorStat b{color:#7dd3d8 !important}
+
+/* --- ألوان نهارية: كحلي/تركوازي/ذهبي هادئة (تعلو إعدادات شكل Firebase) --- */
+html body:not(.dark){background:#edf3f1 !important;background-image:linear-gradient(180deg,#f3f0e4,#edf3f1 42%,#e8f1ee) !important;color:#14263d !important}
+html body:not(.dark) header,html body:not(.dark) .topbar,html body:not(.dark) .top-in{background:linear-gradient(180deg,#fbf8ee,#eef4f0) !important;color:#14263d !important}
+html body:not(.dark) .card,html body:not(.dark) .service,html body:not(.dark) .doc-card,
+html body:not(.dark) .dir-card,html body:not(.dark) .ur-card,html body:not(.dark) .modal .box,
+html body:not(.dark) .stats div,html body:not(.dark) .share-box,html body:not(.dark) .comment-item{
+ background:linear-gradient(180deg,#ffffff,#fbfaf5) !important;color:#14263d !important;border-color:#c9d8d2 !important}
+html body:not(.dark) h1,html body:not(.dark) h2,html body:not(.dark) h3,
+html body:not(.dark) .logo-title,html body:not(.dark) .card>h2,html body:not(.dark) #tools h3{color:#0e3556 !important}
+html body:not(.dark) .site-slogan{color:#7a5b00 !important}
+html body:not(.dark) .svc-name,html body:not(.dark) .ur-name,html body:not(.dark) .dir-count,
+html body:not(.dark) .ur-title,html body:not(.dark) .stats b{color:#b91c1c !important}
+html body:not(.dark) #visitorStat b{color:#0b5f57 !important}
+html body:not(.dark) .svc-meta,html body:not(.dark) .ur-meta,html body:not(.dark) label{color:#24384f !important}
+html body:not(.dark) .empty,html body:not(.dark) .dir-empty,html body:not(.dark) .logo small,
+html body:not(.dark) .emerg small,html body:not(.dark) #nearMsg,html body:not(.dark) small{color:#3f5468 !important}
+html body:not(.dark) a{color:#0a5c54}
+html body:not(.dark) .stars{color:#7a5b00 !important}
+html body:not(.dark) button:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear),
+html body:not(.dark) .btn,html body:not(.dark) .btn2,html body:not(.dark) .combo-search{
+ background:#0b5f57 !important;background-image:none !important;color:#ffffff !important;border-color:#084a44 !important}
+html body:not(.dark) .btn-ghost,html body:not(.dark) .icon-btn,html body:not(.dark) .chip,
+html body:not(.dark) .ss-chip{background:#ffffff !important;background-image:none !important;color:#0e3556 !important;border:2px solid #0b5f57 !important}
+html body:not(.dark) .chip.on{background:#0b5f57 !important;color:#ffffff !important}
+html body:not(.dark) .ss-clear{background:#ffffff !important;color:#9c2b1e !important;border:2px solid #9c2b1e !important}
+html body:not(.dark) .add-btn{background:linear-gradient(180deg,#e9c766,#c9a227) !important;color:#14263d !important;border-color:#7a5b00 !important}
+html body:not(.dark) .cat-btn,html body:not(.dark) .emerg a,html body:not(.dark) .prayer div,
+html body:not(.dark) .quick-links a,html body:not(.dark) .method-choice label,
+html body:not(.dark) .dir-nav a{background:#e3f0ec !important;background-image:none !important;color:#0e3556 !important;border-color:#9fc2b6 !important}
+html body:not(.dark) .cat-btn:hover,html body:not(.dark) .dir-nav a:hover{background:#d3e7df !important}
+html body:not(.dark) input,html body:not(.dark) select,html body:not(.dark) textarea,
+html body:not(.dark) .combo-controls select,html body:not(.dark) .dir-controls select{
+ background:#ffffff !important;color:#14263d !important;border-color:#7fa8a0 !important}
+html body:not(.dark) .search-row input#q,html body:not(.dark) input[type=search]{
+ background:#fffdf4 !important;color:#14263d !important;border:3px solid #0b5f57 !important}
+html body:not(.dark) input::placeholder,html body:not(.dark) textarea::placeholder{color:#52677a !important;opacity:1}
+html body:not(.dark) .note,html body:not(.dark) .db-banner,html body:not(.dark) .search-guide,
+html body:not(.dark) .smart-summary,html body:not(.dark) #unifiedResults,html body:not(.dark) #tools .note{
+ background:#fff6dd !important;background-image:none !important;color:#14263d !important;border-color:#c9a227 !important}
+html body:not(.dark) #unifiedResults{background:#f2f7f4 !important;border-color:#0b5f57 !important}
+html body:not(.dark) .ur-counts{color:#0e3556 !important}
+html body:not(.dark) .svc-cat{background:#0b5f57 !important;color:#ffffff !important}
+html body:not(.dark) .svc-cat+.svc-cat{background:#9c2b1e !important;color:#ffffff !important}
+html body:not(.dark) .new-badge,html body:not(.dark) .featured-badge,html body:not(.dark) .ur-sec{
+ background:#c9a227 !important;color:#14263d !important}
+html body:not(.dark) .ur-sec{background:#0b5f57 !important;color:#ffffff !important}
+html body:not(.dark) footer,html body:not(.dark) .ticker{
+ background:linear-gradient(180deg,#0e2a44,#0b1f33) !important;color:#f3ead2 !important}
+html body:not(.dark) footer a,html body:not(.dark) .ticker-move{color:#f0d48a !important}
+html body:not(.dark) .ticker-label{background:#c9a227 !important;color:#14263d !important}
+html body:not(.dark) .footer-links a{background:#e3f0ec !important;background-image:none !important;color:#0e3556 !important;border:1.5px solid #c9a227 !important;box-shadow:none !important}
+html body:not(.dark) .mobtkeron-credit{background:linear-gradient(135deg,#fbf8ee,#eef4f0) !important;color:#14263d !important;border-color:#c9a227 !important}
+html body:not(.dark) .cta{background:linear-gradient(135deg,#0e3556,#0b5f57) !important;color:#ffffff !important}
+html body:not(.dark) .cta h2,html body:not(.dark) .cta p{color:#ffffff !important}
+html body:not(.dark) .cta a{background:#e9c766 !important;color:#14263d !important}
+html body:not(.dark) #ethics,html body:not(.dark) #emergency{background:linear-gradient(135deg,#fbf8ee,#eef4f0) !important;border-color:#c9a227 !important}
+html body:not(.dark) .info-table th{background:#0e3556 !important;color:#ffffff !important}
+html body:not(.dark) .info-table td{color:#14263d !important}
+html body:not(.dark) .bot-msg{background:#ffffff !important;color:#14263d !important}
+html body:not(.dark) .bot-msg.him{background:#e3f0ec !important}
+html body:not(.dark) .top-frame .group-browse .frame-btn{background:#e3f0ec !important;color:#0e3556 !important}
+html body:not(.dark) .top-frame .group-people .frame-btn{background:#e6eef7 !important;color:#0e3556 !important}
+html body:not(.dark) .top-frame .group-contact .frame-btn{background:#fff3d6 !important;color:#5c4300 !important}
+html body:not(.dark) .top-frame .group-add .frame-btn{background:#eef1f4 !important;color:#0e3556 !important}
+html body:not(.dark) .top-frame .frame-btn.add-main{background:linear-gradient(180deg,#e9c766,#c9a227) !important;color:#14263d !important;border-color:#7a5b00 !important}
+html body:not(.dark) .top-frame .frame-btn.on{background:#0b5f57 !important;color:#ffffff !important;border-color:#c9a227 !important}
+html body .banner-text-slide.tone-1{background:linear-gradient(135deg,#0e3556,#0b5f57) !important}
+html body .banner-text-slide.tone-2{background:linear-gradient(135deg,#0b5f57,#0e3556) !important}
+html body .banner-text-slide.tone-3{background:linear-gradient(135deg,#14263d,#7a5b00) !important}
+html body .banner-text-slide.tone-4{background:linear-gradient(135deg,#0e2a44,#0b5f57) !important}
+html body .banner-content h3{color:#ffffff !important}
+html body .banner-content p{color:#f3ead2 !important;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+
+/* --- ألوان ليلية: كحلي عميق وتركوازي وذهبي فاتح --- */
+html body.dark{background:#0b1b2b !important;background-image:linear-gradient(180deg,#0b1b2b,#0d2236) !important;color:#eaf2f7 !important}
+html body.dark header,html body.dark .topbar,html body.dark .top-in{background:#0e2a44 !important;color:#eaf2f7 !important}
+html body.dark .card,html body.dark .service,html body.dark .doc-card,html body.dark .dir-card,
+html body.dark .ur-card,html body.dark .modal .box,html body.dark .stats div,
+html body.dark .share-box,html body.dark .comment-item,html body.dark #unifiedResults{
+ background:#12293f !important;background-image:none !important;color:#eaf2f7 !important;border-color:#2b4a63 !important}
+html body.dark h1,html body.dark h2,html body.dark h3,html body.dark .logo-title,
+html body.dark .card>h2,html body.dark #tools h3{color:#f0d48a !important}
+html body.dark .site-slogan{color:#f0d48a !important}
+html body.dark .svc-name,html body.dark .ur-name,html body.dark .dir-count,
+html body.dark .ur-title,html body.dark .stats b{color:#fca5a5 !important}
+html body.dark #visitorStat b{color:#7dd3d8 !important}
+html body.dark .svc-meta,html body.dark .ur-meta,html body.dark label,html body.dark p,html body.dark li{color:#eaf2f7 !important}
+html body.dark .empty,html body.dark .dir-empty,html body.dark small,html body.dark #nearMsg{color:#c3d3df !important}
+html body.dark a{color:#7dd3d8}
+html body.dark .stars{color:#f0d48a !important}
+html body.dark button:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear),
+html body.dark .btn,html body.dark .btn2,html body.dark .combo-search{
+ background:#0f766e !important;background-image:none !important;color:#ffffff !important;border-color:#7dd3d8 !important}
+html body.dark .btn-ghost,html body.dark .icon-btn,html body.dark .chip,html body.dark .ss-chip{
+ background:#16324d !important;background-image:none !important;color:#eaf2f7 !important;border:2px solid #2b7f78 !important}
+html body.dark .chip.on{background:#0f766e !important;color:#ffffff !important}
+html body.dark .ss-clear{background:#16324d !important;color:#fca5a5 !important;border:2px solid #fca5a5 !important}
+html body.dark .add-btn{background:linear-gradient(180deg,#e9c766,#c9a227) !important;color:#14263d !important}
+html body.dark .cat-btn,html body.dark .emerg a,html body.dark .prayer div,
+html body.dark .quick-links a,html body.dark .method-choice label,html body.dark .dir-nav a{
+ background:#16324d !important;background-image:none !important;color:#eaf2f7 !important;border-color:#8a6d1f !important}
+html body.dark input,html body.dark select,html body.dark textarea,
+html body.dark .combo-controls select,html body.dark .dir-controls select,
+html body.dark .search-row input#q,html body.dark input[type=search]{
+ background:#0e2a44 !important;color:#eaf2f7 !important;border-color:#2b7f78 !important}
+html body.dark input::placeholder,html body.dark textarea::placeholder{color:#c3d3df !important;opacity:1}
+html body.dark .note,html body.dark .db-banner,html body.dark .search-guide,
+html body.dark .smart-summary,html body.dark #tools .note{
+ background:#1a2f45 !important;background-image:none !important;color:#eaf2f7 !important;border-color:#8a6d1f !important}
+html body.dark .ur-counts{color:#a7e3d8 !important}
+html body.dark .svc-cat{background:#0f766e !important;color:#ffffff !important}
+html body.dark .svc-cat+.svc-cat{background:#9c2b1e !important;color:#ffffff !important}
+html body.dark .new-badge,html body.dark .featured-badge{background:#c9a227 !important;color:#14263d !important}
+html body.dark .ur-sec{background:#0f766e !important;color:#ffffff !important}
+html body.dark footer,html body.dark .ticker{background:#081627 !important;color:#e8dfc8 !important}
+html body.dark footer a,html body.dark .ticker-move{color:#f0d48a !important}
+html body.dark .ticker-label{background:#c9a227 !important;color:#14263d !important}
+html body.dark .footer-links a{background:#16324d !important;background-image:none !important;color:#eaf2f7 !important;border:1.5px solid #8a6d1f !important;box-shadow:none !important}
+html body.dark .mobtkeron-credit{background:#12293f !important;color:#eaf2f7 !important;border-color:#8a6d1f !important}
+html body.dark .cta{background:linear-gradient(135deg,#0e2a44,#0b5f57) !important;color:#ffffff !important}
+html body.dark .cta h2,html body.dark .cta p{color:#ffffff !important}
+html body.dark .cta a{background:#e9c766 !important;color:#14263d !important}
+html body.dark #ethics,html body.dark #emergency{background:#12293f !important;border-color:#8a6d1f !important}
+html body.dark .info-table th{background:#0e2a44 !important;color:#f0d48a !important}
+html body.dark .info-table td{color:#eaf2f7 !important}
+html body.dark .bot-msg{background:#16324d !important;color:#eaf2f7 !important}
+html body.dark .top-frame .frame-btn{background:#16324d !important;color:#eaf2f7 !important;border-color:#2b4a63 !important}
+html body.dark .top-frame .frame-btn.add-main{background:linear-gradient(180deg,#e9c766,#c9a227) !important;color:#14263d !important}
+html body.dark .top-frame .frame-btn.on{background:#0f766e !important;color:#ffffff !important;border-color:#c9a227 !important}
+</style>
+<script id="nasr-align-visits-20261216">
+(function(){
+'use strict';
+/* ===== محرك اكتشاف اللغة: الغالب عربي/لاتيني لكل فقرة وبطاقة وعنصر نصي ===== */
+var AR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g, LA=/[A-Za-z\u00C0-\u00FF]/g;
+function counts(t){t=String(t||'');return{ar:(t.match(AR)||[]).length,la:(t.match(LA)||[]).length};}
+function detect(t){var c=counts(t);if(!c.ar&&!c.la)return null;
+ if(c.la>c.ar&&c.la>=2)return 'ltr'; if(c.ar>=c.la)return 'ar'; return null;}
+var TEXT_SEL='p,li,td,blockquote,figcaption,.svc-meta,.ur-meta,.ur-counts,.bot-msg,.comment-item,'+
+ '.search-guide>div,.note>div,.banner-content p,.cta p,.mobtkeron-credit p,footer p,[data-lang-auto]';
+var CARD_SEL='.service,.doc-card,.dir-card,.ur-card,.re-card,.ad-card,.simple-card,.car-card';
+var applying=false;
+function isDesignCentered(el){
+ if(el.closest&&el.closest('.empty,.dir-empty,.stats,.prayer,.emerg,#wisdomFrame,.share-box,#tools'))return true;
+ var st=(el.getAttribute&&el.getAttribute('style'))||'';
+ return /text-align\s*:\s*center/i.test(st);
+}
+function tag(el,lang,justify){
+ var sig=lang+(justify?':j':'');
+ if(el.dataset&&el.dataset.langSig===sig&&el.getAttribute('dir')===(lang==='ar'?'rtl':'ltr'))return;
+ el.classList.remove('lang-ar','lang-ltr','lang-justify');
+ el.classList.add(lang==='ar'?'lang-ar':'lang-ltr');
+ if(justify)el.classList.add('lang-justify');
+ el.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+ if(el.dataset){el.dataset.langSig=sig;el.dataset.langAuto=lang;}
+}
+function cardText(card){
+ var parts=[];
+ card.querySelectorAll('.svc-name,.ur-name,.svc-meta,.ur-meta,p').forEach(function(n){parts.push(n.textContent||'');});
+ return parts.length?parts.join(' '):(card.textContent||'');
+}
+function applyTo(root){
+ if(!root||applying)return; applying=true;
+ try{
+  var scope=(root.nodeType===1)?root:document.body;
+  var texts=[];
+  if(scope.matches&&scope.matches(TEXT_SEL))texts.push(scope);
+  if(scope.querySelectorAll)scope.querySelectorAll(TEXT_SEL).forEach(function(n){texts.push(n);});
+  texts.forEach(function(el){
+   if(isDesignCentered(el))return;
+   if(el.closest&&el.closest('button,.frame-btn,.cat-btn'))return;
+   var t=(el.textContent||'').replace(/\s+/g,' ').trim(); if(!t)return;
+   var lang=detect(t); if(!lang)return;
+   tag(el,lang,t.length>=80);
+  });
+  var cards=[];
+  if(scope.matches&&scope.matches(CARD_SEL))cards.push(scope);
+  if(scope.querySelectorAll)scope.querySelectorAll(CARD_SEL).forEach(function(n){cards.push(n);});
+  cards.forEach(function(card){
+   var lang=detect(cardText(card)); if(!lang)return;
+   if(lang==='ltr')card.classList.add('ltr-card'); else card.classList.remove('ltr-card');
+   tag(card,lang,false);
+  });
+ }finally{applying=false;}
+}
+function applyAll(){applyTo(document.body);}
+var timer=null;
+function schedule(){clearTimeout(timer);timer=setTimeout(applyAll,60);}
+function initAlign(){
+ applyAll();
+ if(window.MutationObserver&&document.body){
+  new MutationObserver(function(muts){
+   if(applying)return;
+   for(var i=0;i<muts.length;i++){var m=muts[i];
+    if(m.type==='attributes'&&m.target&&m.target.dataset&&m.target.dataset.langSig){
+     var want=m.target.dataset.langSig.indexOf('ltr')===0?'ltr':'rtl';
+     if(m.target.getAttribute('dir')===want)continue;
+    }
+    schedule();return;}
+  }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['dir']});
+ }
+ document.addEventListener('input',function(e){
+  var el=e.target;
+  if(!el||!/^(INPUT|TEXTAREA)$/.test(el.tagName))return;
+  if(el.type&&/^(checkbox|radio|file|hidden|submit|button)$/.test(el.type))return;
+  var lang=detect(el.value||'');
+  if(lang)tag(el,lang,false);
+  else{el.classList.remove('lang-ltr','lang-justify');el.classList.add('lang-ar');el.setAttribute('dir','rtl');
+   if(el.dataset)el.dataset.langSig='ar';}
+ },true);
+}
+window.NasrAlign={detect:detect,counts:counts,apply:applyAll,applyTo:applyTo};
+
+ /* ===== عداد زوار حقيقي: stats/visits بمعاملة ذرية مرة واحدة لكل جلسة ===== */
+var VISIT_KEY='nasrcity_visit_counted';
+function showVisits(n){
+ var box=document.getElementById('visitorStat'),num=document.getElementById('visitorCount');
+ if(!box||!num||typeof n!=='number'||!isFinite(n)||n<0){hideVisits();return;}
+ num.textContent=Math.floor(n).toLocaleString('ar-EG-u-nu-latn');
+ box.hidden=false;
+}
+function hideVisits(){var box=document.getElementById('visitorStat');if(box)box.hidden=true;}
+function sessionCounted(){try{return sessionStorage.getItem(VISIT_KEY)==='1';}catch(e){return false;}}
+function markCounted(){try{sessionStorage.setItem(VISIT_KEY,'1');}catch(e){}}
+function startVisits(){
+ hideVisits();
+ var database=(typeof db!=='undefined')?db:null;
+ if(!database||typeof dbReady==='undefined'||!dbReady||!database.ref){hideVisits();return;}
+ var ref;
+ try{ref=database.ref('stats/visits');}catch(e){hideVisits();return;}
+ var done=false;
+ var guard=setTimeout(function(){if(!done)hideVisits();},8000);
+ function finish(n){done=true;clearTimeout(guard);showVisits(n);}
+ function fail(){done=true;clearTimeout(guard);hideVisits();}
+ if(sessionCounted()){
+  ref.once('value').then(function(snap){finish(snap.val());}).catch(fail);
+  return;
+ }
+ ref.transaction(function(cur){
+  return ((typeof cur==='number'&&isFinite(cur)&&cur>=0)?Math.floor(cur):0)+1;
+ },function(err,committed,snap){
+  if(err||!committed||!snap){fail();return;}
+  markCounted(); finish(snap.val());
+ });
+}
+window.NasrVisits={start:startVisits,show:showVisits,hide:hideVisits};
+function init(){initAlign();startVisits();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- ===== نهاية قاعدة المحاذاة والألوان وعداد الزوار ===== -->
 </body>
 </html>
