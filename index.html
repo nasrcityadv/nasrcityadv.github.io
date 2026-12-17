@@ -1575,7 +1575,40 @@ body .service .print-action,body .doc-card .print-action{margin-top:-18px !impor
 .section-search{display:flex;gap:8px;margin:8px 0}
 .section-search input{flex:1}
 </style>
-</head>
+<!-- ===== هوية بصرية موحدة وتناسق أزرار الأدلة 2026-12-17 ===== -->
+<style id="identity-early">
+:root{--id-ink:#17352b;--id-teal:#0f766e;--id-teal-d:#115e59;--id-mint:#e7f4ec;--id-cream:#fff8e6;--id-line:#b9dcc6;--id-red:#c62828;--id-gold:#b8860b}
+body{background:linear-gradient(180deg,#eef6f1,#f8f3e6) !important;color:var(--id-ink) !important}
+body.dark{background:linear-gradient(180deg,#0b1f2a,#102a35) !important;color:#ecfdf5 !important}
+body h1,body h2,body h3{color:var(--id-ink)}
+body.dark h1,body.dark h2,body.dark h3{color:#ecfdf5}
+body .card,body section.card{background:#fffdf7 !important;border:1px solid var(--id-line) !important;border-radius:16px !important;box-shadow:0 4px 16px rgba(23,53,43,.07) !important}
+body.dark .card,body.dark section.card{background:#12303d !important;border-color:#245266 !important}
+/* كل الأزرار بنظام واحد */
+html body button,html body .btn,html body .btn2,html body .btn-ghost,html body .icon-btn,html body .add-btn,
+html body .nav-pill a,html body .smart-nav a,html body .feat-link,html body .footer-links a,
+html body .chip,html body .cat-btn,html body .dir-bar button,html body .combo-search,html body .combo-clear,
+html body .svc-actions a,html body .svc-actions button,html body .gf-six-actions a,html body .gf-six-actions button{
+ box-sizing:border-box !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;
+ text-align:center !important;font-weight:900 !important;line-height:1.35 !important;border-radius:12px !important;
+ min-height:50px !important;padding:8px 16px !important;text-shadow:none !important;animation:none !important;
+ transition:background-color .15s ease,color .15s ease,border-color .15s ease !important}
+html body button:hover,html body a:hover,html body button:active,html body a:active{transform:none !important;scale:none !important;translate:none !important}
+/* أساسي أخضر مزرق، ثانوي نعناعي، تنبيه أحمر */
+html body .btn,html body .add-btn,html body .combo-search,html body .dir-bar .btn{background:linear-gradient(180deg,var(--id-teal),var(--id-teal-d)) !important;color:#fff !important;border:1px solid #0b4f4a !important}
+html body .btn2,html body .btn-ghost,html body .combo-clear,html body .feat-link{background:linear-gradient(180deg,#eefaf1,#d3f0dd) !important;color:#0b3d2e !important;border:1px solid #8fd0a8 !important}
+html body .icon-btn,html body .chip{background:#fff !important;color:#0b3d2e !important;border:1px solid var(--id-line) !important}
+html body .chip.on,html body .cat-btn.on{background:var(--id-teal) !important;color:#fff !important}
+html body .footer-links a{background:linear-gradient(180deg,#d9f7c4,#b7ec8f) !important;color:#123d1f !important;border:1px solid #7cc24a !important}
+html body .svc-actions a,html body .svc-actions button,html body .gf-six-actions a,html body .gf-six-actions button{background:linear-gradient(180deg,#fff6df,#f3e2b3) !important;color:#3d2c07 !important;border:1px solid #d9b96a !important}
+/* أزرار الأدلة: صف متساوٍ ممتد */
+body .dir-bar,body .cats-actions,body .nc-sec-search,body .dir-search-row{display:flex !important;flex-wrap:wrap !important;gap:8px !important;justify-content:center !important;align-items:stretch !important}
+body .dir-bar button,body .cats-actions button{flex:1 1 160px !important;height:100% !important}
+body .dir-bar .dir-count{align-self:center;font-weight:900;color:var(--id-red)}
+body select,body input[type="search"],body input[type="text"]{min-height:50px !important;border-radius:12px !important;border:1px solid var(--id-line) !important;background:#fff !important;color:#0b3d2e !important;font-weight:800 !important;text-align:center !important}
+body .svc-name,body .doc-name{color:var(--id-red) !important}
+</style>
+<!-- ===== نهاية الهوية البصرية الموحدة ===== --></head>
 <body>
 
 <div class="ticker" dir="rtl">
@@ -5225,5 +5258,10 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
  setInterval(fix,1500);
 })();
 </script>
+
+<style>
+html body .nav-pill a,html body .nav-pill button,html body .add-menu>button,html body .smart-nav a{background:linear-gradient(180deg,#0f766e,#115e59) !important;color:#fff !important;border:1px solid #0b4f4a !important}
+html body .nav-pill a *,html body .nav-pill button *{color:#fff !important}
+</style>
 </body>
 </html>
