@@ -5204,5 +5204,26 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
  setInterval(fix,2500);
 })();
 </script>
+
+<style>html body .nc-hide,html body button.nc-hide,html body a.nc-hide{display:none !important;visibility:hidden !important}</style>
+<script>
+(function(){
+ function fix(){
+  document.querySelectorAll('.service,.doc-card').forEach(function(card){
+   var actions=card.querySelector('.svc-actions');if(!actions)return;
+   card.querySelectorAll('button,a').forEach(function(b){
+    if(actions.contains(b))return;
+    var t=((b.getAttribute('title')||'')+' '+(b.textContent||'')).trim();
+    if(/المفضلة|سماع|مشاركة بنص|بلّغ|بلغ عن/.test(t))b.remove();
+   });
+   actions.querySelectorAll('a,button').forEach(function(a){
+    if(/طباعة/.test(a.textContent||''))a.remove();
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,1500);
+})();
+</script>
 </body>
 </html>
