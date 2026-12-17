@@ -5172,5 +5172,37 @@ body select,body input[type="search"],body input[type="text"]{min-height:50px !i
 body .svc-name,body .doc-name{color:var(--id-red) !important}
 </style>
 <!-- ===== نهاية الهوية البصرية الموحدة ===== -->
+
+<!-- ===== إخفاء أدوات أعلى البطاقة وتثبيت الستة بمدينة نصر ===== -->
+<script>
+(function(){
+ function fix(){
+  document.querySelectorAll('.service,.doc-card').forEach(function(card){
+   var actions=card.querySelector('.svc-actions');if(!actions)return;
+   var fav=null;
+   card.querySelectorAll('button,a').forEach(function(b){
+    if(actions.contains(b))return;
+    var t=((b.getAttribute('title')||'')+' '+(b.textContent||'')).trim();
+    if(/المفضلة|مفضلة/.test(t)&&!fav)fav=b;
+    if(/المفضلة|سماع|مشاركة بنص|بلّغ|بلغ/.test(t))b.classList.add('nc-hide');
+   });
+   var hasFav=Array.prototype.some.call(actions.querySelectorAll('a,button'),function(a){return /مفضلة/.test(a.textContent||'');});
+   if(!hasFav&&fav){
+    var c=fav.cloneNode(true);c.classList.remove('nc-hide');c.textContent='⭐ مفضلة';
+    c.onclick=function(){fav.click();};
+    actions.appendChild(c);
+   }
+   var acts=actions.querySelectorAll('a,button'),kept=0,KEEP=['اتصال','واتساب','التعليقات','إعجاب','أعجبني','مفضلة','مشاركة'];
+   acts.forEach(function(a){
+    var t=(a.textContent||'').trim();
+    var ok=KEEP.some(function(k){return t.indexOf(k)>-1;})&&!/طباعة/.test(t);
+    if(ok&&kept<6){a.classList.remove('nc-hide');kept++;}else a.classList.add('nc-hide');
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,2500);
+})();
+</script>
 </body>
 </html>
