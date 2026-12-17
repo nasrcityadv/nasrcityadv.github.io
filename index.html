@@ -4837,5 +4837,112 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <!-- ===== نهاية تحسينات تقرير قفادة 2026-12-17 ===== -->
+
+<!-- ===== خدمات هامة وتعديلات قفادة الأساسية بأسلوب مدينة نصر 2026-12-17 ===== -->
+<style>
+:root{--nc-ink2:#17352b;--nc-teal2:#0f766e;--nc-mint2:#e7f4ec;--nc-cream2:#fff8e6;--nc-line2:#cfe3d6}
+html body{background:linear-gradient(180deg,#eef6f1,#f8f3e6) !important;color:var(--nc-ink2) !important}
+html body.dark{background:linear-gradient(180deg,#0b1f2a,#102a35) !important;color:#ecfdf5 !important}
+/* شرح البحث 3 سطور كل بند سطر */
+body .search-guide{padding:18px 22px !important;background:linear-gradient(180deg,#fffbeb,#fef3c7) !important;border:2px solid #f59e0b !important;border-radius:14px !important}
+body .search-guide>div:first-child{font-size:clamp(22px,2.2vw,30px) !important;margin-bottom:8px !important;text-align:center !important}
+body .search-guide>div:last-child{font-size:clamp(11.5px,1.14vw,17px) !important;line-height:2 !important;font-weight:800 !important;text-align:center !important;letter-spacing:-.2px !important}
+body .nc-guide-line{display:block !important;white-space:nowrap !important}
+@media(max-width:760px){body .nc-guide-line{white-space:normal !important}body .search-guide>div:last-child{font-size:14.5px !important}}
+/* إحصاءات متساوية الارتفاع */
+body .stats{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr)) !important;align-items:stretch !important;gap:12px !important}
+body .stats>div{height:112px !important;min-height:112px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;padding:14px 8px !important;box-sizing:border-box !important;background:#ffffff !important;border:1px solid var(--nc-line2) !important;border-radius:14px !important;animation:none !important}
+body .stats b{font-size:38px !important;line-height:1.1 !important;color:#147a5a !important}
+body .stats span{font-size:16px !important;white-space:nowrap !important}
+/* أزرار موسطة واضحة متساوية الارتفاع غير دائرية موزعة */
+html body button,html body .btn,html body .btn2,html body .btn-ghost,html body .icon-btn,html body .add-btn,
+html body .nav-pill a,html body .nav-pill button,html body .smart-nav a,html body .feat-link,
+html body .footer-links a,html body .gf-six-actions a,html body .gf-six-actions button,html body .chip,html body .cat-btn{
+ box-sizing:border-box !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;
+ text-align:center !important;font-weight:900 !important;text-shadow:none !important;line-height:1.35 !important;border-radius:12px !important}
+html body .btn,html body .add-btn{background:linear-gradient(180deg,#0f766e,#115e59) !important;color:#fff !important;border:1px solid #0b4f4a !important}
+html body .btn2,html body .btn-ghost{background:linear-gradient(180deg,#eefaf1,#d3f0dd) !important;color:#0b3d2e !important;border:1px solid #8fd0a8 !important}
+html body .icon-btn{background:#fff !important;color:#0b3d2e !important;border:1px solid #b9dcc6 !important}
+html body .nav-pill a,html body .nav-pill button,html body .smart-nav a{color:#fff !important}
+html body .feat-link{background:linear-gradient(180deg,#eefaf1,#d9f2e2) !important;color:#0b3d2e !important;border:1px solid #8fd0a8 !important}
+html body .footer-links a{background:linear-gradient(180deg,#d9f7c4,#b7ec8f) !important;color:#123d1f !important;border:1px solid #7cc24a !important}
+html body .gf-six-actions a,html body .gf-six-actions button{background:linear-gradient(180deg,#fff6df,#f3e2b3) !important;color:#3d2c07 !important;border:1px solid #d9b96a !important}
+html body .chip{background:#fff !important;color:#0b3d2e !important;border:1px solid #b9dcc6 !important}
+html body .chip.on{background:#0f766e !important;color:#fff !important}
+body .nav-pill .btn-row{align-items:stretch !important}
+body .nav-pill .btn-row>a,body .nav-pill .btn-row>button,body .add-menu>button{min-height:46px !important;height:100% !important}
+body .hero .share-row.under-search{align-items:stretch !important}
+body .hero .share-row.under-search .btn-ghost{min-height:60px !important;height:100% !important}
+body .smart-nav{align-items:stretch !important}body .smart-nav a{min-height:58px !important;height:100% !important}
+body .feat-links{align-items:stretch !important}body .feat-link{min-height:54px !important;height:100% !important}
+body .gf-six-actions{align-items:stretch !important}body .gf-six-actions a,body .gf-six-actions button{min-height:52px !important;height:100% !important}
+body .footer-links{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr)) !important;width:100% !important;max-width:1200px !important;align-items:stretch !important}
+body .footer-links a{min-height:52px !important;height:100% !important;width:100% !important}
+body #botBtn,body #toTop{border-radius:14px !important}
+html body .title-tools>*,html body #clockChip,html body .gf-top-visits,html body .nav-pill,html body .nav-pill a,html body .nav-pill button,html body #wisdomTheme{border-radius:8px !important}
+html body .top-frame{border-radius:18px !important}
+/* إلغاء الارتعاش */
+body button,body a,body .btn,body .btn-ghost,body .icon-btn,body .add-btn,body .chip,body .cat-btn,body .service,body .doc-card,body .feat-link,body .footer-links a,body .smart-nav a,body .nav-pill a,body .stats>div{
+ animation:none !important;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,border-color .15s ease !important}
+body button:hover,body button:active,body a:hover,body a:active,body .btn:hover,body .btn-ghost:hover,body .icon-btn:hover,body .add-btn:hover,body .chip:hover,body .cat-btn:hover,body .service:hover,body .doc-card:hover,body .feat-link:hover,body .footer-links a:hover,body .smart-nav a:hover,body .nav-pill a:hover,body .nav-pill a:active{
+ transform:none !important;scale:none !important;translate:none !important;rotate:none !important}
+/* خدمات هامة */
+#important-services .nc-imp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:stretch}
+#important-services .nc-imp{background:#fffdf7;border:1px solid #cfe3d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box}
+body.dark #important-services .nc-imp{background:#12303d;border-color:#245266}
+#important-services .nc-imp h3{margin:0;color:#c62828;font-size:21px;text-align:center;line-height:1.5}
+#important-services .nc-imp .addr,#important-services .nc-imp .svc{text-align:center;line-height:1.85;font-weight:700}
+#important-services .nc-imp .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;align-items:stretch}
+#important-services .nc-imp .acts a{min-height:50px;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font-weight:900;text-decoration:none}
+#important-services .nc-imp .call{background:linear-gradient(180deg,#0f766e,#115e59);color:#fff}
+#important-services .nc-imp .alt{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff}
+#important-services .nc-imp .none{text-align:center;font-weight:800;color:#8a6d2f;margin-top:auto;padding:12px 0}
+</style>
+<script>
+(function(){
+ var ITEMS=[
+  {n:'🏥 مستشفى مدينة نصر التخصصي',a:'1 شارع الطيران — ميدان هشام بركات (رابعة العدوية سابقا) — مدينة نصر',s:'استقبال وطوارئ وعيادات تخصصية على مدار 24 ساعة',phone:'19849',pl:'الخط الساخن: 19849',phone2:'01001764501'},
+  {n:'🏥 مستشفى مدينة نصر للتأمين الصحي',a:'23 شارع يوسف عباس — متفرع من شارع الطيران — مدينة نصر',s:'خدمات التأمين الصحي للمنتفعين وعيادات وطوارئ',phone:'0222611028',phone2:'0223868256'},
+  {n:'🏥 مستشفى الشرطة بمدينة نصر',a:'شارع جمال سليم — مدينة نصر',s:'يخدم أفراد الشرطة وأسرهم، والمدنيون بأجر حسب الحالات',none:'لم نجد رقما رسميا موثقا منشورا — للطوارئ اتصل 122 أو 123'},
+  {n:'🏥 مستشفى عين شمس التخصصي',a:'شارع الخليفة المأمون — بجوار كلية التجارة جامعة عين شمس — العباسية',s:'مستشفى جامعي تخصصي وعيادات خارجية وحضانات',phone:'16096',pl:'الخط الساخن: 16096',phone2:'0224024111'},
+  {n:'🏛️ حي شرق مدينة نصر',a:'98 شارع محمود شلتوت — من شارع الطيران — مدينة نصر',s:'تراخيص وخدمات هندسية ونظافة وإنارة وحدائق ومركز تكنولوجي لخدمة المواطنين',phone:'0223866244',phone2:'16528',p2l:'شكاوى مجلس الوزراء: 16528'},
+  {n:'⚖️ محكمة مدينة نصر',a:'شارع المهدي بن بركة — قرب شارع الطيران — الحي السابع — مدينة نصر',s:'المحكمة المدنية والجنح المختصة بمدينة نصر',none:'لم نجد رقما موثقا منشورا للمحكمة'},
+  {n:'🚔 قسم شرطة أول مدينة نصر',a:'طريق النصر — مدينة نصر',s:'خدمات أمنية وبلاغات لشرق مدينة نصر',phone:'122',pl:'النجدة: 122',phone2:'123',p2l:'الإسعاف: 123'},
+  {n:'📮 مكتب بريد مدينة نصر',a:'شارع أحمد فؤاد نسيم — خلف القوى العاملة — الرقم البريدي 11765',s:'حوالات وبريد سريع وشباك شامل — الأحد إلى الخميس 8 صباحا إلى 3 مساء',phone:'0224013831',phone2:'16789',p2l:'الخط الساخن للبريد: 16789'},
+  {n:'🚇 مترو ومونوريل مدينة نصر',a:'محطات الخط الثالث: الاستاد وكلية البنات والأهرام — ومونوريل شرق النيل',s:'أقرب وسائل نقل سريعة لأهالي مدينة نصر إلى العباسية ومصر الجديدة والعاصمة الإدارية',none:'تأكد من مواعيد التشغيل من محطتك قبل السفر'},
+  {n:'🚑 أرقام الطوارئ',a:'في أي مكان داخل مصر',s:'الإسعاف 123 — الشرطة 122 — المطافئ 180 — شرطة المرور 128',phone:'123',pl:'اتصال بالإسعاف: 123',phone2:'128',p2l:'شرطة المرور: 128'}
+ ];
+ function guide(){
+  var box=document.querySelector('.search-guide>div:last-child');
+  if(box&&!box.dataset.ncLines){
+   var parts=box.innerHTML.split(/<br\s*\/?>/i).map(function(x){return x.trim();}).filter(Boolean);
+   if(parts.length===3){box.innerHTML=parts.map(function(x){return '<span class="nc-guide-line">'+x+'</span>';}).join('');box.dataset.ncLines='1';}
+  }
+ }
+ function build(){
+  guide();
+  if(document.getElementById('important-services'))return;
+  var anchor=document.getElementById('doctors');if(!anchor)return;
+  var sec=document.createElement('section');sec.className='card';sec.id='important-services';
+  sec.setAttribute('aria-label','خدمات هامة لأهالي مدينة نصر');
+  sec.innerHTML='<h2>⭐ خدمات هامة لأهالي مدينة نصر</h2>'
+   +'<p style="text-align:center;font-weight:800">مستشفيات وخدمات حكومية ومواصلات يحتاجها أهل مدينة نصر — بالعناوين والتليفونات. تأكد بالاتصال قبل الذهاب لأن المواعيد والأرقام قد تتغير.</p>'
+   +'<div class="nc-imp-grid">'+ITEMS.map(function(x){
+     var acts=x.phone?'<div class="acts"><a class="call" href="tel:'+x.phone+'">📞 '+(x.pl||('اتصال: '+x.phone))+'</a>'
+       +(x.phone2?'<a class="alt" href="tel:'+x.phone2+'">📱 '+(x.p2l||x.phone2)+'</a>':'')+'</div>'
+       :'<div class="none">'+x.none+'</div>';
+     return '<article class="nc-imp"><h3>'+x.n+'</h3><div class="addr">📍 '+x.a+'</div><div class="svc">'+x.s+'</div>'+acts+'</article>';
+   }).join('')+'</div>';
+  anchor.parentNode.insertBefore(sec,anchor);
+  var feat=document.querySelector('#featured-services .feat-links');
+  if(feat&&!feat.querySelector('a[href="#important-services"]')){
+   var a=document.createElement('a');a.className='feat-link';a.href='#important-services';a.textContent='🏥 مستشفيات وخدمات هامة';feat.appendChild(a);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+ setTimeout(build,500);
+})();
+</script>
+<!-- ===== نهاية خدمات مدينة نصر الهامة ===== -->
 </body>
 </html>
