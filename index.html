@@ -1610,6 +1610,7 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
 </style>
 <!-- ===== نهاية الهوية البصرية الموحدة ===== --></head>
 <body>
+<div id="topVisitorBar" role="status" aria-label="عدد زوار المنصة"><span>👁️ عدد الزوار</span><b id="topVisitorCount">—</b></div>
 
 <div class="ticker" dir="rtl">
 <span class="ticker-label">آخر الأخبار</span>
@@ -5263,5 +5264,119 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
 html body .nav-pill a,html body .nav-pill button,html body .add-menu>button,html body .smart-nav a{background:linear-gradient(180deg,#0f766e,#115e59) !important;color:#fff !important;border:1px solid #0b4f4a !important}
 html body .nav-pill a *,html body .nav-pill button *{color:#fff !important}
 </style>
+
+<!-- ===== عداد الزوار دائما في الأعلى + تسجيل الزيارة بالدولة والمنطقة 2026-12-17 ===== -->
+<style id="top-visitor-style">
+#topVisitorBar{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:4px 12px;background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;font-weight:900;font-size:15px;line-height:1.4;text-align:center;box-shadow:0 2px 8px rgba(11,79,74,.35)}
+#topVisitorBar b{font-size:17px;color:#fef3c7;direction:ltr;unicode-bidi:isolate}
+html body .topbar{top:36px}
+html body #offlineBar{top:36px;z-index:499}
+html body #visitorStat{display:block !important}
+html body.dark #topVisitorBar{background:linear-gradient(180deg,#134e4a,#0b3d3a);color:#ecfdf5}
+@media(max-width:520px){#topVisitorBar{min-height:34px;font-size:14px;padding:3px 8px}html body .topbar{top:34px}html body #offlineBar{top:34px}}
+</style>
+<script>
+(function(){
+'use strict';
+var LOG_KEY='nasrcity_visit_logged',NAME_KEY='nasrcity_visitor_name';
+var COUNTRY_AR={EG:'مصر',SA:'السعودية',AE:'الإمارات',KW:'الكويت',QA:'قطر',BH:'البحرين',OM:'عمان',JO:'الأردن',LB:'لبنان',SY:'سوريا',IQ:'العراق',PS:'فلسطين',YE:'اليمن',LY:'ليبيا',TN:'تونس',DZ:'الجزائر',MA:'المغرب',SD:'السودان',MR:'موريتانيا',SO:'الصومال',DJ:'جيبوتي',KM:'جزر القمر',US:'الولايات المتحدة',GB:'المملكة المتحدة',DE:'ألمانيا',FR:'فرنسا',IT:'إيطاليا',ES:'إسبانيا',TR:'تركيا',CA:'كندا',AU:'أستراليا'};
+function clean(s,max){s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.slice(0,max||80);}
+function isLocal(){var h=(location.hostname||'').toLowerCase();return location.protocol==='file:'||h==='localhost'||h==='127.0.0.1'||h==='::1'||h==='';}
+function deviceType(){var ua=navigator.userAgent||'';if(/iPad|Tablet/i.test(ua))return 'تابلت';if(/Mobi|Android|iPhone/i.test(ua)||Math.min(screen.width||9999,screen.height||9999)<760)return 'موبايل';return 'كمبيوتر';}
+function storedName(){try{return clean(localStorage.getItem(NAME_KEY)||'',80);}catch(e){return '';}}
+function parseGeo(d,src){
+ if(!d||typeof d!=='object')return null;
+ var code='',country='',region='',city='';
+ if(src==='ipwho'){if(d.success===false)return null;code=clean(d.country_code,4).toUpperCase();country=clean(d.country,60);region=clean(d.region,80);city=clean(d.city,80);}
+ else{code=clean(d.country_code,4).toUpperCase();country=clean(d.country_name,60);region=clean(d.region,80);city=clean(d.city,80);}
+ if(!country&&!code)return null;
+ return {country:COUNTRY_AR[code]||country||'غير معروف',countryCode:code,region:region||'غير معروف',city:city||'غير معروف'};
+}
+function buildRecord(geo,now){
+ var r={ts:now||Date.now(),at:new Date(now||Date.now()).toISOString(),
+  country:(geo&&geo.country)||'غير معروف',countryCode:(geo&&geo.countryCode)||'',
+  region:(geo&&geo.region)||'غير معروف',city:(geo&&geo.city)||'غير معروف',
+  lang:clean(navigator.language||'',20),device:deviceType(),page:clean(location.pathname||'/',120)};
+ var n=storedName();if(n)r.name=n;
+ return r;
+}
+function fetchJson(url,ms){
+ return new Promise(function(resolve){
+  var done=false,timer=null,ctrl=null;
+  function finish(v){if(done)return;done=true;if(timer)clearTimeout(timer);resolve(v);}
+  try{if(window.AbortController){ctrl=new AbortController();}}catch(e){}
+  timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}finish(null);},ms||3500);
+  try{
+   fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){return r.ok?r.json():null;}).then(finish).catch(function(){finish(null);});
+  }catch(e){finish(null);}
+ });
+}
+function getGeo(){
+ return fetchJson('https://ipwho.is/',3500).then(function(d){
+  var g=parseGeo(d,'ipwho');if(g)return g;
+  return fetchJson('https://ipapi.co/json/',3500).then(function(d2){return parseGeo(d2,'ipapi');});
+ });
+}
+function sessionVal(){try{return sessionStorage.getItem(LOG_KEY)||'';}catch(e){return '';}}
+function setSession(v){try{if(v)sessionStorage.setItem(LOG_KEY,v);else sessionStorage.removeItem(LOG_KEY);}catch(e){}}
+function database(){return (typeof db!=='undefined'&&db&&typeof dbReady!=='undefined'&&dbReady&&db.ref)?db:null;}
+function logVisit(){
+ if(isLocal())return;
+ var cur=sessionVal();
+ if(cur&&cur.indexOf('pending:')!==0)return;
+ if(cur.indexOf('pending:')===0&&Date.now()-Number(cur.slice(8))<15000)return;
+ var databaseRef=database();if(!databaseRef){setTimeout(logVisit,1500);return;}
+ setSession('pending:'+Date.now());
+ getGeo().then(function(geo){
+  var rec=buildRecord(geo);
+  return databaseRef.ref('visitorLog').push(rec).then(function(ref){
+   setSession(ref&&ref.key?ref.key:'done');
+  });
+ }).catch(function(){setSession('');});
+}
+function setCount(n){
+ var top=document.getElementById('topVisitorCount');
+ var box=document.getElementById('visitorStat'),num=document.getElementById('visitorCount');
+ var ok=(typeof n==='number'&&isFinite(n)&&n>=0);
+ var txt=ok?Math.floor(n).toLocaleString('ar-EG-u-nu-latn'):'—';
+ if(top)top.textContent=txt;
+ if(num)num.textContent=txt;
+ if(box){box.hidden=false;box.style.display='';}
+}
+function watchCount(){
+ var databaseRef=database();
+ if(!databaseRef){setTimeout(watchCount,1500);return;}
+ try{
+  databaseRef.ref('stats/visits').on('value',function(snap){setCount(snap.val());},function(){setCount(null);});
+ }catch(e){setCount(null);}
+}
+function rememberName(name){
+ name=clean(name,80);if(!name)return;
+ try{localStorage.setItem(NAME_KEY,name);}catch(e){}
+ var key=sessionVal(),databaseRef=database();
+ if(databaseRef&&key&&key.indexOf('pending:')!==0&&key!=='done'){
+  try{databaseRef.ref('visitorLog/'+key).update({name:name}).catch(function(){});}catch(e){}
+ }
+}
+function captureNameFrom(root){
+ if(!root||!root.querySelector)return;
+ var selectors=['[name="owner"]','#siteCommentName','[id^="cn_"]'];
+ if(root.id==='contactForm')selectors.unshift('[name="name"]');
+ for(var i=0;i<selectors.length;i++){
+  var input=root.querySelector(selectors[i]);
+  if(input&&clean(input.value,80)){rememberName(input.value);return;}
+ }
+}
+document.addEventListener('submit',function(e){captureNameFrom(e.target);},true);
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t&&t.closest&&t.closest('#site-comments'))captureNameFrom(document.getElementById('site-comments'));
+},true);
+function init(){watchCount();logVisit();}
+window.NasrVisitorLog={buildRecord:buildRecord,parseGeo:parseGeo,rememberName:rememberName,logVisit:logVisit,setCount:setCount};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- ===== نهاية عداد الزوار وتسجيل الزيارة ===== -->
 </body>
 </html>

@@ -127,6 +127,18 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 <div class="stats" id="statsBox"></div>
 </div>
 
+
+<div class="card" id="visitorReportCard">
+<h2>👁️ تقرير الزوار — بالدول والمناطق والأسماء</h2>
+<p class="note">تنبيه صريح: اسم الزائر لا يُعرف إلا إذا سجّله بنفسه في خدمة أو إعلان أو رسالة أو تعليق؛ الزائر المجهول يظهر في الدول والمناطق فقط دون اسم. التفصيل الجغرافي يبدأ من تاريخ تفعيل التسجيل، ولا يُحفظ عنوان IP.</p>
+<div class="stats" id="visitorReportStats"><div>جاري تحميل تقرير الزوار...</div></div>
+<h3>🌍 الزوار بالدول</h3><div id="visitorByCountry">جاري التحميل...</div>
+<h3>📍 الزوار بالمناطق / المحافظات</h3><div id="visitorByRegion">جاري التحميل...</div>
+<h3>🏙️ الزوار بالمدن</h3><div id="visitorByCity">جاري التحميل...</div>
+<h3>🕐 أحدث الزيارات المسجلة</h3><div id="visitorRecent">جاري التحميل...</div>
+<h3>🧑 الأسماء المسجلة فعلا</h3><div id="visitorNames">جاري التحميل...</div>
+</div>
+
 <div class="card">
 <h2>🖼️ صور الموقع — رفع من جهازك</h2>
 <h3>صورة الواجهة الرئيسية</h3>
@@ -850,5 +862,108 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
 })();
 </script>
 <!-- ===== نهاية أزرار تكبير وتصغير وإغلاق ===== -->
+
+<!-- ===== تقرير الزوار بالدول والمناطق والأسماء 2026-12-17 ===== -->
+<style>
+#visitorReportCard table{width:100%;border-collapse:collapse;margin:8px 0 16px;background:#fff}
+#visitorReportCard th,#visitorReportCard td{border:1px solid #d1fae5;padding:8px 10px;text-align:right;vertical-align:top}
+#visitorReportCard th{background:#ecfdf5;color:#14532d}
+#visitorReportCard .vr-empty{color:#6b7280;font-weight:700}
+@media(max-width:640px){#visitorReportCard th,#visitorReportCard td{padding:6px;font-size:14px}}
+</style>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();}
+function tsOf(x){var t=Number(x&&x.ts);if(isFinite(t)&&t>0)return t;var d=Date.parse((x&&x.at)||(x&&x.createdAt)||'');return isFinite(d)?d:0;}
+function fmtDate(t){if(!t)return '—';try{return new Date(t).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});}catch(e){return new Date(t).toISOString();}}
+function countBy(list,keyFn){
+ var map={},order=[];
+ list.forEach(function(x){var k=clean(keyFn(x))||'غير معروف';if(!map[k]){map[k]=0;order.push(k);}map[k]++;});
+ return order.map(function(k){return {label:k,count:map[k]};}).sort(function(a,b){return b.count-a.count||a.label.localeCompare(b.label,'ar');});
+}
+function aggregate(logObj){
+ var list=Object.keys(logObj||{}).map(function(k){var v=logObj[k]||{};v._id=k;return v;})
+  .sort(function(a,b){return tsOf(b)-tsOf(a);});
+ var times=list.map(tsOf).filter(function(t){return t>0;});
+ return {total:list.length,since:times.length?Math.min.apply(null,times):0,latest:times.length?Math.max.apply(null,times):0,
+  countries:countBy(list,function(x){return x.country;}),
+  regions:countBy(list,function(x){return clean(x.region||'غير معروف')+(x.country?' — '+clean(x.country):'');}),
+  cities:countBy(list,function(x){return clean(x.city||'غير معروف')+(x.region&&x.region!=='غير معروف'?' — '+clean(x.region):'');}),
+  recent:list.slice(0,30)};
+}
+function collectNames(data){
+ data=data||{};var out=[],seen={};
+ function add(name,source,x){
+  name=clean(name);if(!name||name==='من أهل مدينة نصر')return;
+  var key=name.toLowerCase()+'|'+source,t=tsOf(x||{});
+  if(seen[key]){seen[key].count++;if(t>seen[key].ts)seen[key].ts=t;return;}
+  var e={name:name,source:source,ts:t,count:1};seen[key]=e;out.push(e);
+ }
+ Object.keys(data.visitorLog||{}).forEach(function(k){add((data.visitorLog[k]||{}).name,'زيارة مسجلة بالاسم',data.visitorLog[k]);});
+ Object.keys(data.services||{}).forEach(function(k){var s=data.services[k]||{};add(s.owner||s.name,s.owner?'صاحب خدمة':'خدمة مسجلة',s);});
+ Object.keys(data.ads||{}).forEach(function(k){var s=data.ads[k]||{};add(s.owner||s.title,s.owner?'معلن':'إعلان مسجل',s);});
+ Object.keys(data.contacts||{}).forEach(function(k){add((data.contacts[k]||{}).name,'رسالة اتصل بنا',data.contacts[k]);});
+ Object.keys(data.comments||{}).forEach(function(k){add((data.comments[k]||{}).name,'تعليق',data.comments[k]);});
+ Object.keys(data.jobs||{}).forEach(function(k){var s=data.jobs[k]||{};add(s.owner||s.name,'وظيفة',s);});
+ Object.keys(data.inquiries||{}).forEach(function(k){var s=data.inquiries[k]||{};add(s.owner||s.name,'استفسار',s);});
+ Object.keys(data.lost||{}).forEach(function(k){var s=data.lost[k]||{};add(s.owner||s.name,'بلاغ مفقودات',s);});
+ Object.keys(data.doctors||{}).forEach(function(k){add((data.doctors[k]||{}).name,'طبيب مسجل',data.doctors[k]);});
+ return out.sort(function(a,b){return b.ts-a.ts||a.name.localeCompare(b.name,'ar');});
+}
+function table(rows,head){
+ if(!rows.length)return '<p class="vr-empty">لا توجد زيارات مسجلة بالتفصيل بعد — يبدأ التسجيل الجغرافي من أول زيارة بعد تفعيل هذه الميزة.</p>';
+ return '<table><thead><tr><th>'+esc(head)+'</th><th>عدد الزيارات</th></tr></thead><tbody>'+
+  rows.map(function(r){return '<tr><td>'+esc(r.label)+'</td><td>'+r.count+'</td></tr>';}).join('')+'</tbody></table>';
+}
+var cache={visitorLog:{},services:{},ads:{},contacts:{},comments:{},jobs:{},inquiries:{},lost:{},doctors:{}},totalVisits=null,started=false;
+function render(){
+ var stats=document.getElementById('visitorReportStats');if(!stats)return;
+ var agg=aggregate(cache.visitorLog),names=collectNames(cache);
+ stats.innerHTML='';
+ [['إجمالي عداد الزوار',totalVisits==null?'—':Math.floor(totalVisits).toLocaleString('ar-EG-u-nu-latn')],
+  ['زيارات مسجلة بالتفصيل',agg.total],
+  ['التفصيل الجغرافي منذ',agg.since?fmtDate(agg.since):'لا زيارات مفصلة بعد'],
+  ['أسماء مسجلة فعلا',names.length]].forEach(function(pair){
+   var d=document.createElement('div');d.textContent=pair[0]+': '+pair[1];stats.appendChild(d);
+  });
+ document.getElementById('visitorByCountry').innerHTML=table(agg.countries,'الدولة');
+ document.getElementById('visitorByRegion').innerHTML=table(agg.regions,'المنطقة / المحافظة');
+ document.getElementById('visitorByCity').innerHTML=table(agg.cities,'المدينة');
+ document.getElementById('visitorRecent').innerHTML=agg.recent.length?
+  '<table><thead><tr><th>الوقت</th><th>الدولة</th><th>المنطقة</th><th>المدينة</th><th>الجهاز</th><th>الاسم إن سجّله</th></tr></thead><tbody>'+
+  agg.recent.map(function(x){return '<tr><td>'+esc(fmtDate(tsOf(x)))+'</td><td>'+esc(x.country||'غير معروف')+'</td><td>'+esc(x.region||'غير معروف')+'</td><td>'+esc(x.city||'غير معروف')+'</td><td>'+esc(x.device||'—')+'</td><td>'+esc(x.name||'زائر مجهول')+'</td></tr>';}).join('')+
+  '</tbody></table>':'<p class="vr-empty">لا توجد زيارات مسجلة بالتفصيل بعد.</p>';
+ document.getElementById('visitorNames').innerHTML=names.length?
+  '<table><thead><tr><th>الاسم</th><th>المصدر</th><th>آخر تاريخ معروف</th><th>مرات الظهور</th></tr></thead><tbody>'+
+  names.slice(0,100).map(function(n){return '<tr><td>'+esc(n.name)+'</td><td>'+esc(n.source)+'</td><td>'+esc(fmtDate(n.ts))+'</td><td>'+n.count+'</td></tr>';}).join('')+
+  '</tbody></table>'+(names.length>100?'<p class="vr-empty">يُعرض أحدث 100 اسم من '+names.length+'.</p>':'')
+  :'<p class="vr-empty">لا توجد أسماء مسجلة بعد.</p>';
+}
+function start(){
+ if(started)return;
+ var panel=document.getElementById('panel');
+ if(!panel||panel.style.display==='none')return;
+ if(typeof db==='undefined'||!db||typeof dbReady==='undefined'||!dbReady){
+  var s=document.getElementById('visitorReportStats');
+  if(s)s.innerHTML='<div>قاعدة البيانات غير مربوطة — راجع firebase-config.js</div>';
+  return;
+ }
+ started=true;
+ db.ref('stats/visits').on('value',function(snap){var v=snap.val();totalVisits=(typeof v==='number'&&isFinite(v))?v:null;render();},function(){totalVisits=null;render();});
+ try{db.ref('visitorLog').orderByChild('ts').limitToLast(2000).on('value',function(snap){cache.visitorLog=snap.val()||{};render();},function(){cache.visitorLog={};render();});}
+ catch(e){db.ref('visitorLog').on('value',function(snap){cache.visitorLog=snap.val()||{};render();});}
+ ['services','ads','contacts','comments','jobs','inquiries','lost','doctors'].forEach(function(path){
+  db.ref(path).on('value',function(snap){cache[path]=snap.val()||{};render();},function(){cache[path]={};render();});
+ });
+ render();
+}
+window.NasrVisitorReport={aggregate:aggregate,collectNames:collectNames,render:render,start:start};
+setInterval(start,1000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<!-- ===== نهاية تقرير الزوار ===== -->
 </body>
 </html>
