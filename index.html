@@ -5057,5 +5057,85 @@ body #wisdomFrame{position:fixed !important;left:12px !important;right:auto !imp
 </script>
 <!-- ===== نهاية الصفين وترتيب الأدلة وحكمة اليوم في مدينة نصر ===== -->
 
+
+<!-- ===== ستة أزرار و4-6 خدمات وبحث اختياري الاسم بمدينة نصر 2026-12-17 ===== -->
+<style>
+body .nc-sec-search{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:stretch;margin:12px 0}
+body .nc-sec-search select,body .nc-sec-search input{min-height:50px;border-radius:12px;border:1px solid #b9dcc6;padding:8px 12px;font-weight:800;text-align:center;background:#fff;color:#0b3d2e}
+body .nc-sec-search input{min-width:220px}
+body .nc-sec-search button{min-height:50px;padding:8px 22px}
+body .nc-hide{display:none !important}
+body .svc-actions{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important;align-items:stretch !important}
+body .svc-actions a,body .svc-actions button{min-height:50px !important;height:100% !important}
+</style>
+<script>
+(function(){
+ var KEEP=['اتصال','واتساب','التعليقات','إعجاب','أعجبني','مفضلة','مشاركة'];
+ function trimButtons(){
+  document.querySelectorAll('.service,.doc-card').forEach(function(card){
+   var acts=card.querySelectorAll('.svc-actions a,.svc-actions button');
+   if(acts.length<=6)return;
+   var kept=0;
+   acts.forEach(function(a){
+    var t=(a.textContent||'').trim();
+    var ok=KEEP.some(function(k){return t.indexOf(k)>-1;});
+    if(ok&&kept<6){a.classList.remove('nc-hide');kept++;}
+    else a.classList.add('nc-hide');
+   });
+   if(kept<6){acts.forEach(function(a){if(kept<6&&a.classList.contains('nc-hide')){a.classList.remove('nc-hide');kept++;}});}
+  });
+ }
+ function cols(g){var t=getComputedStyle(g).gridTemplateColumns||'';var n=t.split(' ').filter(Boolean).length;return n>=2?n:2;}
+ function limit(g){return Math.max(4,Math.min(6,cols(g)*2));}
+ function searching(sec){if(!sec)return false;var ins=sec.querySelectorAll('input[type="search"],input[type="text"]');for(var i=0;i<ins.length;i++)if(ins[i].value&&ins[i].value.trim())return true;return false;}
+ function cap(){
+  document.querySelectorAll('.grid,.dir-grid,.re-grid,.nc-imp-grid').forEach(function(g){
+   var sec=g.closest('section,.card');
+   var kids=Array.prototype.filter.call(g.children,function(c){return !c.classList.contains('empty')&&!c.classList.contains('nc-filter-hide');});
+   var ex=g.dataset.ncExpanded==='1'||g.dataset.gfExpanded==='1'||searching(sec)||g.dataset.ncFiltered==='1';
+   kids.forEach(function(k,i){if(!ex&&i>=limit(g))k.classList.add('gf-two-hidden');else k.classList.remove('gf-two-hidden');});
+  });
+ }
+ function likeCount(card){var m=(card.textContent||'').match(/إعجاب\D*(\d+)|أعجبني\D*(\d+)/);return m?parseInt(m[1]||m[2]||'0',10):0;}
+ function addSearch(secId){
+  var sec=document.getElementById(secId);if(!sec||sec.querySelector('.nc-sec-search'))return;
+  var grid=sec.querySelector('.grid,.dir-grid,.re-grid,.nc-imp-grid');if(!grid)return;
+  var bar=document.createElement('div');bar.className='nc-sec-search';
+  bar.innerHTML='<select aria-label="خيارات العرض"><option value="">كل الخدمات</option><option value="wa">فيها واتساب</option><option value="call">فيها اتصال</option><option value="likes">الأكثر إعجابا أولا</option></select>'
+   +'<input type="search" placeholder="اسم الخدمة (اختياري)..." aria-label="اسم الخدمة اختياري">'
+   +'<button type="button" class="btn">🔍 بحث</button><button type="button" class="btn-ghost">✕ مسح</button>'
+   +'<span class="nc-sec-count" style="align-self:center;font-weight:900"></span>';
+  grid.parentNode.insertBefore(bar,grid);
+  var sel=bar.querySelector('select'),inp=bar.querySelector('input'),btns=bar.querySelectorAll('button'),count=bar.querySelector('.nc-sec-count');
+  function run(){
+   var q=inp.value.trim(),mode=sel.value,n=0;
+   var cards=Array.prototype.slice.call(grid.children);
+   if(mode==='likes')cards.sort(function(a,b){return likeCount(b)-likeCount(a);}).forEach(function(c){grid.appendChild(c);});
+   cards.forEach(function(c){
+    var ok=true;
+    if(q&&(c.textContent||'').indexOf(q)===-1)ok=false;
+    if(mode==='wa'&&!c.querySelector('a[href*="wa.me"]'))ok=false;
+    if(mode==='call'&&!c.querySelector('a[href^="tel:"]'))ok=false;
+    c.classList.toggle('nc-filter-hide',!ok);c.classList.toggle('nc-hide',!ok);
+    if(ok)n++;
+   });
+   grid.dataset.ncFiltered=(q||mode)?'1':'0';
+   count.textContent=(q||mode)?('وجدنا '+n+' نتيجة'):'';
+   cap();
+  }
+  btns[0].onclick=run;sel.onchange=run;inp.addEventListener('input',run);
+  btns[1].onclick=function(){inp.value='';sel.value='';run();};
+ }
+ function start(){
+  trimButtons();
+  ['services','ads-section','cars-section','jobs','lost','important-services'].forEach(addSearch);
+  cap();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ setInterval(function(){trimButtons();['services','ads-section','cars-section','jobs','lost','important-services'].forEach(addSearch);cap();},2500);
+ window.addEventListener('resize',cap);
+})();
+</script>
+<!-- ===== نهاية ستة أزرار وبحث مدينة نصر ===== -->
 </body>
 </html>
