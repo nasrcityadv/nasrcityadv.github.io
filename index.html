@@ -4944,5 +4944,118 @@ body.dark #important-services .nc-imp{background:#12303d;border-color:#245266}
 })();
 </script>
 <!-- ===== نهاية خدمات مدينة نصر الهامة ===== -->
+<!-- ===== صفان دائما وترتيب الأدلة بالأهمية وتوسيط — من قفادة إلى مدينة نصر (مجهز محليا، غير منشور) ===== -->
+<style>
+body section.card,body .card{text-align:center}
+body section.card h2,body .card h2{text-align:center !important}
+body .grid,body .dir-grid,body .re-grid,body .nc-imp-grid{
+ display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:12px !important;justify-content:center !important;align-items:stretch !important}
+@media(max-width:1100px){body .grid,body .dir-grid,body .re-grid,body .nc-imp-grid{grid-template-columns:repeat(3,1fr) !important}}
+@media(max-width:760px){body .grid,body .dir-grid,body .re-grid,body .nc-imp-grid{grid-template-columns:repeat(2,1fr) !important}}
+body .grid>*,body .dir-grid>*,body .re-grid>*,body .nc-imp-grid>*{text-align:center !important;min-width:0}
+body .nc-two-hidden{display:none !important}
+/* خدمات هامة: خلفية مميزة وحدود حمراء */
+#important-services .nc-imp{
+ background:linear-gradient(180deg,#fff7d6,#e9f7ee 70%,#dff2e4) !important;
+ border:3px solid #c62828 !important;border-radius:16px !important;
+ box-shadow:0 8px 20px rgba(198,40,40,.18),inset 0 0 0 2px rgba(255,255,255,.7) !important}
+body.dark #important-services .nc-imp{background:linear-gradient(180deg,#173a2e,#12303d) !important;border-color:#ff5252 !important}
+#important-services .nc-imp h3{color:#b71c1c !important}
+#important-services .nc-imp .addr,#important-services .nc-imp .svc{color:#17352b !important}
+body.dark #important-services .nc-imp .addr,body.dark #important-services .nc-imp .svc{color:#ecfdf5 !important}
+#ncImpToggle{margin:14px auto 0;min-height:52px;padding:10px 28px;border-radius:12px;border:1px solid #0b4f4a;background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;font-weight:900;cursor:pointer}
+/* حكمة اليوم صغيرة أسفل أقصى يسار المستخدم */
+body #wisdomFrame{position:fixed !important;left:12px !important;right:auto !important;bottom:12px !important;top:auto !important;margin:0 !important;z-index:55 !important}
+@media(min-width:1100px){
+ body #wisdomFrame{width:168px !important;max-width:168px !important;padding:10px 8px 8px !important;border-radius:48px 48px 14px 14px !important}
+ body #wisdomFrame h2{font-size:14px !important;margin:0 0 1px !important}
+ body #wisdomDate{font-size:11px !important}
+ body #wisdomHijri{font-size:10px !important}
+ body .wisdom-divider{margin:1px 0 !important;font-size:10px !important;letter-spacing:3px !important}
+ body #wisdomTheme{font-size:10.5px !important;padding:1px 8px !important}
+ body #wisdomText{font-size:12.5px !important;line-height:1.55 !important;margin:4px 0 1px !important}
+ body #wisdomSource{font-size:10px !important}
+ body #wisdomNext{margin-top:5px !important;min-height:30px !important;padding:3px 10px !important;font-size:11.5px !important}
+}
+@media(max-width:1099px){
+ body #wisdomFrame{width:190px !important;max-width:190px !important;padding:12px 10px 10px !important;border-radius:56px 56px 16px 16px !important}
+ body #wisdomFrame h2{font-size:16px !important;margin-bottom:2px !important}
+ body #wisdomText{font-size:14.5px !important;line-height:1.65 !important;margin:5px 0 2px !important}
+ body .wisdom-divider{margin:2px 0 !important}
+ body #wisdomNext{margin-top:6px !important;min-height:34px !important}
+}
+@media(max-width:760px){
+ body #wisdomFrame{left:8px !important;bottom:8px !important;width:158px !important;max-width:158px !important;padding:9px 7px 7px !important}
+ body #wisdomFrame h2{font-size:13px !important}
+ body #wisdomText{font-size:12px !important;line-height:1.5 !important}
+ body #wisdomDate{font-size:10.5px !important}
+ body #wisdomHijri{font-size:9.5px !important}
+}
+</style>
+<script>
+(function(){
+ var ORDER=['featured-services','important-services','doctors','directories','services','ads-section','cars-section','realestate-section','jobs','lost','emergency','add','tools','inquiry','site-comments','ethics','contact'];
+ function reorder(){
+  var wrap=document.querySelector('.wrap');if(!wrap)return;
+  var cur=ORDER.filter(function(id){var el=document.getElementById(id);return el&&el.parentNode===wrap;});
+  var dom=Array.prototype.map.call(wrap.children,function(c){return c.id;}).filter(function(id){return cur.indexOf(id)>-1;});
+  if(dom.join(',')!==cur.join(','))cur.forEach(function(id){wrap.appendChild(document.getElementById(id));});
+ }
+ function cols(grid){
+  var t=getComputedStyle(grid).gridTemplateColumns||'';
+  var n=t.split(' ').filter(Boolean).length;
+  return n>=2?n:2;
+ }
+ function searching(sec){
+  if(!sec)return false;
+  var inputs=sec.querySelectorAll('input[type="search"],input[type="text"]');
+  for(var i=0;i<inputs.length;i++){if(inputs[i].value&&inputs[i].value.trim())return true;}
+  return false;
+ }
+ function enforce(){
+  reorder();
+  var grids=document.querySelectorAll('.grid,.dir-grid,.re-grid,.nc-imp-grid');
+  grids.forEach(function(grid){
+   var sec=grid.closest('section,.card');
+   var kids=Array.prototype.filter.call(grid.children,function(c){return !c.classList.contains('empty');});
+   if(!kids.length)return;
+   var expanded=grid.dataset.ncExpanded==='1'||searching(sec);
+   var limit=cols(grid)*2;
+   kids.forEach(function(k,i){
+    if(!expanded&&i>=limit)k.classList.add('nc-two-hidden');else k.classList.remove('nc-two-hidden');
+   });
+  });
+  var imp=document.getElementById('important-services');
+  if(imp&&!document.getElementById('ncImpToggle')){
+   var grid=imp.querySelector('.nc-imp-grid');
+   var b=document.createElement('button');b.type='button';b.id='ncImpToggle';
+   b.textContent='إظهار الكل ('+(grid?grid.children.length:0)+')';
+   b.onclick=function(){
+    var ex=grid.dataset.ncExpanded==='1';
+    grid.dataset.ncExpanded=ex?'0':'1';
+    b.textContent=ex?('إظهار الكل ('+grid.children.length+')'):'إخفاء';
+    enforce();
+   };
+   imp.appendChild(b);
+  }
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target.closest('button,a');if(!t||t.id==='ncImpToggle')return;
+  var txt=(t.textContent||'').trim();
+  var sec=t.closest('section,.card');if(!sec)return;
+  var grid=sec.querySelector('.grid,.dir-grid,.re-grid,.nc-imp-grid');if(!grid)return;
+  if(/إظهار الكل|عرض المزيد/.test(txt))grid.dataset.ncExpanded='1';
+  if(/^إخفاء/.test(txt))grid.dataset.ncExpanded='0';
+  setTimeout(enforce,60);setTimeout(enforce,350);
+ },true);
+ var mo=new MutationObserver(function(){enforce();});
+ function start(){enforce();mo.observe(document.body,{childList:true,subtree:true});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ window.addEventListener('resize',enforce);
+ setInterval(enforce,2500);
+})();
+</script>
+<!-- ===== نهاية الصفين وترتيب الأدلة وحكمة اليوم في مدينة نصر ===== -->
+
 </body>
 </html>
