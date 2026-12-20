@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السوق الأونلاين — منصة خدمات وإعلانات مدينة نصر</title><meta name="description" content="سوق أونلاين محلي: اعرض منتجك مجانا بصورته وسعره، وقدم عرضك واشتري مباشرة من البائع.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f8f4;color:#173b2a;text-align:right}
+header{background:linear-gradient(135deg,#0f5132,#198754);color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,6vw,52px)}header p{font-size:clamp(15px,2.5vw,20px)}
+.wrap{max-width:1320px;margin:auto;padding:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;background:#fff;padding:14px;border-radius:18px;box-shadow:0 4px 18px #0001;position:sticky;top:8px;z-index:5}
+.tools input{flex:2 1 220px}.tools select{flex:1 1 160px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #b7d8c2;border-radius:12px;font:inherit;background:#fff}
+button,.btn{background:linear-gradient(#dcfce7,#86efac);color:#14532d;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cats button{background:#fff;border:2px solid #198754}.cats button.on{background:#198754;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 5px 20px #0002;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+.name{font-size:24px;font-weight:900;color:#b91c1c;text-align:center}.price{font-size:30px;font-weight:900;color:#0f5132;text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.actions>*{flex:1}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;overflow:auto}.modal.open{display:block}
+.box{background:#fff;max-width:640px;margin:24px auto;padding:20px;border-radius:20px}.box label{font-weight:800;color:#0f5132;display:block;margin-top:12px}
+.empty{text-align:center;font-size:20px;font-weight:800;padding:40px}
+@media(max-width:760px){.actions>*{flex:1 1 30%}}
+</style></head><body>
+<header><h1>🛒 السوق الأونلاين</h1><p>منصة خدمات وإعلانات مدينة نصر — اعرض منتجك مجانا، وقدم عرضك، واشتري مباشرة من البائع بلا عمولة</p>
+<button id="addBtn">🛒 اعرض منتجك للبيع مجانا</button> <a class="btn" href="index.html">عودة للمنصة</a></header>
+<div class="wrap">
+<div class="tools"><input id="q" type="search" placeholder="ابحث عن منتج أو بائع...">
+<select id="cat"><option value="">كل الأصناف</option></select>
+<select id="sort"><option value="new">الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option><option value="offers">الأكثر عروضا</option></select>
+<button id="searchBtn">🔍 بحث</button></div>
+<div class="cats" id="cats"></div>
+<button id="showAll" style="display:none;margin-bottom:12px"></button>
+<div class="grid" id="list"></div><div class="empty" id="empty" style="display:none">لا توجد منتجات معروضة حاليا — كن أول من يعرض منتجه مجانا.</div>
+</div>
+<div class="modal" id="modal"><div class="box"><h2 style="text-align:center;color:#b91c1c">🛒 اعرض منتجك للبيع</h2>
+<label>اسم المنتج *</label><input id="mkName"><label>الصنف</label><select id="mkCat"></select>
+<label>السعر بالجنيه *</label><input id="mkPrice" type="number" min="0">
+<label>الحالة</label><select id="mkCond"><option>جديد</option><option>مستعمل بحالة جيدة</option><option>منتج منزلي / يدوي</option></select>
+<label>الحي / المنطقة</label><input id="mkArea"><label>اسم البائع / المحل</label><input id="mkSeller">
+<label>رقم الهاتف *</label><input id="mkPhone" placeholder="01xxxxxxxxx">
+<label>رقم واتساب إن اختلف</label><input id="mkWhats" placeholder="01xxxxxxxxx">
+<label>رابط فيسبوك أو صفحة المحل</label><input id="mkFb" placeholder="https://facebook.com/...">
+<label>تيليجرام</label><input id="mkTg" placeholder="@username">
+<label>البريد الإلكتروني</label><input id="mkMail" type="email">
+<label>صورة المنتج من جهازك</label><input id="mkImg" type="file" accept="image/*"><img id="prev" style="display:none;width:100%;border-radius:12px">
+<label>وصف المنتج والتوصيل</label><textarea id="mkDesc"></textarea><p id="msg" style="font-weight:800"></p>
+<div style="display:flex;gap:8px"><button id="submit" style="flex:1">نشر المنتج فورا</button><button id="close" style="flex:1">إغلاق</button></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+var CATS=['أغذية وخضار وفاكهة','لحوم ودواجن وأسماك','ملابس وأحذية','أجهزة كهربائية وإلكترونيات','أثاث ومفروشات','أدوات منزلية ومطبخ','موبايلات وإكسسوارات','منتجات يدوية وحرف','عسل ومنتجات طبيعية','أخرى'];
+var items=[],offers={},expanded=false,imgData='';
+firebase.initializeApp(window.FIREBASE_CONFIG||FIREBASE_CONFIG);var db=firebase.database();
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+CATS.forEach(function(c){cat.innerHTML+='<option>'+c+'</option>';mkCat.innerHTML+='<option>'+c+'</option>';
+ var b=document.createElement('button');b.textContent=c;b.onclick=function(){cat.value=cat.value===c?'':c;render()};cats.appendChild(b);});
+addBtn.onclick=function(){modal.classList.add('open')};close.onclick=function(){modal.classList.remove('open')};
+mkImg.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),sc=Math.min(1,900/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.75);prev.src=imgData;prev.style.display='block'};im.src=r.result};r.readAsDataURL(f)};
+submit.onclick=function(){var price=parseFloat(mkPrice.value);
+ if(!mkName.value.trim()||!(price>=0)||!/^01\d{9}$/.test(mkPhone.value.trim())){msg.textContent='اكتب اسم المنتج والسعر ورقم موبايل صحيح يبدأ بـ01';return}
+ db.ref('market').push({name:mkName.value.trim(),category:mkCat.value,price:price,condition:mkCond.value,area:mkArea.value.trim(),seller:mkSeller.value.trim(),phone:mkPhone.value.trim(),whatsapp:mkWhats.value.trim()||mkPhone.value.trim(),facebook:mkFb.value.trim(),telegram:mkTg.value.trim(),email:mkMail.value.trim(),description:mkDesc.value.trim(),image:imgData,createdAt:Date.now()})
+ .then(function(){modal.classList.remove('open');alert('تم نشر منتجك في السوق فورا')}).catch(function(e){msg.textContent=e.message})};
+db.ref('market').on('value',function(s){var v=s.val()||{};items=Object.keys(v).map(function(k){var o=v[k];o._id=k;return o});render()});
+db.ref('marketOffers').on('value',function(s){offers=s.val()||{};render()});
+[q,cat,sort].forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render)});searchBtn.onclick=render;
+showAll.onclick=function(){expanded=!expanded;render()};
+function offs(x){return Object.keys(offers).map(function(k){return offers[k]}).filter(function(o){return o.productId===x._id}).sort(function(a,b){return b.price-a.price})}
+window.offer=function(id,name){var p=prompt('عرضك بالجنيه لشراء: '+name);if(!p||!(parseFloat(p)>=0))return;var n=prompt('اسمك');if(!n)return;var ph=prompt('رقم موبايلك');if(!/^01\d{9}$/.test(ph||'')){alert('رقم موبايل غير صحيح');return}
+ db.ref('marketOffers').push({productId:id,productName:name,price:parseFloat(p),name:n,phone:ph,message:prompt('رسالة للبائع (اختياري)')||'',createdAt:Date.now()}).then(function(){alert('تم إرسال عرضك')})};
+function render(){var query=q.value.trim();
+ var list=items.filter(function(x){return(!cat.value||x.category===cat.value)&&(!query||(x.name+' '+x.category+' '+(x.area||'')+' '+(x.seller||'')).indexOf(query)>-1)});
+ list.sort(function(a,b){return sort.value==='low'?a.price-b.price:sort.value==='high'?b.price-a.price:sort.value==='offers'?offs(b).length-offs(a).length:(b.createdAt||0)-(a.createdAt||0)});
+ showAll.style.display=list.length>9&&!query&&!cat.value?'block':'none';
+ showAll.textContent=expanded?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+list.length+')';
+ empty.style.display=list.length?'none':'block';
+ document.querySelectorAll('#cats button').forEach(function(b){b.classList.toggle('on',b.textContent===cat.value)});
+ listEl=document.getElementById('list');
+ listEl.innerHTML=(expanded||query||cat.value?list:list.slice(0,9)).map(function(x){var o=offs(x);
+  var wa='https://wa.me/2'+(x.whatsapp||x.phone)+'?text='+encodeURIComponent('أريد شراء: '+x.name+' بسعر '+x.price+' جنيه من السوق الأونلاين');
+  var contacts='';if(x.facebook)contacts+='<a href="'+esc(x.facebook)+'" target="_blank">فيسبوك</a> ';
+  if(x.telegram)contacts+='<a href="'+esc(x.telegram.charAt(0)==='@'?'https://t.me/'+x.telegram.slice(1):x.telegram)+'" target="_blank">تيليجرام</a> ';
+  if(x.email)contacts+='<a href="mailto:'+esc(x.email)+'">بريد</a>';
+  return '<div class="card">'+(x.image?'<img src="'+esc(x.image)+'" alt="">':'')+'<div class="name">'+esc(x.name)+'</div><div class="price">'+esc(x.price)+' جنيه</div>'
+  +'<div>🏷️ '+esc(x.category)+' — '+esc(x.condition||'')+'</div>'+(x.seller?'<div>🏪 '+esc(x.seller)+'</div>':'')+(x.area?'<div>📍 '+esc(x.area)+'</div>':'')
+  +(x.description?'<div>'+esc(x.description)+'</div>':'')+(contacts?'<div>وسائل تواصل البائع: '+contacts+'</div>':'')
+  +'<div>'+(o.length?'<b>عروض المشترين ('+o.length+') — الأعلى '+o[0].price+' جنيه</b>'+o.slice(0,5).map(function(v){return '<div>💰 '+esc(v.price)+' جنيه — '+esc(v.name)+(v.message?' — '+esc(v.message):'')+'</div>'}).join(''):'لا عروض بعد — كن أول من يقدم عرضا')+'</div>'
+  +'<div class="actions"><a class="btn" href="tel:'+esc(x.phone)+'">📞 اتصال</a><a class="btn" href="'+wa+'" target="_blank">💬 اطلب واتساب</a><button onclick="offer(\''+x._id+'\',\''+esc(x.name).replace(/'/g,'')+'\')">💰 قدم عرضك</button></div></div>'}).join('')}
+</script></body></html>
