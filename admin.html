@@ -965,5 +965,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- ===== نهاية تقرير الزوار ===== -->
+<script>
+(function(){function go(){if(typeof db==='undefined'||!db){setTimeout(go,800);return;}
+ var card=document.createElement('div');card.className='card';card.innerHTML='<h2>🛒 منتجات السوق الأونلاين</h2><div id="adminMarket"></div>';
+ document.body.appendChild(card);
+ db.ref('market').on('value',function(s){var v=s.val()||{};var box=document.getElementById('adminMarket');
+  box.innerHTML=Object.keys(v).map(function(k){var x=v[k];return '<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ddd"><span>'+String(x.name||'').replace(/</g,'&lt;')+' — '+(x.price||'')+' جنيه — '+(x.phone||'')+'</span><button data-del="'+k+'">حذف</button></div>';}).join('')||'لا منتجات بعد';
+  box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){if(confirm('حذف هذا المنتج؟'))db.ref('market/'+b.getAttribute('data-del')).remove();};});
+ db.ref('marketOffers').on('value',function(s){var v=s.val()||{};var d=document.createElement('div');d.innerHTML='<h3>عروض المشترين</h3>'+(Object.keys(v).map(function(k){var o=v[k];return '<div>'+String(o.productName||'').replace(/</g,'&lt;')+' — '+o.price+' جنيه — '+String(o.name||'').replace(/</g,'&lt;')+' — '+o.phone+'</div>'}).join('')||'لا عروض بعد');card.appendChild(d);});
+});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
 </body>
 </html>

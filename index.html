@@ -2264,6 +2264,10 @@ function serviceKey(s){
   for(i=0;i<raw.length;i++){h=((h<<5)-h+raw.charCodeAt(i))|0;}
   return "local_"+Math.abs(h);
 }
+function contactLinks(x){var h='';if(x.facebook)h+='<a href="'+esc(x.facebook)+'" target="_blank" rel="noopener">فيسبوك البائع</a> ';if(x.telegram){var t=x.telegram.charAt(0)==='@'?'https://t.me/'+x.telegram.slice(1):x.telegram;h+='<a href="'+esc(t)+'" target="_blank" rel="noopener">تيليجرام</a> ';}if(x.email)h+='<a href="mailto:'+esc(x.email)+'">بريد البائع</a>';return h?'<div class="svc-meta">وسائل تواصل البائع: '+h+'</div>':'';}
+function offersHtml(x){var arr=Object.keys(offers).map(function(k){return offers[k]}).filter(function(o){return o.productId===x._id});if(!arr.length)return '<div class="svc-meta">لا عروض بعد — كن أول من يقدم عرضا</div>';arr.sort(function(a,b){return b.price-a.price});return '<div class="svc-meta"><b>عروض المشترين ('+arr.length+') — الأعلى '+arr[0].price+' جنيه:</b>'+arr.slice(0,5).map(function(o){return '<div>💰 '+esc(o.price)+' جنيه — '+esc(o.name)+(o.message?' — '+esc(o.message):'')+'</div>'}).join('')+'</div>';}
+window.marketOffer=function(id,name){var price=prompt('عرضك بالجنيه لشراء: '+name);if(!price||!(parseFloat(price)>=0))return;var buyer=prompt('اسمك');if(!buyer)return;var phone=prompt('رقم موبايلك للتواصل مع البائع');if(!/^01\d{9}$/.test(phone||'')){alert('اكتب رقم موبايل صحيح يبدأ بـ01');return;}var msg=prompt('رسالة للبائع (اختياري)')||'';
+ if(typeof db!=='undefined'&&db)db.ref('marketOffers').push({productId:id,productName:name,price:parseFloat(price),name:buyer,phone:phone,message:msg,createdAt:Date.now()}).then(function(){alert('تم إرسال عرضك، وسيظهر للبائع مع رقمك في لوحة الإدارة ويظهر سعره واسمك تحت المنتج')});};
 function render(){
   var q=(document.getElementById("q").value||"").trim();
   var list=document.getElementById("list"); list.innerHTML="";
@@ -5378,5 +5382,93 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- ===== نهاية عداد الزوار وتسجيل الزيارة ===== -->
+<style>
+#market .market-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#market .market-tools input{flex:2 1 200px}#market .market-tools select{flex:1 1 140px}
+#marketList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.market-price{font-size:24px;font-weight:900;color:#b91c1c;text-align:center}
+.market-img{width:100%;height:200px;object-fit:cover;border-radius:14px}
+</style>
+<script>
+(function(){
+var AREA_LABEL='الحي / المنطقة';
+var CATS=['أغذية وخضار وفاكهة','لحوم ودواجن وأسماك','ملابس وأحذية','أجهزة كهربائية وإلكترونيات','أثاث ومفروشات','أدوات منزلية ومطبخ','موبايلات وإكسسوارات','منتجات يدوية وحرف','عسل ومنتجات طبيعية','أخرى'];
+var items=[],offers={},expanded=false,imgData='';
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function build(){
+ if(document.getElementById('market'))return;
+ var sec=document.createElement('section');sec.className='card';sec.id='market';
+ sec.innerHTML='<h2>🛒 السوق الأونلاين</h2>'
+ +'<p style="text-align:center;font-weight:700">اشتري وبِع داخل منطقتك: اعرض منتجك مجانا بصورته وسعره، وتواصل المشتري معك مباشرة بالاتصال أو واتساب، والدفع والاستلام بينكما.</p>'
+ +'<div style="text-align:center;margin:8px 0"><button class="btn" id="marketAddBtn">🛒 اعرض منتجك للبيع مجانا</button></div>'
+ +'<div class="market-tools"><input id="marketSearch" type="search" placeholder="ابحث عن منتج...">'
+ +'<select id="marketCat"><option value="">كل الأصناف</option>'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'
+ +'<select id="marketSort"><option value="new">الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>'
+ +'<button class="btn" id="marketSearchBtn">🔍 بحث</button></div>'
+ +'<button class="btn show-more-btn" id="marketShowAll" style="display:none"></button>'
+ +'<div id="marketList"></div><div class="empty" id="marketEmpty" style="display:none">لا توجد منتجات معروضة حاليا — كن أول من يعرض منتجه مجانا.</div>';
+ var cars=document.getElementById('cars-section');
+ if(cars&&cars.parentNode)cars.parentNode.insertBefore(sec,cars.nextSibling);else document.body.appendChild(sec);
+ var nav=document.querySelector('.btn-row');
+ if(nav){var a=document.createElement('a');a.href='#market';a.textContent='🛒 السوق الأونلاين';nav.appendChild(a);}
+ var modal=document.createElement('div');modal.className='modal';modal.id='marketModal';
+ modal.innerHTML='<div class="box"><h3 style="text-align:center;color:#b91c1c">🛒 اعرض منتجك للبيع</h3>'
+ +'<label>اسم المنتج *</label><input id="mkName" placeholder="مثال: عسل نحل طبيعي 1 كيلو">'
+ +'<label>الصنف</label><select id="mkCat">'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'
+ +'<label>السعر بالجنيه *</label><input id="mkPrice" type="number" min="0" placeholder="مثال: 250">'
+ +'<label>الحالة</label><select id="mkCond"><option>جديد</option><option>مستعمل بحالة جيدة</option><option>منتج منزلي / يدوي</option></select>'
+ +'<label>'+AREA_LABEL+'</label><input id="mkArea" placeholder="'+AREA_LABEL+'">'
+ +'<label>اسم البائع</label><input id="mkSeller" placeholder="اسم المحل أو البائع">'
+ +'<label>رقم الهاتف *</label><input id="mkPhone" inputmode="tel" placeholder="01xxxxxxxxx">'
+ +'<label>رقم واتساب (إن اختلف)</label><input id="mkWhats" inputmode="tel" placeholder="01xxxxxxxxx">'
+ +'<label>رابط فيسبوك أو صفحة المحل</label><input id="mkFb" placeholder="https://facebook.com/...">'
+ +'<label>رابط أو معرف تيليجرام</label><input id="mkTg" placeholder="@username أو رابط">'
+ +'<label>البريد الإلكتروني</label><input id="mkMail" type="email" placeholder="name@example.com">'
+ +'<label>صورة المنتج من جهازك (اختياري)</label><input id="mkImg" type="file" accept="image/*"><img id="mkPreview" style="display:none;width:100%;border-radius:12px;margin-top:6px">'
+ +'<label>وصف المنتج والتوصيل</label><textarea id="mkDesc" placeholder="اكتب تفاصيل المنتج وهل يوجد توصيل"></textarea>'
+ +'<p id="mkMsg" style="font-weight:700"></p>'
+ +'<div style="display:flex;gap:8px"><button class="btn" id="mkSubmit" style="flex:1">نشر المنتج فورا</button><button class="btn" id="mkClose" style="flex:1">إغلاق</button></div></div>';
+ document.body.appendChild(modal);
+ document.getElementById('marketAddBtn').onclick=function(){modal.classList.add('open')};
+ document.getElementById('mkClose').onclick=function(){modal.classList.remove('open')};
+ document.getElementById('mkImg').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');var sc=Math.min(1,900/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',0.75);var p=document.getElementById('mkPreview');p.src=imgData;p.style.display='block';};im.src=r.result;};r.readAsDataURL(f);};
+ document.getElementById('mkSubmit').onclick=submit;
+ ['marketSearch','marketCat','marketSort'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render);});
+ document.getElementById('marketSearchBtn').onclick=render;
+ document.getElementById('marketShowAll').onclick=function(){expanded=!expanded;render();};
+ waitDb();
+}
+function submit(){
+ var name=document.getElementById('mkName').value.trim(),price=parseFloat(document.getElementById('mkPrice').value),phone=document.getElementById('mkPhone').value.trim(),msg=document.getElementById('mkMsg');
+ if(!name||!(price>=0)||!/^01\d{9}$/.test(phone)){msg.textContent='اكتب اسم المنتج والسعر ورقم موبايل صحيح يبدأ بـ01';return;}
+ var data={name:name,category:document.getElementById('mkCat').value,price:price,condition:document.getElementById('mkCond').value,area:document.getElementById('mkArea').value.trim(),seller:document.getElementById('mkSeller').value.trim(),phone:phone,whatsapp:document.getElementById('mkWhats').value.trim()||phone,facebook:document.getElementById('mkFb').value.trim(),telegram:document.getElementById('mkTg').value.trim(),email:document.getElementById('mkMail').value.trim(),description:document.getElementById('mkDesc').value.trim(),image:imgData,createdAt:Date.now()};
+ if(typeof db!=='undefined'&&db){db.ref('market').push(data).then(function(){msg.textContent='تم نشر منتجك في السوق فورا';document.getElementById('marketModal').classList.remove('open');location.hash='market';}).catch(function(e){msg.textContent='تعذر النشر: '+e.message;});}
+ else msg.textContent='قاعدة البيانات غير متصلة الآن، حاول بعد قليل';
+}
+function waitDb(){if(typeof db!=='undefined'&&db){db.ref('marketOffers').on('value',function(s){offers=s.val()||{};render();});db.ref('market').on('value',function(s){var v=s.val()||{};items=Object.keys(v).map(function(k){var o=v[k];o._id=k;return o;});render();});}else setTimeout(waitDb,800);}
+function render(){
+ var q=(document.getElementById('marketSearch')||{}).value||'',cat=(document.getElementById('marketCat')||{}).value||'',sort=(document.getElementById('marketSort')||{}).value||'new';
+ var list=items.filter(function(x){return(!cat||x.category===cat)&&(!q||(x.name+' '+x.category+' '+(x.area||'')+' '+(x.seller||'')).indexOf(q)>-1);});
+ list.sort(function(a,b){return sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:(b.createdAt||0)-(a.createdAt||0);});
+ var btn=document.getElementById('marketShowAll');
+ if(list.length>6&&!q&&!cat){btn.style.display='block';btn.textContent=expanded?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+list.length+')';}else btn.style.display='none';
+ var show=(expanded||q||cat)?list:list.slice(0,6);
+ document.getElementById('marketEmpty').style.display=list.length?'none':'block';
+ document.getElementById('marketList').innerHTML=show.map(function(x){
+  var wa='https://wa.me/2'+(x.whatsapp||x.phone)+'?text='+encodeURIComponent('أريد شراء: '+x.name+' بسعر '+x.price+' جنيه من السوق الأونلاين');
+  return '<div class="service">'+(x.image?'<img class="market-img" loading="lazy" src="'+esc(x.image)+'" alt="">':'')
+  +'<h3 class="svc-name">'+esc(x.name)+'</h3><div class="market-price">'+esc(x.price)+' جنيه</div>'
+  +'<div class="svc-meta">🏷️ '+esc(x.category)+' — '+esc(x.condition||'')+'</div>'
+  +(x.seller?'<div class="svc-meta">🏪 '+esc(x.seller)+'</div>':'')+(x.area?'<div class="svc-meta">📍 '+esc(x.area)+'</div>':'')
+  +(x.description?'<div class="svc-meta">'+esc(x.description)+'</div>':'')
+  +contactLinks(x)+offersHtml(x)
+  +'<div class="svc-actions"><a href="tel:'+esc(x.phone)+'">📞 اتصال</a><a href="'+wa+'" target="_blank" rel="noopener">💬 اطلب واتساب</a><button onclick="window.marketOffer(\''+x._id+'\',\''+esc(x.name).replace(/'/g,'')+'\')">💰 قدم عرضك</button></div></div>';
+ }).join('');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,700);
+})();
+</script>
+
 </body>
 </html>
