@@ -5400,7 +5400,7 @@ function build(){
  var sec=document.createElement('section');sec.className='card';sec.id='market';
  sec.innerHTML='<h2>🛒 السوق الأونلاين</h2>'
  +'<p style="text-align:center;font-weight:700">اشتري وبِع داخل منطقتك: اعرض منتجك مجانا بصورته وسعره، وتواصل المشتري معك مباشرة بالاتصال أو واتساب، والدفع والاستلام بينكما.</p>'
- +'<div style="text-align:center;margin:8px 0"><button class="btn" id="marketAddBtn">🛒 اعرض منتجك للبيع مجانا</button></div>'
+ +'<div style="text-align:center;margin:8px 0"><a class="btn" href="market.html" style="font-size:20px">🛒 ادخل السوق الأونلاين المستقل</a> <button class="btn" id="marketAddBtn">اعرض منتجك للبيع مجانا</button></div>'
  +'<div class="market-tools"><input id="marketSearch" type="search" placeholder="ابحث عن منتج...">'
  +'<select id="marketCat"><option value="">كل الأصناف</option>'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'
  +'<select id="marketSort"><option value="new">الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>'

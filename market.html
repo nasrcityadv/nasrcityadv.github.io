@@ -43,7 +43,7 @@ button,.btn{background:linear-gradient(#dcfce7,#86efac);color:#14532d;border:0;b
 <label>البريد الإلكتروني</label><input id="mkMail" type="email">
 <label>صورة المنتج من جهازك</label><input id="mkImg" type="file" accept="image/*"><img id="prev" style="display:none;width:100%;border-radius:12px">
 <label>وصف المنتج والتوصيل</label><textarea id="mkDesc"></textarea><p id="msg" style="font-weight:800"></p>
-<div style="display:flex;gap:8px"><button id="submit" style="flex:1">نشر المنتج فورا</button><button id="close" style="flex:1">إغلاق</button></div></div></div>
+<div style="display:flex;gap:8px"><button id="submit" style="flex:1">نشر المنتج فورا</button><button id="closeBtn" style="flex:1">إغلاق</button></div></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -54,7 +54,7 @@ firebase.initializeApp(window.FIREBASE_CONFIG||FIREBASE_CONFIG);var db=firebase.
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 CATS.forEach(function(c){cat.innerHTML+='<option>'+c+'</option>';mkCat.innerHTML+='<option>'+c+'</option>';
  var b=document.createElement('button');b.textContent=c;b.onclick=function(){cat.value=cat.value===c?'':c;render()};cats.appendChild(b);});
-addBtn.onclick=function(){modal.classList.add('open')};close.onclick=function(){modal.classList.remove('open')};
+addBtn.onclick=function(){modal.classList.add('open')};document.getElementById("closeBtn").onclick=function(){modal.classList.remove('open')};
 mkImg.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),sc=Math.min(1,900/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.75);prev.src=imgData;prev.style.display='block'};im.src=r.result};r.readAsDataURL(f)};
 submit.onclick=function(){var price=parseFloat(mkPrice.value);
  if(!mkName.value.trim()||!(price>=0)||!/^01\d{9}$/.test(mkPhone.value.trim())){msg.textContent='اكتب اسم المنتج والسعر ورقم موبايل صحيح يبدأ بـ01';return}
