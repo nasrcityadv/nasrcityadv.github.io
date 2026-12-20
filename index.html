@@ -5472,5 +5472,16 @@ setTimeout(build,700);
 
 <style>#marketFab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:999;background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff!important;font-size:20px;font-weight:900;padding:14px 22px;border-radius:999px;border:3px solid #fff3c4;box-shadow:0 10px 28px #0006;text-decoration:none;animation:marketPulse 1.8s infinite}@keyframes marketPulse{50%{transform:scale(1.06)}}</style>
 <a id="marketFab" href="market.html">🛒 السوق الإلكتروني</a>
+<script>
+(function(){function add(){if(document.getElementById('marketBanner'))return;
+ var d=document.createElement('div');d.id='marketBanner';
+ d.style.cssText='margin:14px auto;max-width:1180px;padding:18px;text-align:center;border:4px solid #d4af37;border-radius:24px;background:linear-gradient(135deg,#0b3d2e,#14532d 55%,#7b5a00);box-shadow:0 12px 32px #0004';
+ d.innerHTML='<div style="font-family:ae_AlMateen,Tahoma,sans-serif;font-size:clamp(26px,5vw,44px);font-weight:900;color:#ffe9a8">🛒 السوق الإلكتروني</div>'
+ +'<div style="color:#fff;font-weight:800;font-size:19px;margin:8px 0">اعرض منتجك مجانا وسوّق له، وتسوق وقدم عرضك وتواصل مع البائع مباشرة بلا عمولة</div>'
+ +'<a href="market.html" style="display:inline-block;font-family:ae_AlMateen,Tahoma,sans-serif;font-size:26px;font-weight:900;color:#3b2500;background:linear-gradient(135deg,#ffe9a8,#f5c542,#d4af37);border:3px solid #b8860b;border-radius:999px;padding:14px 34px;text-decoration:none">ادخل السوق الآن 🛒</a>';
+ var hero=document.querySelector('.hero')||document.querySelector('section');
+ if(hero&&hero.parentNode)hero.parentNode.insertBefore(d,hero.nextSibling);else document.body.insertBefore(d,document.body.firstChild);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,800);})();
+</script>
 </body>
 </html>
