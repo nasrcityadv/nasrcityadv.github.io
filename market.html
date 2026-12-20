@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>السوق الأونلاين — منصة خدمات وإعلانات مدينة نصر</title><meta name="description" content="سوق أونلاين محلي: اعرض منتجك مجانا بصورته وسعره، وقدم عرضك واشتري مباشرة من البائع.">
+<title>سوق مدينة نصر الإلكتروني — منصة خدمات وإعلانات مدينة نصر</title><meta name="description" content="سوق أونلاين محلي: اعرض منتجك مجانا بصورته وسعره، وقدم عرضك واشتري مباشرة من البائع.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f8f4;color:#173b2a;text-align:right}
 header{background:linear-gradient(135deg,#0f5132,#198754);color:#fff;padding:28px 16px;text-align:center}
@@ -34,8 +34,8 @@ h2{font-size:34px!important}.name{font-size:30px!important;color:#7b1e2b!importa
 .card{border:4px solid #d4af37!important;box-shadow:0 12px 32px #7b5a0033!important;background:linear-gradient(165deg,#fffdf4,#fff3d6 55%,#eafff1)!important}
 .tools{border:3px solid #d4af37}.empty{font-family:ae_AlMateen,Tahoma,sans-serif;font-size:26px;color:#7b1e2b}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"السوق الإلكتروني","description":"سوق محلي لعرض المنتجات مجانا وتقديم عروض المشترين والتواصل المباشر مع البائع"}</script></head><body>
-<header><img src="market-header.webp" alt="السوق الإلكتروني" style="width:100%;max-width:1180px;border-radius:22px;border:4px solid #d4af37;box-shadow:0 10px 30px #0005;display:block;margin:0 auto 16px"><h1>🛒 السوق الأونلاين</h1><p>منصة خدمات وإعلانات مدينة نصر — اعرض منتجك مجانا، وقدم عرضك، واشتري مباشرة من البائع بلا عمولة</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"سوق مدينة نصر الإلكتروني","description":"سوق محلي لعرض المنتجات مجانا وتقديم عروض المشترين والتواصل المباشر مع البائع"}</script><style>h1{font-size:clamp(44px,8vw,76px)!important;font-weight:900!important;letter-spacing:0}</style></head><body>
+<header><img src="market-header.webp" alt="سوق مدينة نصر الإلكتروني" style="width:100%;max-width:1180px;border-radius:22px;border:4px solid #d4af37;box-shadow:0 10px 30px #0005;display:block;margin:0 auto 16px"><h1>🛒 سوق مدينة نصر الإلكتروني</h1><p>منصة خدمات وإعلانات مدينة نصر — اعرض منتجك مجانا، وقدم عرضك، واشتري مباشرة من البائع بلا عمولة</p>
 <button id="addBtn">🛒 اعرض منتجك للبيع مجانا</button> <a class="btn" href="index.html">عودة للمنصة</a></header>
 <div class="wrap">
 <div class="tools"><input id="q" type="search" placeholder="ابحث عن منتج أو بائع...">
@@ -63,7 +63,7 @@ h2{font-size:34px!important}.name{font-size:30px!important;color:#7b1e2b!importa
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
-var CATS=['أغذية وخضار وفاكهة','لحوم ودواجن وأسماك','ملابس وأحذية','أجهزة كهربائية وإلكترونيات','أثاث ومفروشات','أدوات منزلية ومطبخ','موبايلات وإكسسوارات','منتجات يدوية وحرف','عسل ومنتجات طبيعية','أخرى'];
+var CATS=["أغذية وخضار وفاكهة", "لحوم ودواجن وأسماك", "مخبوزات وحلويات", "مشروبات وعصائر", "عسل ومنتجات طبيعية", "ملابس رجالية", "ملابس نسائية", "ملابس أطفال", "أحذية وشنط", "إكسسوارات ومجوهرات", "أجهزة كهربائية", "إلكترونيات وكمبيوتر", "موبايلات وإكسسواراتها", "أثاث ومفروشات", "أدوات منزلية ومطبخ", "ديكور وإضاءة", "أدوات صحية وسباكة", "دهانات وأدوات بناء", "سيارات وقطع غيار", "دراجات وموتوسيكلات", "ألعاب وهدايا", "كتب وأدوات مكتبية", "رياضة ولياقة", "صحة وجمال وعطور", "منتجات يدوية وحرف", "زراعة وبذور وأسمدة", "حيوانات وطيور وأعلاف", "خدمات منزلية", "عقارات للبيع والإيجار", "أخرى"];
 var items=[],offers={},expanded=false,imgData='';
 firebase.initializeApp(window.FIREBASE_CONFIG||FIREBASE_CONFIG);var db=firebase.database();
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -91,7 +91,7 @@ function render(){var query=q.value.trim();
  document.querySelectorAll('#cats button').forEach(function(b){b.classList.toggle('on',b.textContent===cat.value)});
  listEl=document.getElementById('list');
  listEl.innerHTML=(expanded||query||cat.value?list:list.slice(0,9)).map(function(x){var o=offs(x);
-  var wa='https://wa.me/2'+(x.whatsapp||x.phone)+'?text='+encodeURIComponent('أريد شراء: '+x.name+' بسعر '+x.price+' جنيه من السوق الأونلاين');
+  var wa='https://wa.me/2'+(x.whatsapp||x.phone)+'?text='+encodeURIComponent('أريد شراء: '+x.name+' بسعر '+x.price+' جنيه من سوق مدينة نصر الإلكتروني');
   var contacts='';if(x.facebook)contacts+='<a href="'+esc(x.facebook)+'" target="_blank">فيسبوك</a> ';
   if(x.telegram)contacts+='<a href="'+esc(x.telegram.charAt(0)==='@'?'https://t.me/'+x.telegram.slice(1):x.telegram)+'" target="_blank">تيليجرام</a> ';
   if(x.email)contacts+='<a href="mailto:'+esc(x.email)+'">بريد</a>';
