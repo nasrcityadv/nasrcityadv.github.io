@@ -5547,10 +5547,45 @@ function trText(t){
   out=out.replace(/مسح البحث وعرض الكل/g,lang==="en"?"Clear search and show all":"Effacer la recherche et tout afficher");
   out=out.replace(/الذهاب إلى الشريحة\s*(\d+)/g,lang==="en"?"Go to slide $1":"Aller à la diapositive $1");
   out=out.replace(/كل التصنيفات\s*\((\d+)\)\s*—\s*الفارغة في نموذج الإضافة/g,lang==="en"?"All categories ($1) — empty ones are in the add form":"Toutes les catégories ($1) — les vides sont dans le formulaire d'ajout");
-  out=out.replace(/(\d{1,2}:\d{2})\s*ص(?![\u0600-\u06FF])/g,lang==="en"?"$1 AM":"$1 matin");
-  out=out.replace(/(\d{1,2}:\d{2})\s*م(?![\u0600-\u06FF])/g,lang==="en"?"$1 PM":"$1 après-midi");
-  out=out.replace(/(^|\s)ص(?=\s|$)/g,lang==="en"?"$1AM":"$1matin");
-  out=out.replace(/(^|\s)م(?=\s|$)/g,lang==="en"?"$1PM":"$1après-midi");
+  if(/\d{1,2}:\d{2}/.test(out)||/^\s*🕐?\s*المواعيد/.test(out))out=out.replace(/؛/g,";");
+  out=out.replace(/(\d{1,2}:\d{2})\s*ص(?![\u0621-\u064A])/g,lang==="en"?"$1 AM":"$1 matin");
+  out=out.replace(/(\d{1,2}:\d{2})\s*م(?![\u0621-\u064A])/g,lang==="en"?"$1 PM":"$1 après-midi");
+  out=out.replace(/(^|[\s:؛،(\[])ص(?=[\s؛،).\]]|$)/g,lang==="en"?"$1AM":"$1matin");
+  out=out.replace(/(^|[\s:؛،(\[])م(?=[\s؛،).\]]|$)/g,lang==="en"?"$1PM":"$1après-midi");
+  out=out.replace(/؛\s*/g,function(m,off,str){return /\d{1,2}:\d{2}/.test(str)?";":m;});
+  var TICKER_FRAG=[
+   ["فالإعلان المميز يظهر في البانر المتحرك أعلى المنصة","The featured ad appears in the rotating banner at the top of the platform","L'annonce mise en avant apparaît dans la bannière défilante en haut de la plateforme"],
+   ["فالإعلان المميز","The featured ad","L'annonce mise en avant"],
+   ["كيف تجعل إعلانك مميزاً؟","How do you make your ad featured?","Comment rendre votre annonce mise en avant ?"],
+   ["كيف تجعل إعلانك مميزا؟","How do you make your ad featured?","Comment rendre votre annonce mise en avant ?"],
+   ["كيف تجعل إعلانك مميزاً","How to make your ad featured","Comment rendre votre annonce mise en avant"],
+   ["كيف تجعل إعلانك مميزا","How to make your ad featured","Comment rendre votre annonce mise en avant"],
+   ["كيف تجعل إعلانك يظهر في البانر المتحرك؟","How do you get your ad shown in the rotating banner?","Comment faire apparaître votre annonce dans la bannière défilante ?"],
+   ["كيف تجعل إعلانك يظهر في البانر المتحرك","How to get your ad shown in the rotating banner","Comment faire apparaître votre annonce dans la bannière défilante"],
+   ["كيف تجعل إعلانك","How to make your ad","Comment rendre votre annonce"],
+   ["أرسل صورة إعلانك بمقاس","Send your ad image at size","Envoyez l'image de votre annonce au format"],
+   ["أرسل صورة إعلانك","Send your ad image","Envoyez l'image de votre annonce"],
+   ["صورة إعلانك بمقاس","your ad image at size","l'image de votre annonce au format"],
+   ["بمقاس","at size","au format"],
+   ["إلى إدارة المنصة","to the platform management","à l'administration de la plateforme"],
+   ["تواصل مع إدارة المنصة","contact the platform management","contactez l'administration de la plateforme"],
+   ["تواصل مع الإدارة","contact the management","contactez l'administration"],
+   ["الإعلان المميز يظهر في البانر المتحرك أعلى المنصة","The featured ad appears in the rotating banner at the top of the platform","L'annonce mise en avant apparaît dans la bannière défilante en haut de la plateforme"],
+   ["يظهر في البانر المتحرك أعلى المنصة","appears in the rotating banner at the top of the platform","apparaît dans la bannière défilante en haut de la plateforme"],
+   ["يظهر في البانر المتحرك","appears in the rotating banner","apparaît dans la bannière défilante"],
+   ["في البانر المتحرك","in the rotating banner","dans la bannière défilante"],
+   ["البانر المتحرك","the rotating banner","la bannière défilante"],
+   ["الإعلان المميز","The featured ad","L'annonce mise en avant"],
+   ["إعلان مميز","featured ad","annonce mise en avant"],
+   ["مقابل رمزي","for a symbolic fee","pour un tarif symbolique"],
+   ["فالإعلان المميز","The featured ad","L'annonce mise en avant"],
+   ["والإعلان المميز","and the featured ad","et l'annonce mise en avant"],
+   ["بمقابل رمزي","for a symbolic fee","pour un tarif symbolique"],
+   ["احجز مكانك","Book your spot","Réservez votre place"],
+   ["تنبيه: كلما زاد عدد المعجبين بخدمتك أو إعلانك كلما ظهر في بداية الصفحة","Note: the more likes your service or ad gets, the higher it appears on the page","Note : plus votre service ou votre annonce reçoit de mentions J'aime, plus il apparaît en haut de la page"],
+   ["كلما زاد عدد المعجبين بخدمتك أو إعلانك كلما ظهر في بداية الصفحة","the more likes your service or ad gets, the higher it appears on the page","plus votre service ou votre annonce reçoit de mentions J'aime, plus il apparaît en haut de la page"]
+  ];
+  TICKER_FRAG.forEach(function(f){out=out.split(f[0]).join(lang==="en"?f[1]:f[2]);});
   if(out.length>8000){["خدمة جديدة","إعلان جديد","استفسار جديد","وظيفة جديدة","طبيب جديد"].forEach(function(k){out=out.split(k).join(DICT[k][idx[lang]]);});return out;}
   if(RE){RE.lastIndex=0;out=out.replace(RE,function(m){var v=DICT[m];return v?v[idx[lang]]:m;});}
   return out;
@@ -5720,6 +5755,52 @@ ready(function(){
     if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"))dim(true);
   });
   document.addEventListener("focusout",function(){setTimeout(function(){dim(false);},300);});
+});
+})();
+</script>
+<!-- إصلاح بقايا الترجمة الثالثة 2026-12-23 -->
+<style>
+html body #wisdomFrame{width:min(264px,calc(100vw - 24px))!important;max-width:min(264px,calc(100vw - 24px))!important;max-height:56vh!important;overflow-y:auto!important;overflow-x:hidden!important;padding:54px 16px 16px!important;box-sizing:border-box!important;transition:opacity .2s ease,transform .2s ease!important}
+html body #wisdomFrame h2{padding-inline:10px!important;margin:0 0 4px!important;text-align:center!important;white-space:normal!important;overflow:visible!important;line-height:1.5!important}
+html body #wisdomFrame::before,html body #wisdomFrame::after{display:none!important}
+html body #wisdomMin,html body #wisdomClose{position:absolute!important;top:8px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;line-height:34px!important;text-align:center!important;z-index:4!important;border-radius:999px!important}
+html body #wisdomMin{inset-inline-start:10px!important}
+html body #wisdomClose{inset-inline-end:10px!important;bottom:auto!important;background:#fffdf4!important;border:2px solid #b8860b!important;color:#14532d!important;font-weight:900!important}
+html body.dark #wisdomClose{background:#243428!important;color:#f3ecd7!important}
+html body #wisdomNext{display:block!important;position:static!important;margin:12px auto 4px!important;max-width:100%!important;white-space:normal!important}
+html body #wisdomFrame.wisdom-mini{width:auto!important;max-width:calc(100vw - 24px)!important;padding:10px 14px!important;max-height:none!important;overflow:visible!important}
+html body #wisdomFrame.wisdom-mini h2{padding-inline:42px 42px!important;margin:0!important;white-space:nowrap!important;font-size:14px!important}
+html body #wisdomFrame.wisdom-dim{opacity:.16!important;pointer-events:none!important;transform:scale(.97)!important}
+html body #marketFab{transition:opacity .2s ease,transform .2s ease!important}
+html body #marketFab.fab-dim{opacity:.22!important;transform:scale(.85)!important;animation:none!important;pointer-events:none!important}
+@media(max-width:640px){html body #wisdomFrame{width:min(232px,calc(100vw - 20px))!important;max-height:48vh!important;padding-top:54px!important}}
+</style>
+<script>
+(function(){
+"use strict";
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
+ready(function(){
+  var timer=null;
+  function dim(on){
+    var frame=document.getElementById("wisdomFrame");
+    var fab=document.getElementById("marketFab");
+    if(frame)frame.classList.toggle("wisdom-dim",!!on);
+    if(fab)fab.classList.toggle("fab-dim",!!on);
+  }
+  function poke(){
+    dim(true);
+    clearTimeout(timer);timer=setTimeout(function(){dim(false);},1400);
+  }
+  window.addEventListener("scroll",poke,{passive:true,capture:true});
+  document.addEventListener("scroll",poke,{passive:true,capture:true});
+  window.addEventListener("wheel",poke,{passive:true});
+  window.addEventListener("touchmove",poke,{passive:true});
+  document.addEventListener("focusin",function(e){
+    var t=e.target;
+    if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT")){dim(true);clearTimeout(timer);}
+  });
+  document.addEventListener("focusout",function(){clearTimeout(timer);timer=setTimeout(function(){dim(false);},400);});
+  window.__wisdomDim=dim;
 });
 })();
 </script>
