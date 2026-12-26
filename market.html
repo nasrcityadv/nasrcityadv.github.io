@@ -36,7 +36,7 @@ h2{font-size:34px!important}.name{font-size:30px!important;color:#7b1e2b!importa
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"سوق مدينة نصر الإلكتروني","description":"سوق محلي لعرض المنتجات مجانا وتقديم عروض المشترين والتواصل المباشر مع البائع"}</script><style>h1{font-size:clamp(44px,8vw,76px)!important;font-weight:900!important;letter-spacing:0}</style></head><body>
 <header><img src="market-header.webp" alt="سوق مدينة نصر الإلكتروني" style="width:100%;max-width:1180px;border-radius:22px;border:4px solid #d4af37;box-shadow:0 10px 30px #0005;display:block;margin:0 auto 16px"><h1>🛒 سوق مدينة نصر الإلكتروني</h1><p>منصة خدمات وإعلانات مدينة نصر — اعرض منتجك مجانا، وقدم عرضك، واشتري مباشرة من البائع بلا عمولة</p>
-<button id="addBtn">🛒 اعرض منتجك للبيع مجانا</button> <a class="btn" href="index.html">عودة للمنصة</a></header>
+<button id="addBtn">🛒 اعرض منتجك للبيع مجانا</button> <a class="btn" href="index.html">عودة للمنصة</a><div style="margin-top:12px"><span style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0b3d2e;border:2px solid #d4af37;border-radius:999px;padding:4px 16px;font-weight:900">👁️ <span id="marketVisitorLabel">عدد الزوار</span>: <b id="marketVisitorCount">…</b></span></div></header>
 <div class="wrap">
 <div class="tools"><input id="q" type="search" placeholder="ابحث عن منتج أو بائع...">
 <select id="cat"><option value="">كل الأصناف</option></select>
@@ -273,4 +273,48 @@ window.NasrI18n={setLang:setLang,getLang:function(){return lang;},dictSize:Objec
 })();
 </script>
 
+
+<script>
+/* عداد زوار مركزي فعلي (2026-12-26 بطلب صلاح): يعدّ زوار الموقع من كل
+   الأجهزة عبر Abacus مرة واحدة لكل جلسة، بلا IP وبلا أسماء.
+   عند تعذر الاتصال فقط يعرض زيارات هذا الجهاز ويسميها بذلك صراحة. */
+(function(){
+  var NS='nasrcity-market', SESS='nasrcity-market-counted', LOCAL='nasrcity-market-visits';
+  var L={ar:{visitors:'عدد الزوار',local:'زياراتك على هذا الجهاز',locale:'ar-EG'},
+         en:{visitors:'Visitors',local:'Your visits on this device',locale:'en-GB'},
+         fr:{visitors:'Visiteurs',local:'Vos visites sur cet appareil',locale:'fr-FR'}};
+  var central=null, localCount=null;
+  function lang(){var v=(document.documentElement&&document.documentElement.lang)||'ar';return L[v]?v:'ar';}
+  function render(){
+    var lab=document.getElementById('marketVisitorLabel'), el=document.getElementById('marketVisitorCount');
+    if(!lab||!el)return;
+    var t=L[lang()];
+    if(central!==null){lab.textContent=t.visitors;el.textContent=central.toLocaleString(t.locale);}
+    else if(localCount!==null){lab.textContent=t.local;el.textContent=localCount.toLocaleString(t.locale);}
+  }
+  function localVisit(){
+    try{
+      var n=parseInt(localStorage.getItem(LOCAL)||'0',10)||0;
+      if(!sessionStorage.getItem(SESS)){n+=1;localStorage.setItem(LOCAL,String(n));sessionStorage.setItem(SESS,'1');}
+      localCount=n;
+    }catch(e){localCount=1;}
+    render();
+  }
+  function run(){
+    if(typeof fetch!=='function'){localVisit();return;}
+    var counted=false;
+    try{counted=!!sessionStorage.getItem(SESS);}catch(e){}
+    var url='https://abacus.jasoncameron.dev/'+(counted?'get':'hit')+'/'+NS+'/visitors';
+    fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      if(!d||typeof d.value!=='number'||!isFinite(d.value))throw new Error('bad counter');
+      central=d.value;
+      try{sessionStorage.setItem(SESS,'1');}catch(e){}
+      render();
+    }).catch(function(){localVisit();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  setInterval(render,1000);
+})();
+</script>
 </body></html>
