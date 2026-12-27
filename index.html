@@ -6300,5 +6300,26 @@ html body .stats span{display:block!important;font-size:14.5px!important;line-he
  html body .stats span{font-size:13px!important}
 }
 </style>
+
+<!-- إصلاح حكمة اليوم 2026-12-27: نص واضح وعودة مضمونة من الخفت — CSS فقط -->
+<style id="wisdom-fix-20261227">
+html body #wisdomFrame#wisdomFrame{opacity:.97!important;visibility:visible!important}
+html body:not(.dark) #wisdomFrame#wisdomFrame,html body:not(.dark) #wisdomFrame#wisdomFrame #wisdomText{color:#1F2937!important}
+html body:not(.dark) #wisdomFrame#wisdomFrame #wisdomDate,html body:not(.dark) #wisdomFrame#wisdomFrame #wisdomHijri,html body:not(.dark) #wisdomFrame#wisdomFrame #wisdomSource,html body:not(.dark) #wisdomFrame#wisdomFrame .wisdom-divider{color:#5F6B66!important;opacity:1!important;visibility:visible!important}
+html body:not(.dark) #wisdomFrame#wisdomFrame #wisdomText{opacity:1!important;visibility:visible!important;background:transparent!important}
+html body:not(.dark) #wisdomFrame#wisdomFrame #wisdomNext{background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;border:1px solid #064E3B!important;opacity:1!important;visibility:visible!important}
+html body.dark #wisdomFrame#wisdomFrame,html body.dark #wisdomFrame#wisdomFrame #wisdomText,html body.dark #wisdomFrame#wisdomFrame #wisdomDate,html body.dark #wisdomFrame#wisdomFrame #wisdomHijri,html body.dark #wisdomFrame#wisdomFrame #wisdomSource{color:#F3ECD7!important;opacity:1!important;visibility:visible!important}
+html body.dark #wisdomFrame#wisdomFrame #wisdomNext{background:#1B4636!important;color:#DFF3E4!important;border:1px solid #2E5B4A!important;opacity:1!important;visibility:visible!important}
+/* الخفت أثناء التمرير فقط وبقاء قابلية المرور للاستعادة */
+html body #wisdomFrame#wisdomFrame.wisdom-dim{opacity:.45!important;pointer-events:auto!important;transform:none!important}
+html body #marketFab#marketFab.fab-dim{opacity:.45!important;pointer-events:auto!important}
+html body #wisdomFrame#wisdomFrame:hover,html body #wisdomFrame#wisdomFrame:focus-within{opacity:1!important;pointer-events:auto!important}
+html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):hover,html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):focus-within{width:min(236px,calc(100vw - 20px))!important;max-width:min(236px,calc(100vw - 20px))!important;max-height:min(70vh,520px)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:50px 16px 14px!important;border-radius:22px!important;scrollbar-width:thin!important}
+html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):hover>*,html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):focus-within>*{display:block!important;opacity:1!important;visibility:visible!important}
+html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):hover #wisdomTheme,html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):focus-within #wisdomTheme{display:inline-block!important}
+html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):hover h2,html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):focus-within h2{font-size:17px!important;padding-inline:40px!important;white-space:normal!important;margin:0 0 4px!important}
+html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):hover #wisdomMin,html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):focus-within #wisdomMin{top:8px!important;transform:none!important}
+@media(max-width:640px){html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):hover,html body #wisdomFrame#wisdomFrame:not(.wisdom-mini):focus-within{width:min(224px,calc(100vw - 16px))!important;max-width:min(224px,calc(100vw - 16px))!important;max-height:62vh!important}}
+</style>
 </body>
 </html>
