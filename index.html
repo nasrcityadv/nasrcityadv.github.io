@@ -6196,5 +6196,71 @@ html body.dark button:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not
 html body:not(.dark) .stats b{color:#065F46!important}
 html body:not(.dark) label{color:#1F2937!important}
 </style>
+
+<!-- إصلاح عيوب ثيم المركز الحية 2026-12-27: خصوصية أعلى فوق اللوحات الكريمية ومجموعات التنقل وإعدادات adminTheme — CSS فقط -->
+<style id="center-theme-fix-20261227">
+/* 1) الهيدر كله زمردي: إلغاء اللوحة الداخلية الكريمية (.top-in/.top-frame) */
+html body:not(.dark) .topbar.topbar{background:repeating-linear-gradient(45deg,rgba(231,198,90,.045) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,rgba(231,198,90,.035) 0 2px,transparent 2px 18px),linear-gradient(180deg,#064E3B,#053F31)!important;background-color:#064E3B!important;border-bottom:3px solid #C9A227!important;color:#fff!important}
+html body:not(.dark) .topbar .top-in.top-in,html body:not(.dark) .topbar .top-frame.top-frame,html body:not(.dark) .topbar .frame-nav.frame-nav,html body:not(.dark) .topbar .nav-pill.nav-pill{background:transparent!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body.dark .topbar.topbar{background:linear-gradient(180deg,#04231B,#031A14)!important;background-color:#04231B!important;border-bottom:3px solid #C9A227!important;color:#fff!important}
+html body.dark .topbar .top-in.top-in,html body.dark .topbar .top-frame.top-frame,html body.dark .topbar .frame-nav.frame-nav,html body.dark .topbar .nav-pill.nav-pill{background:transparent!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body .topbar .top-in{box-sizing:border-box!important;max-width:1200px!important;padding-inline:14px!important;overflow:visible!important}
+html body .topbar .title-row .logo .logo-title#siteTitle{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important}
+html body .topbar .title-row .logo .site-slogan{color:#E7C65A!important}
+html body .topbar .title-tools .title-clock#clockChip,html body .topbar .title-tools .title-admin{background:rgba(255,253,247,.14)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(227,207,138,.75)!important;border-radius:10px!important;box-shadow:none!important}
+html body .topbar .title-tools .title-clock#clockChip #clockNow,html body .topbar .title-tools .title-admin span{color:#fff!important}
+html body .topbar .title-tools .title-admin:hover,html body .topbar .title-tools .title-clock#clockChip:hover{background:rgba(247,236,200,.26)!important;color:#fff!important}
+html body .topbar .logo .logo-icon{background:#FFFDF7!important;border:1px solid #E3CF8A!important;border-radius:12px!important}
+/* 2) التنقل والأدلة: كريمي موحد، النشط زمردي ممتلئ، لا أزرق/نعناعي/أحمر */
+html body:not(.dark) .topbar .top-frame .frame-btn.frame-btn,html body:not(.dark) .topbar .top-frame .group-browse .frame-btn,html body:not(.dark) .topbar .top-frame .group-people .frame-btn,html body:not(.dark) .topbar .top-frame .group-contact .frame-btn,html body:not(.dark) .topbar .top-frame .group-add .frame-btn,html body:not(.dark) #navPill .frame-btn{background:#FFFDF7!important;background-image:none!important;color:#1F2937!important;border:1px solid #DCD2B8!important;border-radius:10px!important;box-shadow:none!important;min-width:0!important;box-sizing:border-box!important}
+html body:not(.dark) .topbar .top-frame .frame-btn .frame-btn-label,html body:not(.dark) .topbar .top-frame .frame-btn .frame-btn-icon{color:inherit!important;background:transparent!important;box-shadow:none!important}
+html body:not(.dark) .topbar .top-frame .frame-btn.frame-btn:hover{background:#F3E8C8!important;background-image:none!important;border-color:#C9A227!important;color:#064E3B!important}
+html body:not(.dark) .topbar .top-frame .frame-btn.add-main.add-main{background:#DFF3E4!important;background-image:none!important;color:#065F46!important;border-color:#9FD3AE!important}
+html body:not(.dark) .topbar .top-frame .frame-btn.add-main.add-main:hover{background:#F7ECC8!important;border-color:#C9A227!important;color:#064E3B!important}
+html body:not(.dark) .topbar .top-frame .frame-btn.on.on,html body:not(.dark) #navPill .frame-btn.on.on{background:#065F46!important;background-image:none!important;color:#fff!important;border:1px solid #064E3B!important;border-bottom:3px solid #C9A227!important;box-shadow:0 4px 14px rgba(6,78,59,.18)!important;outline:0!important}
+html body:not(.dark) .topbar .top-frame .frame-btn.on .frame-btn-label,html body:not(.dark) .topbar .top-frame .frame-btn.on .frame-btn-icon{color:#fff!important}
+html body.dark .topbar .top-frame .frame-btn.frame-btn{background:#14362A!important;background-image:none!important;color:#F3ECD7!important;border:1px solid #2E5B4A!important;border-radius:10px!important;box-shadow:none!important;min-width:0!important;box-sizing:border-box!important}
+html body.dark .topbar .top-frame .frame-btn.frame-btn:hover{background:#1B4636!important;border-color:#C9A227!important;color:#fff!important}
+html body.dark .topbar .top-frame .frame-btn.on.on{background:#0B7A55!important;background-image:none!important;color:#fff!important;border:1px solid #C9A227!important;border-bottom:3px solid #C9A227!important}
+html body:not(.dark) .dir-nav .dir-link,html body:not(.dark) .dir-bar button,html body:not(.dark) .cats-actions button,html body:not(.dark) .feat-links .feat-link,html body:not(.dark) .chips .chip,html body:not(.dark) .cat-btn.cat-btn{background:#FFFDF7!important;background-image:none!important;color:#1F2937!important;border:1px solid #DCD2B8!important;border-radius:10px!important;box-shadow:none!important}
+html body:not(.dark) .dir-nav .dir-link:hover,html body:not(.dark) .dir-bar button:hover,html body:not(.dark) .feat-links .feat-link:hover,html body:not(.dark) .chips .chip:hover,html body:not(.dark) .cat-btn.cat-btn:hover{background:#F3E8C8!important;background-image:none!important;border-color:#C9A227!important;color:#064E3B!important}
+html body:not(.dark) .chips .chip.on,html body:not(.dark) .cat-btn.cat-btn.on,html body:not(.dark) .dir-nav .dir-link.on{background:#065F46!important;background-image:none!important;color:#fff!important;border-color:#064E3B!important;border-bottom:3px solid #C9A227!important}
+html body.dark .dir-nav .dir-link,html body.dark .dir-bar button,html body.dark .feat-links .feat-link,html body.dark .chips .chip,html body.dark .cat-btn.cat-btn{background:#14362A!important;background-image:none!important;color:#F3ECD7!important;border:1px solid #2E5B4A!important;border-radius:10px!important;box-shadow:none!important}
+html body.dark .chips .chip.on,html body.dark .cat-btn.cat-btn.on{background:#0B7A55!important;color:#fff!important;border-color:#C9A227!important}
+/* زر الليلي داخل الشاشة كاملا في الوضعين */
+html body .topbar .top-frame,html body .topbar .frame-nav,html body .topbar .frame-row{box-sizing:border-box!important;max-width:100%!important;min-width:0!important}
+html body .topbar .frame-row{grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr))!important}
+html body .topbar .frame-btn[onclick*="toggleDark"]{min-width:0!important;max-width:100%!important;margin-inline:0!important;transform:none!important}
+/* 3) أسماء المحلات/الجهات في كل البطاقات وبطاقات البحث تحديدا */
+html body:not(.dark) #unifiedResults .ur-card .ur-name,html body:not(.dark) .service .svc-name,html body:not(.dark) .doc-card .doc-name,html body:not(.dark) .dir-card .svc-name,html body:not(.dark) .ad-card .svc-name,html body:not(.dark) .car-card .svc-name,html body:not(.dark) .re-card .svc-name,html body:not(.dark) .simple-card .svc-name,html body:not(.dark) h3.svc-name.svc-name{color:#064E3B!important;background:#F7ECC8!important;background-image:none!important;border:2px solid #C9A227!important;border-radius:12px!important;font-weight:900!important;line-height:1.5!important;padding:6px 10px!important;box-sizing:border-box!important}
+html body.dark #unifiedResults .ur-card .ur-name,html body.dark .service .svc-name,html body.dark .doc-card .doc-name,html body.dark .dir-card .svc-name,html body.dark .ad-card .svc-name,html body.dark h3.svc-name.svc-name{color:#E7C65A!important;background:#1B4636!important;background-image:none!important;border:2px solid #C9A227!important;border-radius:12px!important;font-weight:900!important}
+html body:not(.dark) .dir-card.dir-card{background:#FFFDF7!important;background-image:none!important;border:1px solid #E0D5B8!important}
+html body:not(.dark) .dir-card.dir-card:hover{border-color:#C9A227!important}
+html body.dark .dir-card.dir-card{background:#123128!important;background-image:none!important;border:1px solid #2E5B4A!important}
+/* 4) حكمة أصغر تخفت وبلا حجب نقر + زر عائم أصغر يخفت + حشوة فوتر */
+html body #wisdomFrame#wisdomFrame{width:min(196px,calc(100vw - 20px))!important;max-width:min(196px,calc(100vw - 20px))!important;max-height:34vh!important;overflow-y:auto!important;overflow-x:hidden!important;left:10px!important;right:auto!important;bottom:10px!important;top:auto!important;padding:44px 12px 12px!important;box-sizing:border-box!important;opacity:.96!important;transition:opacity .2s ease,transform .2s ease!important}
+html body #wisdomFrame#wisdomFrame h2{font-size:16px!important}
+html body #wisdomFrame#wisdomFrame #wisdomText{font-size:15px!important;line-height:1.8!important}
+html body #wisdomFrame#wisdomFrame:hover,html body #wisdomFrame#wisdomFrame:focus-within{opacity:1!important}
+html body #wisdomFrame#wisdomFrame.wisdom-dim{opacity:.12!important;pointer-events:none!important;transform:scale(.96)!important}
+html body #wisdomFrame.wisdom-mini{width:auto!important;max-width:calc(100vw - 20px)!important;padding:9px 12px!important}
+html body #marketFab#marketFab{right:12px!important;left:auto!important;bottom:12px!important;font-size:14px!important;padding:8px 14px!important;opacity:.94!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;transition:opacity .2s ease,transform .2s ease!important}
+html body #marketFab#marketFab:hover,html body #marketFab#marketFab:focus{opacity:1!important}
+html body #marketFab#marketFab.fab-dim{opacity:.18!important;pointer-events:none!important;transform:scale(.86)!important;animation:none!important}
+html body footer{padding-bottom:190px!important}
+
+/* التنقل المبسط الفعلي بعد إعادة بناء JS: روابط #navPill لا frame-btn */
+html body:not(.dark) .topbar #navPill a,html body:not(.dark) .topbar #navPill button{background:#FFFDF7!important;background-image:none!important;color:#1F2937!important;border:1px solid #DCD2B8!important;border-radius:10px!important;box-shadow:none!important;min-width:0!important;box-sizing:border-box!important;font-weight:800!important}
+html body:not(.dark) .topbar #navPill a:hover,html body:not(.dark) .topbar #navPill button:hover{background:#F3E8C8!important;background-image:none!important;border-color:#C9A227!important;color:#064E3B!important}
+html body:not(.dark) .topbar #navPill a.on,html body:not(.dark) .topbar #navPill button.on{background:#065F46!important;background-image:none!important;color:#fff!important;border:1px solid #064E3B!important;border-bottom:3px solid #C9A227!important;box-shadow:0 4px 14px rgba(6,78,59,.18)!important;outline:0!important}
+html body:not(.dark) .topbar .title-tools #botBtn,html body:not(.dark) .topbar .title-tools .frame-btn{background:rgba(255,253,247,.14)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(227,207,138,.75)!important;border-radius:10px!important;box-shadow:none!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body:not(.dark) .topbar .title-tools #botBtn:hover,html body:not(.dark) .topbar .title-tools .frame-btn:hover{background:rgba(247,236,200,.26)!important;color:#fff!important}
+html body.dark .topbar #navPill a,html body.dark .topbar #navPill button{background:#14362A!important;background-image:none!important;color:#F3ECD7!important;border:1px solid #2E5B4A!important;border-radius:10px!important;box-shadow:none!important;min-width:0!important;box-sizing:border-box!important}
+html body.dark .topbar #navPill a:hover,html body.dark .topbar #navPill button:hover{background:#1B4636!important;border-color:#C9A227!important;color:#fff!important}
+html body.dark .topbar #navPill a.on,html body.dark .topbar #navPill button.on{background:#0B7A55!important;background-image:none!important;color:#fff!important;border:1px solid #C9A227!important;border-bottom:3px solid #C9A227!important}
+html body.dark .topbar .title-tools #botBtn,html body.dark .topbar .title-tools .frame-btn{background:rgba(255,253,247,.12)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(227,207,138,.65)!important;border-radius:10px!important;box-shadow:none!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body .topbar .title-tools{max-width:100%!important;box-sizing:border-box!important;flex-wrap:wrap!important}
+@media(max-width:640px){html body #wisdomFrame#wisdomFrame{width:min(172px,calc(100vw - 16px))!important;max-width:min(172px,calc(100vw - 16px))!important;max-height:30vh!important;left:8px!important;bottom:8px!important}html body #marketFab#marketFab{right:8px!important;bottom:8px!important;font-size:13px!important;padding:7px 11px!important}html body footer{padding-bottom:210px!important}}
+</style>
 </body>
 </html>
