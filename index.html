@@ -5872,5 +5872,329 @@ ready(function(){
 });
 })();
 </script>
+<!-- ===== ثيم مركز المبتكرون 2026-12-27: عاجي + زمردي عميق + ذهبي عتيق — ثيم فقط ===== -->
+<style id="center-theme-20261227">
+:root{
+ --ct-bg:#F6F1E3;--ct-bg-alt:#EFE7D3;--ct-surface:#FFFDF7;--ct-surface2:#FBF7EA;
+ --ct-footer:#EAE1CC;--ct-primary:#065F46;--ct-primary-dark:#064E3B;--ct-primary-deep:#053F31;
+ --ct-action:#16A34A;--ct-gold:#C9A227;--ct-gold-bright:#E7C65A;--ct-gold-soft:#F7ECC8;
+ --ct-gold-border:#E3CF8A;--ct-gold-text:#8A6D1F;--ct-green-soft:#DFF3E4;--ct-green-border:#9FD3AE;
+ --ct-border:#DCD2B8;--ct-border2:#E0D5B8;--ct-text:#1F2937;--ct-body:#2B3330;--ct-muted:#5F6B66;
+ --ct-link:#0F766E;--ct-red:#B91C1C;--ct-input:#FAF7EE;
+ --ct-shadow:0 6px 20px rgba(60,50,20,.06);--ct-shadow-btn:0 4px 14px rgba(6,78,59,.18);
+}
+html body:not(.dark){background:var(--ct-bg)!important;color:var(--ct-body)!important;
+ font-family:'Tajawal','Cairo',system-ui,Tahoma,Arial,sans-serif!important;line-height:1.8}
+html body:not(.dark) h1,html body:not(.dark) h2,html body:not(.dark) h3,html body:not(.dark) .logo-title,html body:not(.dark) .svc-name{
+ font-family:'ae_AlMateen','Aref Ruqaa','Cairo',serif!important}
+html body:not(.dark) a{color:var(--ct-link)}
+html body:not(.dark) .wrap,html body:not(.dark) .top-in,html body:not(.dark) .banner-wrap{max-width:1200px!important;margin-inline:auto!important}
+html body:not(.dark) .wrap{padding-inline:16px!important;box-sizing:border-box}
+
+/* عداد الزوار + شريط اللغة: شريط بيج هادئ */
+html body:not(.dark) #topVisitorBar,html body:not(.dark) #nasrLangBar{background:var(--ct-bg-alt)!important;color:var(--ct-primary-dark)!important;
+ border-bottom:1px solid var(--ct-gold-border)!important;box-shadow:none!important}
+html body:not(.dark) #topVisitorCount{color:var(--ct-primary)!important}
+html body:not(.dark) #nasrLangSel{background:var(--ct-primary-dark)!important;color:#fff!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:10px!important;min-height:38px!important;padding:4px 10px!important}
+html body:not(.dark) #nasrLangLabel{color:var(--ct-primary-dark)!important;font-weight:800!important}
+
+/* الشريط الإخباري عاجي بمسمى أحمر */
+html body:not(.dark) .ticker{background:#F8F4E9!important;color:var(--ct-text)!important;
+ border-bottom:1px solid var(--ct-border)!important;box-shadow:none!important}
+html body:not(.dark) .ticker-label{background:transparent!important;color:var(--ct-red)!important;font-weight:900!important;border:0!important}
+html body:not(.dark) .ticker-move,html body:not(.dark) .ticker-track{color:var(--ct-text)!important}
+
+/* الهيدر: زمردي عميق بنقش خفيف وخط ذهبي */
+html body:not(.dark) .topbar{background:
+ repeating-linear-gradient(45deg,rgba(231,198,90,.045) 0 2px,transparent 2px 18px),
+ repeating-linear-gradient(-45deg,rgba(231,198,90,.035) 0 2px,transparent 2px 18px),
+ linear-gradient(180deg,#064E3B,#053F31)!important;
+ border-bottom:3px solid var(--ct-gold)!important;box-shadow:0 6px 20px rgba(6,78,59,.16)!important;color:#fff!important}
+html body:not(.dark) .logo-icon{background:var(--ct-surface)!important;border:1px solid var(--ct-gold-border)!important;
+ border-radius:12px!important;box-shadow:var(--ct-shadow)!important;padding:4px!important;box-sizing:border-box}
+html body:not(.dark) .logo-title,html body:not(.dark) #siteTitle{color:#fff!important}
+html body:not(.dark) .site-slogan{color:var(--ct-gold-bright)!important}
+html body:not(.dark) .title-clock,html body:not(.dark) .title-admin{background:rgba(255,253,247,.12)!important;color:#fff!important;
+ border:1px solid rgba(227,207,138,.65)!important;border-radius:10px!important;box-shadow:none!important}
+html body:not(.dark) .title-admin:hover,html body:not(.dark) .title-clock:hover{background:rgba(247,236,200,.22)!important}
+
+/* التنقل: أزرار كريمية متساوية، النشط زمردي بحافة ذهبية */
+html body:not(.dark) .top-frame,html body:not(.dark) .nav-pill,html body:not(.dark) .frame-nav{background:transparent!important;border:0!important;box-shadow:none!important}
+html body:not(.dark) .frame-btn{background:var(--ct-surface)!important;color:var(--ct-text)!important;
+ border:1px solid var(--ct-border)!important;border-radius:10px!important;box-shadow:none!important;
+ min-height:48px!important;font-weight:800!important}
+html body:not(.dark) .frame-btn .frame-btn-label,html body:not(.dark) .frame-btn .frame-btn-icon{color:inherit!important}
+html body:not(.dark) .frame-btn:hover{background:#F3E8C8!important;border-color:var(--ct-gold)!important;color:var(--ct-primary-dark)!important}
+html body:not(.dark) .frame-btn.on{background:var(--ct-primary)!important;color:#fff!important;
+ border-color:var(--ct-primary-dark)!important;border-bottom:3px solid var(--ct-gold)!important;box-shadow:var(--ct-shadow-btn)!important}
+html body:not(.dark) .frame-btn.add-main{background:var(--ct-green-soft)!important;border-color:var(--ct-green-border)!important;color:var(--ct-primary)!important}
+html body:not(.dark) .frame-btn.add-main:hover{background:var(--ct-gold-soft)!important;border-color:var(--ct-gold)!important}
+
+/* البانر */
+html body:not(.dark) .banner-wrap{background:transparent!important}
+html body:not(.dark) .banner-head h2{color:var(--ct-primary-dark)!important}
+html body:not(.dark) .banner-head span{color:var(--ct-gold-text)!important;font-weight:800!important}
+html body:not(.dark) .banner{border:2px solid var(--ct-gold-border)!important;border-radius:16px!important;box-shadow:var(--ct-shadow)!important;background:var(--ct-surface)!important}
+html body:not(.dark) .banner-arrow{background:var(--ct-surface)!important;color:var(--ct-primary)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:10px!important;box-shadow:var(--ct-shadow)!important}
+html body:not(.dark) .banner-dots button{background:var(--ct-border)!important;border-color:var(--ct-gold-border)!important}
+html body:not(.dark) .banner-dots button.on,html body:not(.dark) .banner-dots .on{background:var(--ct-gold)!important}
+
+/* الواجهة/البحث: شريط زمردي وعنوان أبيض ولوحة بحث كريمية */
+html body:not(.dark) header#home{background:transparent!important}
+html body:not(.dark) .hero{background:
+ repeating-linear-gradient(45deg,rgba(231,198,90,.04) 0 2px,transparent 2px 18px),
+ linear-gradient(180deg,#064E3B,#053F31)!important;
+ border:1px solid var(--ct-primary-deep)!important;border-bottom:3px solid var(--ct-gold)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;color:#fff!important;
+ max-width:1200px!important;margin-inline:auto!important;box-sizing:border-box}
+html body:not(.dark) .hero h1,html body:not(.dark) #heroTitle{color:#fff!important;line-height:1.4!important}
+html body:not(.dark) .hero #heroSubtitle,html body:not(.dark) .hero>p{color:#EDE6D2!important}
+html body:not(.dark) .hero .db-banner{background:rgba(255,253,247,.12)!important;color:var(--ct-gold-soft)!important;
+ border:1px solid rgba(227,207,138,.55)!important;border-radius:10px!important}
+html body:not(.dark) .search-row,html body:not(.dark) .area-row{background:var(--ct-surface)!important;border:1px solid var(--ct-border2)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;padding:14px!important}
+html body:not(.dark) .area-row label{color:var(--ct-primary-dark)!important;font-weight:800!important}
+html body:not(.dark) .search-guide{background:linear-gradient(180deg,var(--ct-surface),var(--ct-gold-soft))!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:16px!important;box-shadow:var(--ct-shadow)!important}
+html body:not(.dark) .stats>div{background:var(--ct-surface)!important;border:1px solid var(--ct-border2)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;color:var(--ct-body)!important}
+html body:not(.dark) .stats b{color:var(--ct-primary)!important}
+html body:not(.dark) .stats span{color:var(--ct-muted)!important}
+
+/* الأقسام والبطاقات */
+html body:not(.dark) .wrap>.card,html body:not(.dark) .wrap>section.card,html body:not(.dark) .card{
+ background:var(--ct-surface)!important;border:1px solid var(--ct-border2)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;color:var(--ct-body)!important}
+html body:not(.dark) .wrap>.card:nth-child(even){background:var(--ct-surface2)!important}
+html body:not(.dark) .card>h2,html body:not(.dark) section.card>h2{color:var(--ct-primary-dark)!important;text-align:center!important;line-height:1.5!important}
+html body:not(.dark) .card h3{color:var(--ct-text)!important}
+html body:not(.dark) .note,html body:not(.dark) .info-note,html body:not(.dark) .empty,html body:not(.dark) .dir-empty{
+ background:var(--ct-gold-soft)!important;border:1px solid var(--ct-gold-border)!important;
+ border-radius:12px!important;color:var(--ct-body)!important}
+html body:not(.dark) .service,html body:not(.dark) .doc-card,html body:not(.dark) .dir-card,html body:not(.dark) .ur-card,html body:not(.dark) .re-card,
+html body:not(.dark) .ad-card,html body:not(.dark) .simple-card,html body:not(.dark) .car-card{
+ background:var(--ct-surface)!important;border:1px solid var(--ct-border2)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;color:var(--ct-body)!important}
+html body:not(.dark) .service:hover,html body:not(.dark) .doc-card:hover,html body:not(.dark) .dir-card:hover,html body:not(.dark) .ur-card:hover,
+html body:not(.dark) .re-card:hover,html body:not(.dark) .ad-card:hover,html body:not(.dark) .car-card:hover{border-color:var(--ct-gold)!important}
+html body:not(.dark) .svc-meta,html body:not(.dark) .ur-meta,html body:not(.dark) .ur-counts{color:var(--ct-muted)!important}
+html body:not(.dark) .svc-cat,html body:not(.dark) .credit-badge{background:var(--ct-gold-soft)!important;color:var(--ct-gold-text)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:999px!important;font-weight:800!important}
+html body:not(.dark) .s-ico,html body:not(.dark) .svc-logo{background:var(--ct-green-soft)!important;border:1px solid var(--ct-green-border)!important;border-radius:14px!important}
+
+/* أسماء المحلات: زمردي عميق على ذهبي فاتح بحد ذهبي، بارزة كما كانت */
+html body:not(.dark) .svc-name,html body:not(.dark) .doc-name,html body:not(.dark) .ur-name{
+ color:var(--ct-primary-dark)!important;background:var(--ct-gold-soft)!important;
+ border:2px solid var(--ct-gold)!important;border-radius:12px!important;
+ font-weight:900!important;line-height:1.5!important}
+
+/* خدمات هامة: تمييز أحمر واضح داخل الثيم */
+html body:not(.dark) #important-services .nc-imp{background:var(--ct-surface)!important;
+ border:2px solid var(--ct-red)!important;border-top:5px solid var(--ct-gold)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important}
+html body:not(.dark) #important-services .nc-imp h3{color:var(--ct-red)!important}
+html body:not(.dark) #important-services .nc-imp .call{background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;border-radius:10px!important}
+html body:not(.dark) #important-services .nc-imp .alt{background:linear-gradient(180deg,#22C55E,#15803D)!important;color:#fff!important;border-radius:10px!important}
+html body:not(.dark) .emerg a,html body:not(.dark) #emergency a{border-radius:10px!important}
+
+/* الأزرار */
+html body:not(.dark) .btn,html body:not(.dark) button.btn,html body:not(.dark) a.btn{
+ background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;
+ border:1px solid var(--ct-primary-dark)!important;border-radius:10px!important;
+ box-shadow:var(--ct-shadow-btn)!important;font-weight:800!important;min-height:44px}
+html body:not(.dark) .btn:hover{background:linear-gradient(180deg,#065F46,#064E3B)!important;border-color:var(--ct-gold)!important}
+html body:not(.dark) .btn-ghost,html body:not(.dark) .btn2,html body:not(.dark) a.btn-ghost,html body:not(.dark) .feat-link,html body:not(.dark) .dir-link,html body:not(.dark) .re-link{
+ background:var(--ct-surface)!important;color:var(--ct-primary-dark)!important;
+ border:1px solid var(--ct-border)!important;border-radius:10px!important;box-shadow:none!important;font-weight:800!important}
+html body:not(.dark) .btn-ghost:hover,html body:not(.dark) .btn2:hover,html body:not(.dark) .feat-link:hover,html body:not(.dark) .dir-link:hover{
+ background:#F3E8C8!important;border-color:var(--ct-gold)!important}
+html body:not(.dark) .svc-actions a,html body:not(.dark) .svc-actions button,html body:not(.dark) .dir-actions a,html body:not(.dark) .dir-actions button,
+html body:not(.dark) .ur-actions a,html body:not(.dark) .ur-actions button,html body:not(.dark) .acts a,html body:not(.dark) .acts button{
+ background:var(--ct-green-soft)!important;color:var(--ct-primary)!important;
+ border:1px solid var(--ct-green-border)!important;border-radius:10px!important;
+ box-shadow:none!important;font-weight:800!important}
+html body:not(.dark) .svc-actions a:hover,html body:not(.dark) .svc-actions button:hover,html body:not(.dark) .dir-actions a:hover,
+html body:not(.dark) .dir-actions button:hover,html body:not(.dark) .ur-actions a:hover,html body:not(.dark) .ur-actions button:hover{
+ background:var(--ct-gold-soft)!important;border-color:var(--ct-gold)!important;color:var(--ct-primary-dark)!important}
+html body:not(.dark) a[href*="wa.me"],html body:not(.dark) a[href*="whatsapp"]{border-radius:10px}
+html body:not(.dark) .show-more-btn,html body:not(.dark) .combo-clear,html body:not(.dark) .ss-clear{
+ background:var(--ct-surface)!important;color:var(--ct-primary)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:10px!important;font-weight:800!important}
+html body:not(.dark) .show-more-btn:hover{background:var(--ct-gold-soft)!important;border-color:var(--ct-gold)!important}
+
+/* تصنيفات وأصناف ورقائق */
+html body:not(.dark) #cats button,html body:not(.dark) .cats button,html body:not(.dark) .dir-nav button,html body:not(.dark) .chips button,
+html body:not(.dark) .bot-chips button,html body:not(.dark) .ss-chip,html body:not(.dark) .dir-bar button{
+ background:var(--ct-surface)!important;color:var(--ct-text)!important;
+ border:1px solid var(--ct-border)!important;border-radius:10px!important;box-shadow:none!important;font-weight:800!important}
+html body:not(.dark) #cats button:hover,html body:not(.dark) .cats button:hover,html body:not(.dark) .dir-nav button:hover,
+html body:not(.dark) .chips button:hover,html body:not(.dark) .bot-chips button:hover{background:#F3E8C8!important;border-color:var(--ct-gold)!important}
+html body:not(.dark) #cats button.on,html body:not(.dark) .cats button.on,html body:not(.dark) .dir-nav button.on,html body:not(.dark) .chips button.on,
+html body:not(.dark) #cats button.active,html body:not(.dark) .cats button.active,html body:not(.dark) .dir-nav button.active{
+ background:var(--ct-primary)!important;color:#fff!important;border-color:var(--ct-primary-dark)!important;
+ border-bottom:3px solid var(--ct-gold)!important}
+html body:not(.dark) .dir-count,html body:not(.dark) .nc-sec-count{background:var(--ct-gold-soft)!important;color:var(--ct-gold-text)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:999px!important}
+
+/* مدخلات وكومبوبوكسات وجداول */
+html body:not(.dark) input,html body:not(.dark) select,html body:not(.dark) textarea{
+ background:var(--ct-input)!important;color:var(--ct-text)!important;
+ border:1px solid #D8CFB8!important;border-radius:10px!important;box-shadow:none!important}
+html body:not(.dark) input:focus,html body:not(.dark) select:focus,html body:not(.dark) textarea:focus{
+ outline:2px solid var(--ct-primary)!important;outline-offset:1px!important;border-color:var(--ct-primary)!important}
+html body:not(.dark) label{color:var(--ct-text)!important;font-weight:800}
+html body:not(.dark) table{border-collapse:collapse}
+html body:not(.dark) th{background:var(--ct-green-soft)!important;color:var(--ct-primary-dark)!important;border:1px solid var(--ct-border)!important}
+html body:not(.dark) td{background:var(--ct-surface)!important;color:var(--ct-body)!important;border:1px solid var(--ct-border)!important}
+
+/* صلاة وطوارئ وأدوات */
+html body:not(.dark) .prayer>* ,html body:not(.dark) #prayer>*{background:var(--ct-surface)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:12px!important;box-shadow:var(--ct-shadow)!important}
+html body:not(.dark) .quran-radio{background:var(--ct-green-soft)!important;border:1px solid var(--ct-green-border)!important;border-radius:16px!important}
+html body:not(.dark) .qr-title{color:var(--ct-primary-dark)!important}
+
+/* نوافذ ونماذج */
+html body:not(.dark) .modal{background:rgba(6,78,59,.55)!important}
+html body:not(.dark) .modal .box{background:var(--ct-surface)!important;border:1px solid var(--ct-gold-border)!important;
+ border-radius:16px!important;box-shadow:0 18px 44px rgba(60,50,20,.18)!important;color:var(--ct-body)!important}
+html body:not(.dark) .modal .box h2{color:var(--ct-primary-dark)!important}
+html body:not(.dark) .need-want,html body:not(.dark) .need-have{background:var(--ct-surface)!important;
+ border:1px solid var(--ct-border)!important;border-radius:10px!important;color:var(--ct-text)!important}
+html body:not(.dark) .need-want.on,html body:not(.dark) .need-have.on{background:var(--ct-primary)!important;color:#fff!important;border-color:var(--ct-gold)!important}
+
+/* بوت وحكمة وزر عائم */
+html body:not(.dark) #botBtn{background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;
+ border:2px solid var(--ct-gold)!important;box-shadow:var(--ct-shadow-btn)!important}
+html body:not(.dark) #botPanel{background:var(--ct-surface)!important;border:1px solid var(--ct-gold-border)!important;
+ border-radius:16px!important;box-shadow:0 18px 44px rgba(60,50,20,.18)!important;color:var(--ct-body)!important}
+html body:not(.dark) .bot-head{background:var(--ct-primary-dark)!important;color:#fff!important;border-bottom:2px solid var(--ct-gold)!important}
+html body:not(.dark) .bot-head small{color:var(--ct-gold-soft)!important}
+html body:not(.dark) #wisdomFrame{background:var(--ct-surface)!important;border:2px solid var(--ct-gold)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;color:var(--ct-body)!important}
+html body:not(.dark) #wisdomFrame h2{color:var(--ct-primary-dark)!important}
+html body:not(.dark) #wisdomDate,html body:not(.dark) #wisdomHijri,html body:not(.dark) #wisdomSource{color:var(--ct-muted)!important}
+html body:not(.dark) #wisdomTheme{background:var(--ct-gold-soft)!important;color:var(--ct-gold-text)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:999px!important}
+html body:not(.dark) #marketFab{background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;
+ border:2px solid var(--ct-gold)!important;border-radius:999px!important;box-shadow:var(--ct-shadow-btn)!important;font-weight:900!important}
+
+/* فوتر بيج ومستطيل مواقعنا */
+html body:not(.dark) footer{background:var(--ct-footer)!important;border-top:1px solid #D8CBA8!important;color:var(--ct-body)!important}
+html body:not(.dark) footer .footer-links a{background:var(--ct-surface)!important;color:var(--ct-text)!important;
+ border:1px solid var(--ct-border)!important;border-radius:10px!important;box-shadow:none!important}
+html body:not(.dark) footer .footer-links a:hover{background:#F3E8C8!important;border-color:var(--ct-gold)!important}
+html body:not(.dark) .mobtkeron-credit{background:#F8F3E6!important;border:1px solid var(--ct-border2)!important;
+ border-radius:16px!important;box-shadow:var(--ct-shadow)!important;color:var(--ct-body)!important}
+html body:not(.dark) .credit-name{color:var(--ct-primary-dark)!important}
+html body:not(.dark) .credit-services span{background:var(--ct-green-soft)!important;color:var(--ct-primary)!important;
+ border:1px solid var(--ct-green-border)!important;border-radius:10px!important}
+html body:not(.dark) .credit-actions a,html body:not(.dark) .credit-address{background:var(--ct-surface)!important;color:var(--ct-primary-dark)!important;
+ border:1px solid var(--ct-border)!important;border-radius:10px!important}
+html body:not(.dark) .our-sites{background:linear-gradient(180deg,#FFFDF7,#FBF7EA)!important;
+ border:1px solid var(--ct-gold-border)!important;border-radius:16px!important;box-shadow:var(--ct-shadow)!important}
+html body:not(.dark) .our-sites h2{color:var(--ct-primary-dark)!important}
+html body:not(.dark) .our-sites a.os-btn{background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;
+ border:1px solid var(--ct-gold)!important;border-radius:999px!important;box-shadow:var(--ct-shadow-btn)!important}
+html body:not(.dark) .our-sites a.os-btn:hover{background:linear-gradient(180deg,#065F46,#064E3B)!important}
+
+/* الليلي: زمردي داكن متناسق، يبقى عاملا */
+html body.dark{background:#0B241C!important;color:#EDE6D2!important}
+html body.dark .ticker,html body.dark #topVisitorBar,html body.dark #nasrLangBar{
+ background:#0E2E24!important;color:#EDE6D2!important;border-color:#2E5B4A!important}
+html body.dark .ticker-label{color:#F3B4B4!important}
+html body.dark .ticker-move{color:#EDE6D2!important}
+html body.dark #nasrLangLabel{color:#EDE6D2!important}
+html body.dark .topbar,html body.dark .hero{background:linear-gradient(180deg,#04231B,#031A14)!important;border-bottom-color:var(--ct-gold)!important}
+html body.dark .frame-btn{background:#14362A!important;color:#F3ECD7!important;border-color:#2E5B4A!important}
+html body.dark .frame-btn:hover{background:#1B4636!important;border-color:var(--ct-gold)!important;color:#fff!important}
+html body.dark .frame-btn.on{background:#0B7A55!important;color:#fff!important}
+html body.dark .wrap>.card,html body.dark .card,html body.dark .service,html body.dark .doc-card,
+html body.dark .dir-card,html body.dark .ur-card,html body.dark .re-card,html body.dark .ad-card,
+html body.dark .car-card,html body.dark .stats>div,html body.dark .search-row,html body.dark .area-row{
+ background:#123128!important;border-color:#2E5B4A!important;color:#EDE6D2!important;box-shadow:none!important}
+html body.dark .wrap>.card:nth-child(even){background:#102A21!important}
+html body.dark .card>h2,html body.dark section.card>h2,html body.dark .card h3,html body.dark label{color:#F3ECD7!important}
+html body.dark .svc-meta,html body.dark .ur-meta,html body.dark .stats span{color:#C9BFA3!important}
+html body.dark .svc-name,html body.dark .doc-name,html body.dark .ur-name{
+ background:#1B4636!important;color:var(--ct-gold-bright)!important;border-color:var(--ct-gold)!important}
+html body.dark #important-services .nc-imp{background:#123128!important;border-color:#E06565!important;border-top-color:var(--ct-gold)!important}
+html body.dark #important-services .nc-imp h3{color:#F3B4B4!important}
+html body.dark input,html body.dark select,html body.dark textarea{
+ background:#0E2E24!important;color:#F3ECD7!important;border-color:#2E5B4A!important}
+html body.dark .btn-ghost,html body.dark .btn2,html body.dark .feat-link,html body.dark .dir-link,
+html body.dark #cats button,html body.dark .cats button,html body.dark .dir-nav button,html body.dark .chips button{
+ background:#14362A!important;color:#F3ECD7!important;border-color:#2E5B4A!important}
+html body.dark .svc-actions a,html body.dark .svc-actions button,html body.dark .dir-actions a,
+html body.dark .dir-actions button,html body.dark .ur-actions a,html body.dark .ur-actions button{
+ background:#1B4636!important;color:#DFF3E4!important;border-color:#2E5B4A!important}
+html body.dark th{background:#1B4636!important;color:#F3ECD7!important;border-color:#2E5B4A!important}
+html body.dark td{background:#123128!important;color:#EDE6D2!important;border-color:#2E5B4A!important}
+html body.dark .modal .box,html body.dark #botPanel,html body.dark #wisdomFrame{
+ background:#123128!important;color:#EDE6D2!important;border-color:#2E5B4A!important}
+html body.dark .modal .box h2,html body.dark #wisdomFrame h2{color:#F3ECD7!important}
+html body.dark footer{background:#0A2018!important;border-top-color:#2E5B4A!important;color:#EDE6D2!important}
+html body.dark footer .footer-links a,html body.dark .credit-actions a,html body.dark .credit-address{
+ background:#14362A!important;color:#F3ECD7!important;border-color:#2E5B4A!important}
+html body.dark .mobtkeron-credit,html body.dark .our-sites{background:#102A21!important;border-color:#2E5B4A!important;color:#EDE6D2!important}
+html body.dark .credit-name,html body.dark .our-sites h2{color:#F3ECD7!important}
+html body.dark .credit-services span{background:#1B4636!important;color:#DFF3E4!important;border-color:#2E5B4A!important}
+html body.dark .note,html body.dark .info-note,html body.dark .empty,html body.dark .search-guide{
+ background:#14362A!important;border-color:#2E5B4A!important;color:#EDE6D2!important}
+
+html body:not(.dark) h1,html body:not(.dark) h2,html body:not(.dark) h3{color:var(--ct-primary-dark)!important}
+html body:not(.dark) .hero h1,html body:not(.dark) #heroTitle{color:#fff!important}
+html body:not(.dark) #prayer>*,html body:not(.dark) .prayer>*{background:var(--ct-surface)!important;border:1px solid var(--ct-gold-border)!important;border-radius:12px!important;color:var(--ct-body)!important}
+html body:not(.dark) #emergency .emerg a,html body:not(.dark) .cta a,html body:not(.dark) .quick-links a,html body:not(.dark) .method-choice label,html body:not(.dark) .chip{
+ background:var(--ct-surface)!important;color:var(--ct-primary-dark)!important;border:1px solid var(--ct-border)!important;border-radius:10px!important;font-weight:800!important}
+html body:not(.dark) .cta a:hover,html body:not(.dark) .quick-links a:hover{background:#F3E8C8!important;border-color:var(--ct-gold)!important}
+
+html body:not(.dark) .card .svc-name,html body:not(.dark) .card .doc-name,html body:not(.dark) .card .ur-name,html body:not(.dark) h3.svc-name{color:#064E3B!important;background:#F7ECC8!important;border:2px solid #C9A227!important}
+html body.dark .card .svc-name,html body.dark .card .doc-name,html body.dark .card .ur-name{color:#E7C65A!important;background:#1B4636!important;border-color:#C9A227!important}
+
+/* تجاوزات أخيرة فوق قواعد متراكمة بمعرّفات وإعدادات شكل Firebase */
+html body:not(.dark) #add,html body:not(.dark) #near,html body:not(.dark) #emergency,html body:not(.dark) #services,
+html body:not(.dark) #ads-section,html body:not(.dark) #lost,html body:not(.dark) #jobs,html body:not(.dark) #inquiry,
+html body:not(.dark) #prayer-section,html body:not(.dark) #contact,html body:not(.dark) #doctors,
+html body:not(.dark) #featured-services,html body:not(.dark) #site-comments,html body:not(.dark) #ethics,
+html body:not(.dark) #tools,html body:not(.dark) #cars-section,html body:not(.dark) #directoriesRoot{
+ background:#FFFDF7!important;border:1px solid #E0D5B8!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(60,50,20,.06)!important;color:#2B3330!important}
+html body.dark #add,html body.dark #near,html body.dark #emergency,html body.dark #services,
+html body.dark #ads-section,html body.dark #lost,html body.dark #jobs,html body.dark #inquiry,
+html body.dark #prayer-section,html body.dark #contact,html body.dark #doctors,
+html body.dark #featured-services,html body.dark #site-comments,html body.dark #ethics,
+html body.dark #tools,html body.dark #cars-section,html body.dark #directoriesRoot{
+ background:#123128!important;border:1px solid #2E5B4A!important;border-radius:16px!important;color:#EDE6D2!important;box-shadow:none!important}
+html body:not(.dark) .btn.btn,html body:not(.dark) .combo-search.combo-search,html body:not(.dark) .add-btn.add-btn{
+ background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;border:1px solid #064E3B!important;border-radius:10px!important}
+html body:not(.dark) .btn-ghost.btn-ghost,html body:not(.dark) .btn2.btn2,html body:not(.dark) .combo-clear.combo-clear,html body:not(.dark) .feat-link.feat-link{
+ background:#FFFDF7!important;color:#064E3B!important;border:1px solid #DCD2B8!important;border-radius:10px!important}
+html body:not(.dark) .search-row input#q,html body:not(.dark) #doctors select,html body:not(.dark) select.area-select{
+ background:#FAF7EE!important;border:1px solid #D8CFB8!important;border-radius:10px!important;color:#1F2937!important}
+html body.dark .search-row input#q,html body.dark #doctors select,html body.dark select.area-select{
+ background:#0E2E24!important;border:1px solid #2E5B4A!important;border-radius:10px!important;color:#F3ECD7!important}
+html body.dark .btn.btn,html body.dark .combo-search.combo-search{
+ background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;border:1px solid #C9A227!important;border-radius:10px!important}
+html body.dark .btn-ghost.btn-ghost,html body.dark .btn2.btn2,html body.dark .combo-clear.combo-clear{
+ background:#14362A!important;color:#F3ECD7!important;border:1px solid #2E5B4A!important;border-radius:10px!important}
+
+/* تجاوز قاعدة أزرار عامة بسلسلة :not من إصلاح تباين سابق */
+html body:not(.dark) button.btn:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear),
+html body:not(.dark) button.combo-search:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear){
+ background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;border:1px solid #064E3B!important;border-radius:10px!important}
+html body:not(.dark) button.btn-ghost:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear),
+html body:not(.dark) button.btn2:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear),
+html body:not(.dark) button.combo-clear:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip){
+ background:#FFFDF7!important;background-image:none!important;color:#064E3B!important;border:1px solid #DCD2B8!important;border-radius:10px!important}
+html body:not(.dark) button:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear):not(.btn):not(.btn-ghost):not(.btn2){
+ background:#FFFDF7!important;background-image:none!important;color:#064E3B!important;border:1px solid #DCD2B8!important;border-radius:10px!important}
+html body.dark button.btn:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear){
+ background:linear-gradient(180deg,#0B7A55,#065F46)!important;color:#fff!important;border:1px solid #C9A227!important;border-radius:10px!important}
+html body.dark button:not(.frame-btn):not(.cat-btn):not(.chip):not(.ss-chip):not(.ss-clear):not(.btn){
+ background:#14362A!important;background-image:none!important;color:#F3ECD7!important;border:1px solid #2E5B4A!important;border-radius:10px!important}
+html body:not(.dark) .stats b{color:#065F46!important}
+html body:not(.dark) label{color:#1F2937!important}
+</style>
 </body>
 </html>
