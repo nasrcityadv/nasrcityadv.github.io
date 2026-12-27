@@ -6370,5 +6370,102 @@ html body.dark #wisdomFrame#wisdomFrame #wisdomText{color:#F3ECD7!important;opac
   }
 }
 </style>
+<!-- إصلاح جذري لقص حكمة اليوم 2026-12-27: توسع بكلاس JS صريح وخصوصية قصوى، والعنصر يُنقل لنهاية body -->
+<style id="wisdom-root-fix-20261227">
+/* الشارة المصغرة: مثبتة أسفل يسار الشاشة دائما */
+html body #wisdomFrame#wisdomFrame#wisdomFrame{
+  position:fixed!important;inset:auto auto 10px 10px!important;
+  top:auto!important;right:auto!important;bottom:10px!important;left:10px!important;
+  margin:0!important;box-sizing:border-box!important;z-index:999!important;
+  width:auto!important;max-width:min(216px,calc(100vw - 20px))!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:9px 14px!important;border-radius:999px!important;
+  transform:none!important;translate:none!important;scale:none!important;
+  opacity:.97!important;visibility:visible!important;pointer-events:auto!important;
+}
+html body #wisdomFrame#wisdomFrame#wisdomFrame>*:not(h2):not(#wisdomMin){display:none!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame h2{font-size:15px!important;line-height:1.5!important;margin:0!important;padding-inline:42px 2px!important;white-space:nowrap!important;text-align:center!important;letter-spacing:0!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame #wisdomMin{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;line-height:32px!important}
+/* البطاقة الموسعة بكلاس wisdom-open: تنمو لأعلى من أسفل الشاشة، كل محتواها داخلها */
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open{
+  position:fixed!important;inset:auto auto 10px 10px!important;
+  top:auto!important;right:auto!important;bottom:10px!important;left:10px!important;
+  margin:0!important;box-sizing:border-box!important;z-index:999!important;
+  width:min(260px,calc(100vw - 20px))!important;max-width:min(260px,calc(100vw - 20px))!important;
+  height:auto!important;max-height:calc(100vh - 96px)!important;max-height:calc(100dvh - 96px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  padding:46px 16px 14px!important;border-radius:22px!important;
+  transform:none!important;translate:none!important;scale:none!important;
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  scrollbar-width:thin!important;scrollbar-color:#C9A227 transparent!important;
+}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open>*{display:block!important;opacity:1!important;visibility:visible!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomTheme{display:inline-block!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open h2{font-size:17px!important;line-height:1.5!important;padding-inline:40px!important;white-space:normal!important;margin:0 0 4px!important;text-align:center!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomMin{top:8px!important;transform:none!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomClose{display:block!important;position:absolute!important;top:8px!important;bottom:auto!important}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomDate,
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomHijri,
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open .wisdom-divider,
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomText,
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomSource,
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomNext{
+  position:static!important;transform:none!important;translate:none!important;
+  max-width:100%!important;box-sizing:border-box!important;
+}
+html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomText{font-size:15px!important;line-height:1.8!important}
+html body:not(.dark) #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomText{color:#1F2937!important}
+html body.dark #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open #wisdomText{color:#F3ECD7!important}
+/* الخفت عند التمرير لا يمس البطاقة المفتوحة، والشارة تخفت جزئيا فقط وتبقى قابلة للمرور */
+html body #wisdomFrame#wisdomFrame#wisdomFrame.wisdom-dim:not(.wisdom-open){opacity:.45!important;pointer-events:auto!important;transform:none!important}
+@media(max-width:640px){
+  html body #wisdomFrame#wisdomFrame#wisdomFrame{inset:auto auto 8px 8px!important;bottom:8px!important;left:8px!important;max-width:min(196px,calc(100vw - 16px))!important}
+  html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open{inset:auto auto 8px 8px!important;bottom:8px!important;left:8px!important;width:min(244px,calc(100vw - 16px))!important;max-width:min(244px,calc(100vw - 16px))!important;max-height:calc(100vh - 96px)!important;max-height:calc(100dvh - 96px)!important}
+}
+</style>
+<script id="wisdom-root-fix-20261227-script">
+(function(){
+"use strict";
+function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
+ready(function(){
+  var frame=document.getElementById("wisdomFrame");
+  if(!frame)return;
+  /* إخراج العنصر من حاوية الصفحة حتى يكون تثبيته بالنسبة للشاشة دائما */
+  if(frame.parentNode!==document.body)document.body.appendChild(frame);
+  frame.classList.remove("wisdom-open");
+  function isMini(){return frame.classList.contains("wisdom-mini");}
+  function open(){
+    if(isMini())return;
+    frame.classList.remove("wisdom-dim");
+    if(!frame.classList.contains("wisdom-open")){
+      frame.classList.add("wisdom-open");
+      frame.scrollTop=0;
+    }
+  }
+  function close(){frame.classList.remove("wisdom-open");}
+  frame.addEventListener("mouseenter",open);
+  frame.addEventListener("mouseleave",function(){
+    if(!frame.contains(document.activeElement))close();
+  });
+  frame.addEventListener("focusin",open);
+  frame.addEventListener("focusout",function(e){
+    if(!frame.contains(e.relatedTarget))close();
+  });
+  frame.addEventListener("click",function(e){
+    var t=e.target;
+    if(t.closest&&t.closest("#wisdomMin,#wisdomClose,#wisdomNext"))return;
+    open(); /* النقر يفتح دائما؛ الإغلاق بالابتعاد أو التصغير أو Escape */
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape")close();
+  });
+  var min=document.getElementById("wisdomMin");
+  if(min)min.addEventListener("click",function(){
+    /* يعمل بعد معالج التصغير الأصلي: مصغرة تغلق، وإلغاء التصغير يفتح */
+    if(isMini())close();else open();
+  });
+});
+})();
+</script>
 </body>
 </html>
