@@ -3600,7 +3600,7 @@ body.dark #zoom-tools-2026-12-14{background:rgba(20,45,32,.94);border-color:#22c
 <script>
 setInterval(function(){
  var a=document.getElementById('statAds'),j=document.getElementById('statJobs'),d=document.getElementById('statDoctors');
- if(a&&typeof ads!=='undefined')a.textContent=ads.filter(function(x){return !x.featured}).length;
+ if(a&&typeof ads!=='undefined')a.textContent=ads.length;
  if(j&&typeof jobs!=='undefined')j.textContent=jobs.length;
  if(d&&typeof doctors!=='undefined')d.textContent=doctors.length;
 },800);
@@ -6657,7 +6657,7 @@ function unifiedCounter(){
     function(err,committed){if(!err&&committed){try{sessionStorage.setItem('nasrcity_visit_counted','1');}catch(e){}}});}}
  }catch(e){}
 }
-function renderStats(c,override){var el=document.getElementById('ncUniStats');var sv=(typeof c.svc==='number'?c.svc:c.services.length),ad=(typeof c.ads==='number'?c.ads:null);if(el)el.textContent=t(override).stats(sv,ad,c.products.length);try{localStorage.setItem('ncUniStatsCache',JSON.stringify({s:sv,a:ad,p:c.products.length}));}catch(e){}}
+function renderStats(c,override){var el=document.getElementById('ncUniStats');var sv=(typeof c.svc==='number'?c.svc:c.services.length),ad=(typeof c.ads==='number'?c.ads:null);if(el)el.textContent=t(override).stats(sv,ad,c.products.length);var ss=document.getElementById('statServices');if(ss)ss.textContent=sv;var sa=document.getElementById('statAds');if(sa&&ad!=null)sa.textContent=ad;try{localStorage.setItem('ncUniStatsCache',JSON.stringify({s:sv,a:ad,p:c.products.length}));}catch(e){}}
 function unifiedSearch(override){
  var seq=++searchSeq;
  var q=norm(document.getElementById('ncUniQ').value);var f=document.getElementById('ncUniFilter').value;
