@@ -19,7 +19,9 @@
 <link rel="apple-touch-icon" href="nasr-city-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preload" href="mateen.ttf" as="font" type="font/ttf" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'ae_AlMateen';src:url('ae-almateen.ttf') format('truetype');font-weight:700;font-display:swap}
 </style>
@@ -1622,7 +1624,7 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
 <div class="title-row"><a class="logo" href="#home" aria-label="منصة خدمات وإعلانات مدينة نصر"><picture><source srcset="nasr-city-logo.webp" type="image/webp"><img class="logo-icon" id="logoImg" src="nasr-city-logo.png" alt="لوجو خدمات وإعلانات مدينة نصر" width="616" height="541"></picture><span class="logo-text"><span class="logo-title" id="siteTitle">منصة خدمات وإعلانات مدينة نصر</span><span class="site-slogan">مدينة نصر.. قلب القاهرة النابض</span></span></a><div class="title-tools"><span class="title-clock" id="clockChip" title="الوقت الآن"><span aria-hidden="true">🕐</span><span id="clockNow">--:--</span></span><a class="title-admin" href="admin.html" title="لوحة الإدارة" aria-label="لوحة الإدارة"><span aria-hidden="true">🛡️</span><span>الإدارة</span></a></div></div>
 <div class="top-frame">
 <nav class="nav-pill frame-nav" id="navPill" aria-label="أقسام منصة مدينة نصر"><div class="frame-row frame-row-a"><a class="frame-btn tone-green on" href="#home"><span class="frame-btn-icon" aria-hidden="true">🏠</span><span class="frame-btn-label">الرئيسية</span></a><a class="frame-btn tone-orange add-main" href="#" onclick="openModal('serviceModal');return false"><span class="frame-btn-icon" aria-hidden="true">🛎️</span><span class="frame-btn-label">إضافة خدمة</span></a><a class="frame-btn tone-orange add-main" href="#" onclick="openModal('adModal');return false"><span class="frame-btn-icon" aria-hidden="true">📢</span><span class="frame-btn-label">إضافة إعلان</span></a><a class="frame-btn tone-blue" href="#" onclick="openModal('jobModal');return false"><span class="frame-btn-icon" aria-hidden="true">💼</span><span class="frame-btn-label">إضافة وظيفة</span></a><a class="frame-btn tone-gold" href="#" onclick="openModal('lostModal');return false"><span class="frame-btn-label">إضافة مفقودات</span></a><a class="frame-btn tone-navy" href="#inquiry"><span class="frame-btn-icon" aria-hidden="true">❓</span><span class="frame-btn-label">استفسارات</span></a><a class="frame-btn tone-blue" href="#contact"><span class="frame-btn-icon" aria-hidden="true">📩</span><span class="frame-btn-label">اتصل بنا</span></a><a class="frame-btn tone-navy" href="#emergency"><span class="frame-btn-icon" aria-hidden="true">📞</span><span class="frame-btn-label">أرقام مهمة</span></a><a class="frame-btn tone-navy" href="#tools"><span class="frame-btn-label">خدمات مفيدة</span></a><a class="frame-btn tone-green" href="#ethics"><span class="frame-btn-label">أخلاقيات الاستخدام</span></a></div>
-<div class="frame-row frame-row-b"><a class="frame-btn tone-blue" href="#services"><span class="frame-btn-icon" aria-hidden="true">🛎️</span><span class="frame-btn-label">الخدمات</span></a><a class="frame-btn tone-gold" href="#doctors"><span class="frame-btn-icon" aria-hidden="true">🩺</span><span class="frame-btn-label">دليل الأطباء</span></a><a class="frame-btn tone-orange" href="#ads-section"><span class="frame-btn-label">العروض والإعلانات</span></a><a class="frame-btn tone-green" href="#lost"><span class="frame-btn-icon" aria-hidden="true">🔍</span><span class="frame-btn-label">مفقودات</span></a><a class="frame-btn tone-blue" href="#jobs"><span class="frame-btn-icon" aria-hidden="true">💼</span><span class="frame-btn-label">وظائف</span></a><a class="frame-btn tone-orange" href="#site-comments"><span class="frame-btn-icon" aria-hidden="true">💬</span><span class="frame-btn-label">التعليقات</span></a><a class="frame-btn tone-gold" href="#" onclick="videoSoon();return false"><span class="frame-btn-label">كيف تضيف خدمتك</span></a><a class="frame-btn tone-orange" href="#" onclick="videoSoon();return false"><span class="frame-btn-label">كيف تضيف إعلانك</span></a><button type="button" class="frame-btn tone-navy" onclick="toggleDark()" title="الوضع الليلي"><span class="frame-btn-icon" aria-hidden="true">🌚</span><span class="frame-btn-label">ليلي</span></button></div>
+<div class="frame-row frame-row-b"><a class="frame-btn tone-blue" href="#services"><span class="frame-btn-icon" aria-hidden="true">🛎️</span><span class="frame-btn-label">الخدمات</span></a><a class="frame-btn tone-gold" href="#doctors"><span class="frame-btn-icon" aria-hidden="true">🩺</span><span class="frame-btn-label">دليل الأطباء</span></a><a class="frame-btn tone-orange" href="#ads-section"><span class="frame-btn-label">العروض والإعلانات</span></a><a class="frame-btn tone-green" href="#lost"><span class="frame-btn-icon" aria-hidden="true">🔍</span><span class="frame-btn-label">مفقودات</span></a><a class="frame-btn tone-blue" href="#jobs"><span class="frame-btn-icon" aria-hidden="true">💼</span><span class="frame-btn-label">وظائف</span></a><a class="frame-btn tone-orange" href="#site-comments"><span class="frame-btn-icon" aria-hidden="true">💬</span><span class="frame-btn-label">التعليقات</span></a><a class="frame-btn tone-gold" href="#" onclick="videoSoon();return false"><span class="frame-btn-label">كيف تضيف خدمتك</span></a><a class="frame-btn tone-orange" href="#" onclick="videoSoon();return false"><span class="frame-btn-label">كيف تضيف إعلانك</span></a><button type="button" class="frame-btn tone-navy" onclick="toggleDark()" title="الوضع الليلي" aria-label="الوضع الليلي"><span class="frame-btn-icon" aria-hidden="true">🌚</span><span class="frame-btn-label">ليلي</span></button></div>
 </nav>
 </div>
 </div>
@@ -1869,7 +1871,7 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
 <div id="wisdomText"></div>
 <div id="wisdomSource"></div>
 <button class="btn" id="wisdomNext" onclick="nextWisdom()">📖 حكمة أخرى</button>
-<button id="wisdomClose" onclick="document.getElementById('wisdomFrame').style.display='none'" title="إخفاء البرواز">✕</button>
+<button id="wisdomClose" onclick="document.getElementById('wisdomFrame').style.display='none'" title="إخفاء البرواز" aria-label="إخفاء البرواز">✕</button>
 </aside>
 
 <div class="card" id="site-comments">
@@ -2157,7 +2159,7 @@ html body footer .our-sites a.os-btn span{flex:0 1 auto!important;min-width:0!im
 </div></div>
 
 <script>
-var CATS=["أغذية وخضار وفاكهة", "لحوم ودواجن وأسماك", "مخبوزات وحلويات", "مشروبات وعصائر", "عسل ومنتجات طبيعية", "ملابس رجالية", "ملابس نسائية", "ملابس أطفال", "أحذية وشنط", "إكسسوارات ومجوهرات", "أجهزة كهربائية", "إلكترونيات وكمبيوتر", "موبايلات وإكسسواراتها", "أثاث ومفروشات", "أدوات منزلية ومطبخ", "ديكور وإضاءة", "أدوات صحية وسباكة", "دهانات وأدوات بناء", "سيارات وقطع غيار", "دراجات وموتوسيكلات", "ألعاب وهدايا", "كتب وأدوات مكتبية", "رياضة ولياقة", "صحة وجمال وعطور", "منتجات يدوية وحرف", "زراعة وبذور وأسمدة", "حيوانات وطيور وأعلاف", "خدمات منزلية", "عقارات للبيع والإيجار", "أخرى"];
+var CATS=["المدارس", "الجمعيات الخيرية", "الصيدليات", "المخابز", "المكتبات", "المحامين", "المدرسين", "الدكاترة", "مواد البناء", "المهنيين", "محلات", "البقالات", "المطاعم", "معامل وأشعة", "مستشفيات ووحدات صحية", "نقل وتوصيل ومواصلات", "خضار وفاكهة", "جزارة ودواجن", "ملابس وأحذية", "موبايلات وإلكترونيات", "حضانات", "حلاقة وتجميل", "زراعة وبيطري", "قاعات وتصوير ومناسبات", "صيانة أجهزة وتكييف", "نظافة منزلية", "خدمات حكومية", "جامعات ومعاهد", "بنوك وصرافة", "فنادق وشقق فندقية", "مولات ومراكز تسوق", "سينما وترفيه", "رياضة وجيم", "شركات ومكاتب", "عقارات وسماسرة", "سيارات ومعارض", "صيانة سيارات", "أثاث وديكور", "سباكة وكهرباء ونجارة ودهانات", "تنظيف ومكافحة حشرات", "توصيل وشحن", "ترجمة وطباعة وتصوير", "محاسبة", "تسويق وتصميم وبرمجة", "أمن وحراسة", "رعاية مسنين وتمريض منزلي", "بيطري وحيوانات أليفة", "أجهزة كهربائية", "أدوات منزلية", "عطور ومستحضرات", "هدايا وورود", "سوبر ماركت", "أسماك ولحوم", "حلويات", "مراكز تدريب ولغات", "خدمات قانونية وتأمين", "أدوات مكتبية وقرطاسية", "مقاهي وكافيهات", "ذهب ومجوهرات", "ساعات ونظارات", "ألعاب وأطفال", "خياطة وتطريز", "تحفيظ قرآن", "عطارة وأعشاب", "حدائق ومشاتل", "وقود وغاز", "نقل أثاث وعفش", "إصلاح موبايلات", "كمبيوتر وإنترنت", "أخرى"];
 var activeArea="الكل";
 var AREAS=[{"g": "الأحياء المرقمة", "items": ["الحي الأول", "الحي الثاني", "الحي الثالث", "الحي الرابع", "الحي الخامس", "الحي السادس", "الحي السابع", "الحي الثامن", "الحي التاسع", "الحي العاشر"]}, {"g": "المناطق المرقمة", "items": ["المنطقة الأولى", "المنطقة الثانية", "المنطقة الثالثة", "المنطقة الرابعة", "المنطقة الخامسة", "المنطقة السادسة", "المنطقة السابعة", "المنطقة الثامنة", "المنطقة التاسعة", "المنطقة العاشرة", "شرق المنطقة السابعة"]}, {"g": "أحياء ومناطق", "items": ["رابعة العدوية", "حي السفارات", "حي الواحة", "زهراء مدينة نصر", "الحي السويسري", "التبة", "عزبة الهجانة", "عزبة النصر", "عزبة العرب", "مدينة الأمل", "الوفاء والأمل", "مساكن المهندسين", "مساكن النقابات (الطوب الرملي)", "صقر قريش", "مساكن الشروق", "المنهل", "أرض الجولف", "التوفيق", "الشركات", "النادي الأهلي ومحيطه", "الحديقة الدولية ومحيطها", "منطقة السينما", "الاستاد ومحيطه", "السرايات الشرقية", "نادي السكة الحديد ومحيطه", "الكيلو 4.5", "جامعة الأزهر ومحيطها", "المنطقة الحرة", "جاردينيا"]}, {"g": "شوارع ومحاور رئيسية", "items": ["شارع عباس العقاد", "شارع مكرم عبيد", "شارع مصطفى النحاس", "شارع حسن المأمون", "شارع الطيران", "شارع يوسف عباس", "شارع صلاح سالم", "طريق النصر", "الأوتوستراد", "شارع ذاكر حسين", "شارع أحمد فخري", "شارع الميثاق", "شارع النزهة"]}, {"g": "محيط معالم ومولات", "items": ["محيط سيتي ستارز", "محيط السراج مول", "محيط طيبة مول", "محيط جنينة مول"]}, {"g": "أخرى", "items": ["أخرى داخل مدينة نصر"]}];
 function areaOptionsHtml(withAll){var h=withAll?"<option value='الكل'>كل الأحياء والمناطق</option>":"<option value=''>اختر الحي أو المنطقة</option>";AREAS.forEach(function(gr){h+="<optgroup label='"+gr.g+"'>";gr.items.forEach(function(a){h+="<option>"+a+"</option>";});h+="</optgroup>";});return h;}
@@ -2333,7 +2335,7 @@ function serviceKey(s){
   return "local_"+Math.abs(h);
 }
 function contactLinks(x){var h='';if(x.facebook)h+='<a href="'+esc(x.facebook)+'" target="_blank" rel="noopener">فيسبوك البائع</a> ';if(x.telegram){var t=x.telegram.charAt(0)==='@'?'https://t.me/'+x.telegram.slice(1):x.telegram;h+='<a href="'+esc(t)+'" target="_blank" rel="noopener">تيليجرام</a> ';}if(x.email)h+='<a href="mailto:'+esc(x.email)+'">بريد البائع</a>';return h?'<div class="svc-meta">وسائل تواصل البائع: '+h+'</div>':'';}
-function offersHtml(x){var arr=Object.keys(offers).map(function(k){return offers[k]}).filter(function(o){return o.productId===x._id});if(!arr.length)return '<div class="svc-meta">لا عروض بعد — كن أول من يقدم عرضا</div>';arr.sort(function(a,b){return b.price-a.price});return '<div class="svc-meta"><b>عروض المشترين ('+arr.length+') — الأعلى '+arr[0].price+' جنيه:</b>'+arr.slice(0,5).map(function(o){return '<div>💰 '+esc(o.price)+' جنيه — '+esc(o.name)+(o.message?' — '+esc(o.message):'')+'</div>'}).join('')+'</div>';}
+function offersHtml(x,offersMap){var _o=offersMap||{};var arr=Object.keys(_o).map(function(k){return _o[k]}).filter(function(o){return o.productId===x._id});if(!arr.length)return '<div class="svc-meta">لا عروض بعد — كن أول من يقدم عرضا</div>';arr.sort(function(a,b){return b.price-a.price});return '<div class="svc-meta"><b>عروض المشترين ('+arr.length+') — الأعلى '+arr[0].price+' جنيه:</b>'+arr.slice(0,5).map(function(o){return '<div>💰 '+esc(o.price)+' جنيه — '+esc(o.name)+(o.message?' — '+esc(o.message):'')+'</div>'}).join('')+'</div>';}
 window.marketOffer=function(id,name){var price=prompt('عرضك بالجنيه لشراء: '+name);if(!price||!(parseFloat(price)>=0))return;var buyer=prompt('اسمك');if(!buyer)return;var phone=prompt('رقم موبايلك للتواصل مع البائع');if(!/^01\d{9}$/.test(phone||'')){alert('اكتب رقم موبايل صحيح يبدأ بـ01');return;}var msg=prompt('رسالة للبائع (اختياري)')||'';
  if(typeof db!=='undefined'&&db)db.ref('marketOffers').push({productId:id,productName:name,price:parseFloat(price),name:buyer,phone:phone,message:msg,createdAt:Date.now()}).then(function(){alert('تم إرسال عرضك، وسيظهر للبائع مع رقمك في لوحة الإدارة ويظهر سعره واسمك تحت المنتج')});};
 function render(){
@@ -2754,7 +2756,7 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=30.0511&longitude=31.3656
 }).catch(function(){document.getElementById("weatherBox").textContent="تعذر تحميل الطقس الآن، حاول لاحقا";});
 })();
 </script>
-<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">⬆️</button>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى" aria-label="العودة للأعلى">⬆️</button>
 
 <div id="shareSheet" onclick="if(event.target===this)closeShare()">
 <div class="share-box">
@@ -2820,9 +2822,9 @@ function nextWisdom(){wisdomOffset++;showWisdom();}
 showWisdom();
 </script>
 
-<button id="botBtn" title="مبتكر — اضغط للسؤال، واسحب لتحريكي"><span class="bot-face">👨‍🔧</span></button>
+<button id="botBtn" title="مبتكر — اضغط للسؤال، واسحب لتحريكي" aria-label="مبتكر — اضغط للسؤال، واسحب لتحريكي"><span class="bot-face">👨‍🔧</span></button>
 <div id="botPanel" aria-label="بوت مبتكر">
-<div class="bot-head"><span class="bot-face">👨‍🔧</span><div><b>مبتكر</b><small>مهندس صيانة منصة مدينة نصر 🛠️</small></div><button onclick="toggleBot()" title="إغلاق">✕</button></div>
+<div class="bot-head"><span class="bot-face">👨‍🔧</span><div><b>مبتكر</b><small>مهندس صيانة منصة مدينة نصر 🛠️</small></div><button onclick="toggleBot()" title="إغلاق" aria-label="إغلاق">✕</button></div>
 <div id="botMsgs"></div>
 <div class="bot-chips">
 <button onclick="askBot('كيف أضيف خدمتي؟')">كيف أضيف خدمتي؟</button>
@@ -4740,14 +4742,14 @@ function initRadio(){
  audio.volume=0.85;
  function setBtn(){btn.textContent=playing?'⏸️ إيقاف الإذاعة':'▶️ تشغيل الإذاعة';btn.setAttribute('aria-label',playing?'إيقاف إذاعة القرآن الكريم المصرية':'تشغيل إذاعة القرآن الكريم المصرية');}
  function fail(){
-   if(!triedFallback){triedFallback=true;msg.textContent='تعذر البث الأول، نجرب البث الاحتياطي الآن...';audio.src=STREAM2;audio.load();audio.play().catch(fail);return;}
+   if(!triedFallback){triedFallback=true;msg.textContent='تعذر البث الأول، نجرب البث الاحتياطي الآن...';audio.src=STREAM2;audio.load();(function(){var p=audio.play();if(p&&p.catch)p.catch(fail);})();return;}
    playing=false;setBtn();msg.innerHTML='تعذر تشغيل البث الآن. جرّب مرة أخرى بعد قليل، أو استمع من <a href="https://misrquran.gov.eg/" target="_blank" rel="noopener">الموقع الرسمي للإذاعة</a>.';
  }
  btn.addEventListener('click',function(){
    if(playing){audio.pause();audio.removeAttribute('src');audio.load();playing=false;triedFallback=false;setBtn();msg.textContent='توقفت الإذاعة. اضغط «تشغيل الإذاعة» للاستماع مرة أخرى.';return;}
    msg.textContent='جاري الاتصال بإذاعة القرآن الكريم المصرية...';
    if(!audio.getAttribute('src')){audio.src=STREAM;}
-   audio.play().then(function(){playing=true;setBtn();msg.textContent='أنت تستمع الآن إلى إذاعة القرآن الكريم المصرية.';}).catch(fail);
+   (function(){var p=audio.play();var ok=function(){playing=true;setBtn();msg.textContent='أنت تستمع الآن إلى إذاعة القرآن الكريم المصرية.';};if(p&&p.then)p.then(ok).catch(fail);else ok();})();
  });
  audio.addEventListener('playing',function(){playing=true;setBtn();msg.textContent='أنت تستمع الآن إلى إذاعة القرآن الكريم المصرية.';});
  audio.addEventListener('error',function(){if(playing||audio.getAttribute('src'))fail();});
@@ -5529,7 +5531,7 @@ function render(){
   +'<div class="svc-meta">🏷️ '+esc(x.category)+' — '+esc(x.condition||'')+'</div>'
   +(x.seller?'<div class="svc-meta">🏪 '+esc(x.seller)+'</div>':'')+(x.area?'<div class="svc-meta">📍 '+esc(x.area)+'</div>':'')
   +(x.description?'<div class="svc-meta">'+esc(x.description)+'</div>':'')
-  +contactLinks(x)+offersHtml(x)
+  +contactLinks(x)+offersHtml(x,offers)
   +'<div class="svc-actions"><a href="tel:'+esc(x.phone)+'">📞 اتصال</a><a href="'+wa+'" target="_blank" rel="noopener">💬 اطلب واتساب</a><button onclick="window.marketOffer(\''+x._id+'\',\''+esc(x.name).replace(/'/g,'')+'\')">💰 قدم عرضك</button></div></div>';
  }).join('');
 }
@@ -6491,5 +6493,227 @@ html:root body button,html:root body .btn.btn,html:root body .chip.chip,html:roo
 html:root body .frame-btn.frame-btn,html:root body #navPill a,
 html:root body .our-sites a.os-btn.os-btn{line-height:1.55!important}
 </style>
+<!-- ===== دمج المنصة والسوق بهوية واحدة 2026-12-28 ===== -->
+<style id="nc-unified-20261228">
+.nc-uni{font-family:'AL-Mateen','ae_AlMateen',Tahoma,sans-serif;background:linear-gradient(180deg,#FFFDF7,#F6F1E3);border-bottom:3px solid #C9A227;padding:10px 12px;position:relative;z-index:60}
+.nc-uni-bar{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.nc-uni-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#064E3B;font-size:20px;font-weight:800;line-height:1.4}
+.nc-uni-brand img{width:46px;height:46px;object-fit:contain;border-radius:10px;background:#fff}
+.nc-uni-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#065F46;font-weight:700}
+.nc-uni-meta a{color:#064E3B;background:#F7ECC8;border:1px solid #C9A227;border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
+.nc-uni-switch{max-width:1200px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nc-uni-switch a{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;font-size:19px;font-weight:800;padding:13px 10px;border-radius:14px;border:2px solid #DCD2B8;background:#FFFDF7;color:#064E3B;line-height:1.4}
+.nc-uni-switch a.on{background:#065F46;color:#fff;border-color:#C9A227;box-shadow:0 4px 14px rgba(6,78,59,.25)}
+.nc-uni-search{max-width:1200px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+.nc-uni-search input{flex:3 1 220px;padding:12px 14px;border:2px solid #C9A227;border-radius:12px;font:inherit;background:#FAF7EE;min-width:0}
+.nc-uni-search select{flex:1 1 130px;padding:12px;border:2px solid #DCD2B8;border-radius:12px;font:inherit;background:#FFFDF7}
+.nc-uni-search button,.nc-uni-add{flex:1 1 140px;padding:12px 16px;border:0;border-radius:12px;background:#065F46;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.nc-uni-results{max-width:1200px;margin:8px auto 0}
+.nc-uni-results:empty{display:none}
+.nc-uni-group{background:#FFFDF7;border:1px solid #DCD2B8;border-radius:14px;padding:12px 14px;margin:8px 0}
+.nc-uni-group h3{margin:0 0 8px;color:#064E3B;font-size:19px}
+.nc-uni-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #EFE7D3}
+.nc-uni-item:first-of-type{border-top:0}
+.nc-uni-item a{color:#0F766E;font-weight:800;text-decoration:none;white-space:nowrap}
+.nc-uni-empty{color:#5F6B66;font-weight:700;padding:6px 0}
+.nc-uni-stats{max-width:1200px;margin:8px auto 0;text-align:center;color:#5F6B66;font-size:14px;font-weight:700}
+.nc-uni-dialog{position:fixed;inset:0;background:rgba(6,40,30,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.nc-uni-dialog.open{display:flex}
+.nc-uni-box{background:#FFFDF7;border:2px solid #C9A227;border-radius:18px;max-width:520px;width:100%;padding:20px;box-sizing:border-box}
+.nc-uni-box h3{margin:0 0 12px;color:#064E3B;font-size:23px;text-align:center}
+.nc-uni-box .opt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:8px 0;padding:14px;border-radius:12px;border:2px solid #065F46;background:#DFF3E4;color:#064E3B;font:inherit;font-size:18px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
+.nc-uni-box .note{background:#F7ECC8;border:1px solid #C9A227;border-radius:12px;padding:10px 12px;font-weight:700;line-height:1.8;color:#5b4a12}
+.nc-uni-box .close{background:#fff;border-color:#DCD2B8;color:#333}
+.nc-related{background:#FFFDF7;border:1px solid #DCD2B8;border-radius:16px;padding:16px;margin:16px auto;max-width:1200px;box-sizing:border-box}
+.nc-related h2{color:#064E3B;margin:0 0 10px}
+@media(max-width:640px){.nc-uni-brand{font-size:17px}.nc-uni-switch a{font-size:15px;padding:11px 6px}.nc-uni-search button,.nc-uni-add{flex:1 1 44%}}
+body.dark .nc-uni{background:linear-gradient(180deg,#123128,#0B241C)}
+body.dark .nc-uni-brand,body.dark .nc-uni-meta{color:#F3ECD7}
+body.dark .nc-uni-switch a{background:#123128;color:#F3ECD7}
+body.dark .nc-uni-switch a.on{background:#065F46;color:#fff}
+body.dark .nc-uni-group,body.dark .nc-related,body.dark .nc-uni-box{background:#123128;color:#F3ECD7}
+body.dark .nc-uni-group h3,body.dark .nc-related h2,body.dark .nc-uni-box h3{color:#E7C65A}
+</style>
+<script id="nc-unified-js-20261228">
+(function(){
+"use strict";
+var isMarket=/market\.html$/.test(location.pathname);
+var T={
+ ar:{brand:'منصة خدمات وإعلانات مدينة نصر',services:'🧰 الخدمات والإعلانات',market:'🛒 سوق مدينة نصر الإلكتروني',admin:'🔐 الإدارة',visitors:'👁️ عدد الزوار',ph:'ابحث في الخدمات والمنتجات معا…',all:'الكل',svc:'خدمات',prod:'منتجات',search:'🔍 بحث موحد',add:'➕ أضف',addTitle:'ماذا تريد أن تضيف؟',addSvc:'🧰 خدمة أو إعلان',addProd:'🛒 منتج للبيع في السوق',note:'الإضافة مجاناً للجميع. الإعلان أو الخدمة المميزة وحدها بمقابل رمزي يُتفق عليه مع الإدارة وتُدخل من خلالها فقط، وتظهر في شريط البنر المتحرك أعلى المنصة.',close:'إغلاق',svcGroup:'🧰 خدمات وإعلانات',prodGroup:'🛒 منتجات من السوق',noSvc:'لا خدمات مطابقة الآن — جرّب كلمة أخرى أو أضف خدمتك مجاناً.',noProd:'لا منتجات مطابقة في السوق الآن — كن أول من يعرض منتجه مجاناً.',view:'عرض',fromMarket:'🛒 من السوق — سوق مدينة نصر الإلكتروني',related:'🧰 خدمات ذات صلة من المنصة',shopProducts:'🛒 منتجات هذا المحل في السوق',stats:function(s,p){return 'منصة واحدة: خدمات وإعلانات + سوق • منتجات معروضة الآن: '+p+' • خدمات وإعلانات مسجلة: '+s;}},
+ en:{brand:'Nasr City Services & Ads Platform',services:'🧰 Services & Ads',market:'🛒 Nasr City Online Market',admin:'🔐 Admin',visitors:'👁️ Visitors',ph:'Search services and products together…',all:'All',svc:'Services',prod:'Products',search:'🔍 Unified search',add:'➕ Add',addTitle:'What do you want to add?',addSvc:'🧰 A service or ad',addProd:'🛒 A product for sale',note:'Adding is free for everyone. Only a featured ad/service carries a symbolic fee agreed with the administration, entered only through it, and shown in the scrolling banner at the top.',close:'Close',svcGroup:'🧰 Services & Ads',prodGroup:'🛒 Products from the market',noSvc:'No matching services yet — try another word or add yours free.',noProd:'No matching products in the market yet — be the first to list yours free.',view:'View',fromMarket:'🛒 From the market — Nasr City Online Market',related:'🧰 Related services from the platform',shopProducts:'🛒 This shop\u2019s products in the market',stats:function(s,p){return 'One platform: services & ads + market • Products listed now: '+p+' • Registered services & ads: '+s;}},
+ fr:{brand:'Plateforme de services et d\u2019annonces de Madinat Nasr',services:'🧰 Services et annonces',market:'🛒 Marché en ligne de Madinat Nasr',admin:'🔐 Administration',visitors:'👁️ Visiteurs',ph:'Rechercher services et produits ensemble…',all:'Tout',svc:'Services',prod:'Produits',search:'🔍 Recherche unifiée',add:'➕ Ajouter',addTitle:'Que voulez-vous ajouter ?',addSvc:'🧰 Un service ou une annonce',addProd:'🛒 Un produit à vendre',note:'L\u2019ajout est gratuit pour tous. Seule l\u2019annonce ou le service mis en avant a un tarif symbolique convenu avec l\u2019administration, saisi uniquement par elle, et affiché dans la bannière défilante en haut.',close:'Fermer',svcGroup:'🧰 Services et annonces',prodGroup:'🛒 Produits du marché',noSvc:'Aucun service correspondant — essayez un autre mot ou ajoutez le vôtre gratuitement.',noProd:'Aucun produit correspondant au marché — soyez le premier à proposer le vôtre gratuitement.',view:'Voir',fromMarket:'🛒 Du marché — Marché en ligne de Madinat Nasr',related:'🧰 Services associés de la plateforme',shopProducts:'🛒 Produits de cette boutique au marché',stats:function(s,p){return 'Une seule plateforme : services et annonces + marché • Produits proposés : '+p+' • Services et annonces enregistrés : '+s;}}
+};
+function lang(){var v='ar';try{v=localStorage.getItem('nasrCityLang')||document.documentElement.lang||'ar';}catch(e){}return T[v]?v:'ar';}
+function t(){return T[lang()];}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function norm(s){return String(s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();}
+function digits(s){return String(s||'').replace(/\D/g,'').replace(/^20/,'').replace(/^0/,'');}
+var cache={products:null,services:null};
+function dbRef(){try{return (typeof db!=='undefined'&&db&&db.ref)?db:null;}catch(e){return null;}}
+function fetchNode(path){return new Promise(function(res){var d=dbRef();if(!d){res([]);return;}
+ try{d.ref(path).once('value').then(function(snap){var v=snap.val()||{};res(Object.keys(v).map(function(k){var x=v[k]||{};x._id=k;return x;}));}).catch(function(){res([]);});}catch(e){res([]);}});}
+function loadData(){if(cache.products&&cache.services)return Promise.resolve(cache);
+ return Promise.all([fetchNode('market'),fetchNode('services'),fetchNode('ads')]).then(function(r){
+  cache.products=r[0];cache.services=r[1].concat(r[2]);return cache;});}
+function build(){
+ if(document.getElementById('ncUni'))return;
+ var L=t();
+ var wrap=document.createElement('div');wrap.className='nc-uni';wrap.id='ncUni';
+ wrap.innerHTML=
+ '<div class="nc-uni-bar"><a class="nc-uni-brand" href="index.html"><img src="nasr-city-logo.webp" alt=""><span data-nc="brand">'+esc(L.brand)+'</span></a>'
+ +'<div class="nc-uni-meta"><span><span data-nc="visitors">'+esc(L.visitors)+'</span>: <b id="ncUniCount">—</b></span><a href="admin.html" data-nc="admin">'+esc(L.admin)+'</a></div></div>'
+ +'<nav class="nc-uni-switch" aria-label="أقسام المنصة">'
+ +'<a href="index.html" class="'+(isMarket?'':'on')+'" '+(isMarket?'':'aria-current="page"')+' data-nc="services">'+esc(L.services)+'</a>'
+ +'<a href="market.html" class="'+(isMarket?'on':'')+'" '+(isMarket?'aria-current="page"':'')+' data-nc="market">'+esc(L.market)+'</a></nav>'
+ +'<form class="nc-uni-search" id="ncUniForm"><input type="search" id="ncUniQ" data-nc-ph="ph" placeholder="'+esc(L.ph)+'" aria-label="بحث موحد">'
+ +'<select id="ncUniFilter" aria-label="نوع النتائج"><option value="all" data-nc="all">'+esc(L.all)+'</option><option value="svc" data-nc="svc">'+esc(L.svc)+'</option><option value="prod" data-nc="prod">'+esc(L.prod)+'</option></select>'
+ +'<button type="submit" data-nc="search">'+esc(L.search)+'</button>'
+ +'<button type="button" class="nc-uni-add" id="ncUniAdd" data-nc="add">'+esc(L.add)+'</button></form>'
+ +'<div class="nc-uni-results" id="ncUniResults" aria-live="polite"></div>'
+ +'<div class="nc-uni-stats" id="ncUniStats"></div>';
+ document.body.insertBefore(wrap,document.body.firstChild);handleAddParam();
+ var dlg=document.createElement('div');dlg.className='nc-uni-dialog';dlg.id='ncUniDialog';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
+ dlg.innerHTML='<div class="nc-uni-box"><h3 data-nc="addTitle">'+esc(L.addTitle)+'</h3>'
+ +'<button type="button" class="opt" id="ncAddSvc" data-nc="addSvc">'+esc(L.addSvc)+'</button>'
+ +'<button type="button" class="opt" id="ncAddProd" data-nc="addProd">'+esc(L.addProd)+'</button>'
+ +'<p class="note" data-nc="note">'+esc(L.note)+'</p>'
+ +'<button type="button" class="opt close" id="ncAddClose" data-nc="close">'+esc(L.close)+'</button></div>';
+ document.body.appendChild(dlg);
+ document.getElementById('ncUniAdd').onclick=function(){dlg.classList.add('open');};
+ document.getElementById('ncAddClose').onclick=function(){dlg.classList.remove('open');};
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.classList.remove('open');});
+ document.getElementById('ncAddSvc').onclick=function(){dlg.classList.remove('open');
+   if(!isMarket&&typeof openModal==='function'){openModal('serviceModal');}
+   else location.href='index.html?add=service';};
+ document.getElementById('ncAddProd').onclick=function(){dlg.classList.remove('open');
+   if(isMarket){var b=document.getElementById('addBtn');if(b)b.click();}
+   else location.href='market.html?add=product';};
+ document.getElementById('ncUniForm').addEventListener('submit',function(e){e.preventDefault();unifiedSearch();});
+ document.getElementById('ncUniQ').addEventListener('input',function(){if(this.value.trim().length>=2)unifiedSearch();});
+ unifiedCounter();loadData().then(function(c){renderStats(c);related(c);linkShops(c);});
+ handleAddParam();
+ document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&/lang/i.test(e.target.id||''))setTimeout(applyLang,60);});
+}
+function applyLang(){var L=t();
+ document.querySelectorAll('[data-nc]').forEach(function(el){var k=el.getAttribute('data-nc');if(L[k])el.textContent=L[k];});
+ document.querySelectorAll('[data-nc-ph]').forEach(function(el){el.placeholder=L.ph;});
+ if(cache.products)renderStats(cache);
+}
+function unifiedCounter(){
+ var d=dbRef();var el=document.getElementById('ncUniCount');if(!el)return;
+ if(!d){setTimeout(unifiedCounter,1500);return;}
+ try{
+  d.ref('stats/visits').on('value',function(snap){var v=snap.val();el.textContent=(typeof v==='number')?Math.floor(v).toLocaleString('ar-EG-u-nu-latn'):'—';},function(){});
+  if(isMarket){var counted=false;try{counted=sessionStorage.getItem('nasrcity_visit_counted')==='1';}catch(e){}
+   if(!counted){d.ref('stats/visits').transaction(function(cur){return ((typeof cur==='number'&&isFinite(cur)&&cur>=0)?Math.floor(cur):0)+1;},
+    function(err,committed){if(!err&&committed){try{sessionStorage.setItem('nasrcity_visit_counted','1');}catch(e){}}});}}
+ }catch(e){}
+}
+function renderStats(c){var el=document.getElementById('ncUniStats');if(el)el.textContent=t().stats(c.services.length,c.products.length);}
+function unifiedSearch(){
+ var q=norm(document.getElementById('ncUniQ').value);var f=document.getElementById('ncUniFilter').value;
+ var box=document.getElementById('ncUniResults');var L=t();
+ if(!q){box.innerHTML='';return;}
+ loadData().then(function(c){
+  var svc=c.services.filter(function(x){return norm((x.title||x.name||'')+' '+(x.category||'')+' '+(x.area||'')+' '+(x.description||'')).indexOf(q)>-1;}).slice(0,8);
+  // أدلة متخصصة إن وجدت في الصفحة
+  if(window.DIRECTORIES){window.DIRECTORIES.forEach(function(sec){(sec.items||[]).forEach(function(x){
+    if(svc.length<8&&norm((x.name||'')+' '+(x.type||'')+' '+(x.area||'')+' '+(sec.title||'')).indexOf(q)>-1)
+      svc.push({title:x.name,category:sec.title,area:x.area,phone:x.phone,_dir:true});});});}
+  var prod=c.products.filter(function(x){return norm((x.name||'')+' '+(x.category||'')+' '+(x.area||'')+' '+(x.description||'')).indexOf(q)>-1;}).slice(0,8);
+  var h='';
+  if(f!=='prod'){h+='<div class="nc-uni-group"><h3>'+esc(L.svcGroup)+' ('+svc.length+')</h3>'
+    +(svc.length?svc.map(function(x){return '<div class="nc-uni-item"><span><b>'+esc(x.title||x.name||'')+'</b> — '+esc(x.category||'')+(x.area?' • '+esc(x.area):'')+'</span><a href="index.html#services">'+esc(L.view)+'</a></div>';}).join('')
+    :'<div class="nc-uni-empty">'+esc(L.noSvc)+'</div>')+'</div>';}
+  if(f!=='svc'){h+='<div class="nc-uni-group"><h3>'+esc(L.prodGroup)+' ('+prod.length+')</h3>'
+    +(prod.length?prod.map(function(x){return '<div class="nc-uni-item"><span><b>'+esc(x.name||'')+'</b> — '+esc(x.price||'')+' جنيه'+(x.area?' • '+esc(x.area):'')+'</span><a href="market.html">'+esc(L.view)+'</a></div>';}).join('')
+    :'<div class="nc-uni-empty">'+esc(L.noProd)+'</div>')+'</div>';}
+  box.innerHTML=h;
+ });
+}
+function related(c){
+ var L=t();var sec=document.createElement('section');sec.className='nc-related';sec.id='ncRelated';
+ if(!isMarket){
+   var items=c.products.slice(-6).reverse();
+   sec.innerHTML='<h2>'+esc(L.fromMarket)+'</h2>'+(items.length?items.map(function(x){
+     return '<div class="nc-uni-item"><span><b>'+esc(x.name||'')+'</b> — '+esc(x.price||'')+' جنيه'+(x.area?' • '+esc(x.area):'')+'</span><a href="market.html">'+esc(L.view)+'</a></div>';}).join('')
+     :'<div class="nc-uni-empty">'+esc(L.noProd)+' <a href="market.html?add=product">'+esc(L.addProd)+'</a></div>');
+ }else{
+   var svcs=c.services.slice(-6).reverse();
+   sec.innerHTML='<h2>'+esc(L.related)+'</h2>'+(svcs.length?svcs.map(function(x){
+     return '<div class="nc-uni-item"><span><b>'+esc(x.title||x.name||'')+'</b> — '+esc(x.category||'')+(x.area?' • '+esc(x.area):'')+'</span><a href="index.html#services">'+esc(L.view)+'</a></div>';}).join('')
+     :'<div class="nc-uni-empty">'+esc(L.noSvc)+' <a href="index.html?add=service">'+esc(L.addSvc)+'</a></div>');
+ }
+ var footer=document.querySelector('footer');
+ if(footer&&footer.parentNode)footer.parentNode.insertBefore(sec,footer);else document.body.appendChild(sec);
+}
+function linkShops(c){
+ if(isMarket||!c.products.length)return;
+ var phones={};c.products.forEach(function(p){var d=digits(p.whatsapp||p.phone);if(d)phones[d]=1;});
+ document.querySelectorAll('.service,.ad-card').forEach(function(card){
+   if(card.querySelector('.nc-shop-products'))return;
+   var d=digits(card.textContent);
+   for(var ph in phones){if(ph.length>=9&&d.indexOf(ph)>-1){
+     var a=document.createElement('a');a.className='nc-shop-products';a.href='market.html';
+     a.textContent=t().shopProducts;a.style.cssText='display:inline-flex;margin:8px 0;padding:8px 16px;border-radius:999px;background:#065F46;color:#fff;font-weight:800;text-decoration:none';
+     card.appendChild(a);break;}}
+ });
+}
+function handleAddParam(){
+ var m=/[?&]add=(service|ad|product)/.exec(location.search);if(!m)return;
+ var tries=0;var iv=setInterval(function(){tries++;
+  if(m[1]==='product'&&isMarket){var b=document.getElementById('addBtn');if(b){b.click();clearInterval(iv);}}
+  else if(m[1]!=='product'&&!isMarket&&typeof openModal==='function'){openModal(m[1]==='ad'?'adModal':'serviceModal');clearInterval(iv);}
+  if(tries>10)clearInterval(iv);
+ },600);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+window.addEventListener('load',function(){build();handleAddParam();});
+window.NasrUnified={search:unifiedSearch,isMarket:isMarket,handleAddParam:handleAddParam,build:build};
+})();
+</script>
+<!-- ===== ثيم موحد منسجم وأزرار أدلة حضارية 2026-12-28 ===== -->
+<style id="nc-harmony-20261228">
+:root{--nc-bg:#F7F3E8;--nc-bg2:#F1EAD8;--nc-surface:#FFFDF7;--nc-primary:#065F46;--nc-primary-dark:#064E3B;--nc-gold:#C9A227;--nc-gold-soft:#F7ECC8;--nc-green-soft:#E4F0E6;--nc-border:#DDD2B8;--nc-text:#1F2937;--nc-muted:#5F6B66}
+html body{background:linear-gradient(180deg,var(--nc-bg),var(--nc-bg2))!important;color:var(--nc-text)}
+html body .card,html body .service,html body .ad-card,html body .dir-card,html body .doc-card,html body .car-card,html body .simple-card{background:var(--nc-surface)!important;border:1px solid var(--nc-border)!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(60,50,20,.06)!important}
+html body button,html body .btn,html body .btn2,html body .btn-ghost,html body .add-btn,html body .frame-btn,html body .chip,html body .cat-btn,html body .nav-pill a,html body .cta a,html body .svc-actions a,html body .svc-actions button,html body .dir-actions .btn,html body .cats button{
+ font-family:'AL-Mateen','ae_AlMateen',Tahoma,sans-serif!important;border-radius:12px!important;min-height:44px!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;white-space:nowrap!important;
+ padding:10px 16px!important;line-height:1.45!important;transition:background .18s ease,border-color .18s ease!important;box-shadow:none!important}
+html body .btn,html body .add-btn,html body button[type="submit"],html body .combo-search{background:var(--nc-primary)!important;background-image:none!important;color:#fff!important;border:1px solid var(--nc-primary-dark)!important}
+html body .btn-ghost,html body .chip,html body .cat-btn,html body .nav-pill a,html body .frame-btn,html body .cta a,html body .cats button{background:var(--nc-surface)!important;background-image:none!important;color:var(--nc-primary-dark)!important;border:1px solid var(--nc-border)!important}
+html body .frame-btn.tone-orange,html body .frame-btn.tone-gold{background:var(--nc-gold-soft)!important;color:#6b5410!important;border-color:var(--nc-gold)!important}
+html body .frame-btn.tone-blue,html body .frame-btn.tone-green{background:var(--nc-green-soft)!important;color:var(--nc-primary-dark)!important;border-color:#B9D6C0!important}
+html body button:hover,html body .btn:hover,html body .btn-ghost:hover,html body .frame-btn:hover,html body .chip:hover,html body .cat-btn:hover,html body .nav-pill a:hover,html body .cats button:hover{background:var(--nc-gold-soft)!important;background-image:none!important;color:var(--nc-primary-dark)!important;border-color:var(--nc-gold)!important;transform:none!important}
+html body .btn:hover,html body .add-btn:hover,html body button[type="submit"]:hover{background:var(--nc-primary-dark)!important;color:#fff!important}
+html body .nav-pill a.on,html body .cat-btn.on,html body .cats button.on{background:var(--nc-primary)!important;color:#fff!important;border-color:var(--nc-gold)!important;outline:none!important}
+html body button:focus-visible,html body a:focus-visible,html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible{outline:3px solid var(--nc-gold)!important;outline-offset:2px!important}
+html body input,html body select,html body textarea{background:#FAF7EE!important;border:1px solid var(--nc-border)!important;border-radius:12px!important;color:var(--nc-text)!important;min-height:44px}
+html body .svc-name,html body .service h3,html body .ad-card h3,html body .dir-card h3,html body .name{color:var(--nc-primary-dark)!important;background:var(--nc-gold-soft)!important;border:1px solid var(--nc-gold)!important;border-radius:12px!important;padding:8px 12px!important}
+html body footer{background:linear-gradient(180deg,#EFE7D3,#EAE1CC)!important;border-top:2px solid var(--nc-gold)!important}
+/* أزرار الأدلة الحضارية: شبكة منتظمة موحدة */
+html body .dir-nav{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))!important;gap:10px!important;margin:14px 0!important}
+html body .dir-nav a{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:54px!important;min-height:54px!important;box-sizing:border-box!important;padding:8px 12px!important;border-radius:14px!important;background:linear-gradient(180deg,#FFFDF7,#F7F1DE)!important;background-image:linear-gradient(180deg,#FFFDF7,#F7F1DE)!important;border:1px solid var(--nc-border)!important;color:var(--nc-primary-dark)!important;font-family:'AL-Mateen','ae_AlMateen',Tahoma,sans-serif!important;font-size:16px!important;font-weight:700!important;line-height:1.4!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(60,50,20,.05)!important}
+html body .dir-nav a:hover{background:var(--nc-gold-soft)!important;background-image:none!important;border-color:var(--nc-gold)!important;color:var(--nc-primary-dark)!important}
+html body .dir-nav a.nc-dir-on{background:var(--nc-primary)!important;background-image:none!important;color:#fff!important;border-color:var(--nc-gold)!important}
+@media(max-width:640px){html body .dir-nav{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))!important;gap:8px!important}html body .dir-nav a{height:50px!important;min-height:50px!important;font-size:14px!important;padding:7px 8px!important}}
+body.dark{background:linear-gradient(180deg,#0B241C,#081B15)!important;color:#F3ECD7!important}
+body.dark .card,body.dark .service,body.dark .ad-card,body.dark .dir-card,body.dark .doc-card,body.dark .car-card,body.dark .simple-card{background:#123128!important;border-color:#24503F!important;color:#F3ECD7!important}
+body.dark .btn-ghost,body.dark .chip,body.dark .cat-btn,body.dark .nav-pill a,body.dark .frame-btn,body.dark .cta a,body.dark .cats button{background:#123128!important;color:#F3ECD7!important;border-color:#24503F!important}
+body.dark .dir-nav a{background:linear-gradient(180deg,#14362A,#102B21)!important;color:#F3ECD7!important;border-color:#24503F!important}
+body.dark .dir-nav a:hover{background:#1B4636!important;color:#fff!important;border-color:var(--nc-gold)!important}
+body.dark .dir-nav a.nc-dir-on{background:var(--nc-primary)!important;color:#fff!important}
+body.dark input,body.dark select,body.dark textarea{background:#0E2A20!important;color:#F3ECD7!important;border-color:#24503F!important}
+body.dark footer{background:linear-gradient(180deg,#102B21,#0B241C)!important}
+</style>
+<script id="nc-dir-active-20261228">
+(function(){function bind(){document.querySelectorAll('.dir-nav a').forEach(function(a){
+ if(a.dataset.ncBound)return;a.dataset.ncBound='1';
+ a.addEventListener('click',function(){document.querySelectorAll('.dir-nav a.nc-dir-on').forEach(function(x){x.classList.remove('nc-dir-on');x.removeAttribute('aria-current');});
+  a.classList.add('nc-dir-on');a.setAttribute('aria-current','true');});});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){bind();setTimeout(bind,800);});
+ else{bind();setTimeout(bind,800);}})();
+</script>
 </body>
 </html>
