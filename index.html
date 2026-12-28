@@ -2225,12 +2225,13 @@ Object.keys(_counts).forEach(function(cat){if(_present.indexOf(cat)===-1)_presen
 _present.sort(function(a,b){return (_counts[b]-_counts[a])||a.localeCompare(b,"ar");});
 ["الكل"].concat(_present).forEach(function(cat){
 var b=document.createElement("button"); b.type="button"; b.className="cat-btn"+(cat===activeCat?" on":"");
-b.style.borderColor="#0f766e"; b.style.background="#ecfdf5";
+b.dataset.cat=cat; b.setAttribute("aria-pressed",cat===activeCat?"true":"false");
 var _n=cat==="الكل"?(typeof services!=="undefined"?services.length:0):_counts[cat];
-b.innerHTML="<span class='cat-name'>"+cat+" <bdi dir=\"ltr\">("+_n+")</bdi></span>";
+var _icon=(CAT_STYLE[cat]&&CAT_STYLE[cat][0])||"📌";
+b.innerHTML="<span class='cat-icon' aria-hidden='true'>"+_icon+"</span><span class='cat-name'>"+cat+" <bdi dir=\"ltr\">("+_n+")</bdi></span>";
 b.onclick=function(){activeCat=cat; fillCats(); render(); updateUrl();}; c.appendChild(b);
 });
-if(_present.length<CATS.length){var _all=document.createElement("button");_all.type="button";_all.className="cat-btn";_all.innerHTML="<span class='cat-name'>كل التصنيفات ("+CATS.length+") — الفارغة في نموذج الإضافة</span>";_all.onclick=function(){var sel=document.getElementById("catSelect");openModal("serviceModal");if(sel)sel.focus();};c.appendChild(_all);}
+if(_present.length<CATS.length){var _all=document.createElement("button");_all.type="button";_all.className="cat-btn";_all.dataset.cat="__all_categories__";_all.innerHTML="<span class='cat-icon' aria-hidden='true'>📚</span><span class='cat-name'>كل التصنيفات ("+CATS.length+") — الفارغة في نموذج الإضافة</span>";_all.onclick=function(){var sel=document.getElementById("catSelect");openModal("serviceModal");if(sel)sel.focus();};c.appendChild(_all);}
 var s=document.getElementById("catSelect"); var _prev=s.value; s.innerHTML="";
 var _ph=document.createElement("option"); _ph.value=""; _ph.textContent="اختر التصنيف"; _ph.disabled=true; _ph.selected=true; s.appendChild(_ph);
 CATS.forEach(function(cat){var o=document.createElement("option"); o.value=cat; o.textContent=cat; s.appendChild(o);});
@@ -6962,6 +6963,22 @@ html body #wisdomFrame#wisdomFrame#wisdomFrame #wisdomMin{inset-inline-start:8px
 html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open{inset:auto auto 12px 12px!important;bottom:12px!important;left:12px!important;right:auto!important;width:min(264px,calc(100vw - 24px))!important;max-width:min(264px,calc(100vw - 24px))!important}
 @media(max-width:1023px){html body #navPill .nav-main,html body #navPill .nav-more{grid-template-columns:repeat(3,minmax(0,1fr))!important}html body footer .our-sites .os-btns,html body .os-btns{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:640px){html body #navPill .nav-main,html body #navPill .nav-more{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}html body footer .our-sites .os-btns,html body .os-btns{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body footer .our-sites a.os-btn,html body .os-btns .os-btn{height:58px!important;min-height:58px!important;max-height:58px!important;font-size:12.5px!important}html body #wisdomFrame#wisdomFrame#wisdomFrame{inset:auto auto 8px 8px!important;bottom:8px!important;left:8px!important;max-width:min(224px,calc(100vw - 16px))!important}html body #wisdomFrame#wisdomFrame#wisdomFrame#wisdomFrame.wisdom-open{inset:auto auto 8px 8px!important;bottom:8px!important;left:8px!important;width:min(248px,calc(100vw - 16px))!important;max-width:min(248px,calc(100vw - 16px))!important}}
+</style>
+<style id="nc-cat-buttons-20261228">
+/* أزرار تصنيفات الخدمات: كبسولية أيقونة التصنيف الأصلية ثم المسمى، نشط ذهبي كالأدلة */
+html body #cats#cats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+html body #cats#cats .cat-btn.cat-btn{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;padding:7px 14px!important;box-sizing:border-box!important;border-radius:999px!important;background:linear-gradient(180deg,#fffef9,#fffdf7)!important;background-image:linear-gradient(180deg,#fffef9,#fffdf7)!important;color:#064e3b!important;border:1.5px solid #e3cf8a!important;box-shadow:0 3px 10px rgba(60,50,20,.06)!important;font-size:14px!important;font-weight:700!important;line-height:1.32!important;text-align:center!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:break-word!important;text-overflow:clip!important;transform:none!important}
+html body #cats#cats .cat-btn.cat-btn:hover{background:#f7ecc8!important;background-image:none!important;color:#064e3b!important;border-color:#c9a227!important;transform:none!important}
+html body #cats#cats .cat-btn.cat-btn.on,html body #cats#cats .cat-btn.cat-btn.active{background:linear-gradient(180deg,#e7c65a,#d4af37)!important;background-image:linear-gradient(180deg,#e7c65a,#d4af37)!important;color:#3d2f05!important;border:1.5px solid #b8912a!important;border-bottom:1.5px solid #b8912a!important;outline:none!important;box-shadow:0 4px 14px rgba(201,162,39,.28)!important;font-weight:800!important}
+html body #cats#cats .cat-btn.cat-btn:focus-visible{outline:3px solid #c9a227!important;outline-offset:2px!important}
+html body #cats#cats .cat-btn .cat-icon{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;margin:0!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;font-size:1.15em!important;line-height:1!important}
+html body #cats#cats .cat-btn .cat-name{min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;text-overflow:clip!important;line-height:1.32!important}
+html body #cats#cats .cat-btn .cat-name bdi{white-space:nowrap!important}
+html body.dark #cats#cats .cat-btn.cat-btn{background:#14362a!important;background-image:none!important;color:#f3ecd7!important;border-color:#24503f!important}
+html body.dark #cats#cats .cat-btn.cat-btn:hover{background:#1b4636!important;background-image:none!important;color:#fff!important;border-color:#c9a227!important}
+html body.dark #cats#cats .cat-btn.cat-btn.on,html body.dark #cats#cats .cat-btn.cat-btn.active{background:linear-gradient(180deg,#e7c65a,#c9a227)!important;background-image:linear-gradient(180deg,#e7c65a,#c9a227)!important;color:#3d2f05!important;border-color:#e7c65a!important}
+@media(max-width:1023px){html body #cats#cats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:640px){html body #cats#cats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body #cats#cats .cat-btn.cat-btn{height:60px!important;min-height:60px!important;max-height:60px!important;padding:6px 9px!important;font-size:12.5px!important;line-height:1.3!important}}
 </style>
 </body>
 </html>
