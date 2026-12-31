@@ -7105,7 +7105,8 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
   var banner=document.getElementById("featuredBanner");
   if(!banner)return;
   var track=document.getElementById("bannerTrack");
-  var hovered=false, dragging=false, swipeBlockUntil=0, animating=false;
+  var hovered=false, dragging=false, swipeBlockUntil=0, animating=false, loopTimer=null;
+  /* نسخ مطابقة قبل الكروت وبعدها: قبلها يملأ الصندوق عند الرجوع للأول، وبعدها يملؤه عند تجاوز الأخير */
   var CLONES=3;
   function visibleCount(){
     var w=window.innerWidth||1024;
@@ -7118,18 +7119,25 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     return card.getBoundingClientRect().width+gap;
   }
   function reduced(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
-  /* الموضع: المسار row-reverse، وزيادة translateX تحرّكه يميناً فيدخل الجديد من اليسار ويخرج القديم من اليمين */
+  /* الموضع: المسار row-reverse، وزيادة translateX تحرّكه يميناً فيدخل الجديد من اليسار ويخرج القديم من اليمين.
+     ترتيب DOM: نسخ آخر CLONES ثم الكروت الحقيقية ثم نسخ أول CLONES، فيقع الكارت الحالي
+     عند الموضع CLONES+bannerIndex، والظاهر من اليسار لليمين هو الحالي ثم السابق فالأسبق (بلفّ).
+     بهذا يبقى الصندوق ممتلئاً دائماً: عند bannerIndex=0 تملأ نسخ النهاية الثلثين،
+     وعند bannerIndex=n تطابق نسخ البداية موضع الصفر تماماً فيتم الرجوع بلا وميض. */
   function applyTransform(animate){
     if(!track)return;
-    var n=bannerSlides.length, step=stepPx();
+    var n=bannerSlides.length, step=stepPx(), v=visibleCount();
     if(!n||!step)return;
     track.style.transition=(animate&&!reduced())?"transform .8s ease":"none";
-    var x=-(n-visibleCount()-bannerIndex)*step;
+    var x=(CLONES+bannerIndex-v+1)*step;
     track.style.transform="translateX("+x+"px)";
+    var cur=((bannerIndex%n)+n)%n;
+    var visible={};
+    for(var k=0;k<v;k++)visible[((cur-k)%n+n)%n]=true;
     var cards=track.querySelectorAll("[data-banner-slide]");
     cards.forEach(function(el,j){
-      var real=j<n?j:j-n;
-      var on=real>=bannerIndex%Math.max(n,1)&&real<bannerIndex%Math.max(n,1)+visibleCount();
+      var real=((j-CLONES)%n+n)%n;
+      var on=!!visible[real]&&!el.hasAttribute("data-banner-clone");
       el.classList.toggle("active",!!on);
       el.setAttribute("aria-hidden",on?"false":"true");
     });
@@ -7137,8 +7145,9 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
   window.showBannerSlide=function(i){
     var n=bannerSlides.length;
     if(!n)return;
+    if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
     if(i<0){
-      /* السابق من الأولى: قفزة غير مرئية لنسخ النهاية ثم انزلاق عكسي يدوي */
+      /* السابق من الأولى: قفزة غير مرئية لموضع نسخ البداية المطابق للصفر ثم انزلاق عكسي يدوي */
       bannerIndex=n; applyTransform(false);
       void track.offsetWidth;
       bannerIndex=n-1; applyTransform(true);
@@ -7147,11 +7156,14 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     bannerIndex=i;
     applyTransform(true);
     if(bannerIndex>=n){
-      /* بعد اكتمال الانزلاق للنسخ المطابقة نرجع للأصل بلا انتقال ولا وميض */
+      /* بعد اكتمال الانزلاق للنسخ المطابقة نرجع للأصل بلا انتقال ولا وميض ولا فراغ */
       animating=true;
-      setTimeout(function(){
-        bannerIndex=bannerIndex-n;
-        applyTransform(false);
+      loopTimer=setTimeout(function(){
+        loopTimer=null;
+        if(bannerIndex>=n){
+          bannerIndex=bannerIndex-n;
+          applyTransform(false);
+        }
         animating=false;
       },reduced()?0:820);
     }
@@ -7199,11 +7211,17 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     var dots=document.getElementById("bannerDots");
     if(!track)return;
     var cards=bannerSlides.map(window.bannerSlideHtml);
-    var clones=cards.slice(0,Math.min(CLONES,cards.length)).map(function(h){
-      return h.replace("data-banner-slide","data-banner-slide data-banner-clone aria-hidden='true'");
-    });
-    track.innerHTML=cards.concat(clones).join("");
+    var n=cards.length;
+    function cloneAt(idx){
+      return cards[((idx%n)+n)%n].replace("data-banner-slide","data-banner-slide data-banner-clone aria-hidden='true'");
+    }
+    /* قبل الكروت: نسخ آخر CLONES (تملأ الصندوق عند الرجوع للأول) — وبعدها: نسخ أول CLONES (لتجاوز الأخير) */
+    var before=[], after=[];
+    for(var c=0;c<CLONES;c++){before.push(cloneAt(n-CLONES+c));after.push(cloneAt(c));}
+    track.innerHTML=before.concat(cards,after).join("");
+    track.querySelectorAll("[data-banner-clone] a,[data-banner-clone] button").forEach(function(el){el.setAttribute("tabindex","-1");});
     if(dots)dots.innerHTML="";
+    if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
     if(bannerIndex>=bannerSlides.length)bannerIndex=0;
     applyTransform(false);
     window.startBannerAuto();
