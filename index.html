@@ -2640,7 +2640,7 @@ var FeaturedSlider=(function(){
   var CYCLES_BEFORE=2, DELAY=5000, ANIM=820;
   function n(){return slides.length;}
   function mod(a,m){return ((a%m)+m)%m;}
-  function reduced(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}
+  /* بطلب صلاح: الحركة التلقائية تعمل دائماً بلا بوابة تقليل حركة. */
   function visibleCount(){var w=window.innerWidth||1024;return w<768?1:(w<1024?2:3);}
   function stepPx(){
     var w=banner?banner.clientWidth:0, v=visibleCount(), gap=v===1?0:20;
@@ -2651,7 +2651,7 @@ var FeaturedSlider=(function(){
     if(p>n()||p<0){p=mod(p,n());animate=false;}
     index=mod(p,n());
     var step=stepPx(); if(!step)return;
-    track.style.transition=(animate&&!reduced())?"transform .8s ease":"none";
+    track.style.transition=animate?"transform .8s ease":"none";
     track.style.transform="translateX("+((p-CYCLES_BEFORE*n())*step)+"px)";
     var v=visibleCount(), k0=CYCLES_BEFORE*n()-p, kids=track.children;
     for(var j=0;j<kids.length;j++){
@@ -2677,17 +2677,20 @@ var FeaturedSlider=(function(){
     snapTimer=setTimeout(function(){
       snapTimer=null;
       if(n()&&p>=n()){p=mod(p,n());draw(false);}
-    },reduced()?0:ANIM);
+    },ANIM);
   }
   function stop(){
     if(timer){clearTimeout(timer);timer=null;}
   }
   function schedule(){
     stop();
-    if(hovered||dragging||reduced()||n()<2)return;
+    /* مزامنة علم hover مع الواقع حتى لا يعلق المؤقّت إن فات mouseleave
+       (إعادة بناء الشرائح تحت المؤشر أو hover ابتدائي عند الفتح). */
+    if(hovered&&banner&&banner.matches&&!banner.matches(":hover"))hovered=false;
+    if(hovered||dragging||n()<2)return;
     timer=setTimeout(function(){
       timer=null;
-      go(1);
+      try{go(1);}catch(e){schedule();}
     },DELAY);
   }
   function go(delta){
@@ -2762,10 +2765,11 @@ var FeaturedSlider=(function(){
     window.addEventListener("pointercancel",endPointer,true);
     window.addEventListener("resize",function(){normalizePending();draw(false);});
     document.addEventListener("visibilitychange",function(){
-      if(document.hidden)stop();
-      else{dragging=false;startX=null;startId=null;schedule();}
+      /* بلا شرط ظهور: لا إيقاف عند إخفاء الصفحة، واستئناف فوري عند عودتها. */
+      if(!document.hidden){dragging=false;startX=null;startId=null;schedule();}
     });
     window.addEventListener("pageshow",function(){dragging=false;startX=null;startId=null;schedule();});
+    window.addEventListener("blur",function(){dragging=false;startX=null;startId=null;schedule();});
     update(true);
   }
   return {
@@ -7199,7 +7203,8 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
  html body .banner#featuredBanner .banner-arrow{opacity:.9}
 }
 @media(prefers-reduced-motion:reduce){
- html body .banner#featuredBanner .banner-track{transition:none!important}
+ /* بطلب صلاح: انتقال صندوق الإعلانات يعمل رغم تقليل الحركة */
+ html body .banner#featuredBanner .banner-track{transition:transform .8s ease!important}
 }
 </style>
 </body>
