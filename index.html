@@ -7118,8 +7118,8 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
   }
   function stepPx(){
     var card=track&&track.querySelector("[data-banner-slide]");
-    var gap=0;
-    if(track){var cs=window.getComputedStyle(track);gap=parseFloat(cs.columnGap||cs.gap)||0;}
+    var gap=(window.innerWidth||1024)<768?0:20;
+    if(track){var cs=window.getComputedStyle(track);var g=parseFloat(cs.columnGap||cs.gap);if(!isNaN(g))gap=g;}
     var w=card?card.getBoundingClientRect().width:0;
     if(!w&&banner){
       /* احتياطي إن قيس الكارت صفراً لحظياً (خط/صورة لم تستقر) حتى لا تتجمد الحركة بصرياً */
@@ -7136,7 +7136,10 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     var n=bannerSlides.length, step=stepPx(), v=visibleCount();
     if(!n||!step)return;
     track.style.transition=animate?"transform .8s ease":"none";
-    var x=(CLONES+bannerIndex-v+1)*step;
+    /* حارس إمداد النسخ: لا يتجاوز الموضع المرئي آخر موضع ممتلئ (n) ولا يسبق الصفر،
+       فلا يظهر ثلث فارغ مهما تعددت نداءات التقدم داخل نافذة اللفة */
+    var eff=Math.max(0,Math.min(bannerIndex,n));
+    var x=(CLONES+eff-v+1)*step;
     track.style.transform="translateX("+x+"px)";
     var cur=((bannerIndex%n)+n)%n;
     var visible={};
@@ -7159,6 +7162,17 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
       bannerIndex=n-1; applyTransform(true);
       return;
     }
+    /* تطبيع ذاتي قبل تجاوز إمداد النسخ: إن كنا عند موضع اللفة (n) وجاء تقدم آخر
+       قبل أن يطلق مؤقّت الرجوع (سهم سريع/مؤقّت يتيم/إعادة رسم)، نرجع صامتاً
+       للموضع المطابق بصرياً (0) أولاً ثم نتقدم، فلا يصل المؤشر أبداً إلى n+3
+       حيث ينفد إمداد النسخ ويظهر الفراغ التدريجي */
+    if(bannerIndex>=n&&i>bannerIndex){
+      var delta=i-bannerIndex;
+      bannerIndex=bannerIndex-n; applyTransform(false);
+      void track.offsetWidth;
+      i=bannerIndex+delta;
+    }
+    if(i>n)i=n;
     bannerIndex=i;
     applyTransform(true);
     if(bannerIndex>=n){
@@ -7176,7 +7190,10 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     nextAt=0;
   };
   function tick(){
-    bannerTimer=null; nextAt=0;
+    /* إلغاء المؤقّت المعلق فعلاً قبل تصفيره: تصفيره وحده كان يترك مؤقّتاً يتيماً
+       يطلق لاحقاً فيتعدد التقدم داخل نافذة اللفة ويتجاوز المؤشر إمداد النسخ */
+    if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null;}
+    nextAt=0;
     if(hovered||dragging){window.startBannerAuto();return;}
     if(bannerSlides.length>=2)window.showBannerSlide(bannerIndex+1);
     window.startBannerAuto();
