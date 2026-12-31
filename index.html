@@ -2509,7 +2509,7 @@ if(dbReady){
   listen("inquiries",function(a){inquiries=a;});
   db.ref("comments").on("value",function(snap){var v=snap.val()||{}; comments=Object.keys(v).map(function(k){var o=v[k]; o._id=k; return o;}).reverse(); updateCommentsUI();});
   db.ref("news").on("value",function(snap){var v=snap.val(); if(v){NEWS=Object.keys(v).map(function(k){return v[k].text||v[k];});} fillTicker();});
-  db.ref("settings/heroImage").on("value",function(snap){customHeroImage=snap.val()||""; bannerSignature=""; if(typeof updateBanner==="function")updateBanner(true);});
+  db.ref("settings/heroImage").on("value",function(snap){customHeroImage=snap.val()||""; if(typeof updateBanner==="function")updateBanner(true);});
   db.ref("settings/logoImage").on("value",function(snap){var v=snap.val(); if(v){document.getElementById("logoImg").src=v;}});
   db.ref("settings/texts").on("value",function(snap){var v=snap.val()||{};
     if(v.siteTitle)document.getElementById("siteTitle").textContent=v.siteTitle;
@@ -2585,7 +2585,6 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
 
 /* البانر المتحرك: لوحة المعالم ثم الإعلانات المميزة أو الأحدث */
 var customHeroImage="";
-var bannerSlides=[], bannerIndex=0, bannerTimer=null, bannerPaused=false, bannerSignature="";
 function isFeaturedAd(a){return !!(a&&(a.featured===true||a.featured==="true"||a.featured==="on"||a.featured==="1"||a.featured==="نعم"||a.pinned===true||a.pinned==="true"));}
 function bannerAdList(){
   var sorted=(ads||[]).slice().sort(function(x,y){return String(y.createdAt||"").localeCompare(String(x.createdAt||""));});
@@ -2604,7 +2603,7 @@ function bannerSlideHtml(slide,i){
     var img=customHeroImage
       ? "<img class='banner-img' src='"+escHtml(customHeroImage)+"' alt='لوحة معالم مدينة نصر'>"
       : "<picture><source srcset='nasr-city-landmarks.webp' type='image/webp'><img class='banner-img' src='nasr-city-landmarks.jpg' alt='لوحة معالم مدينة نصر: مدينة نصر، قلب القاهرة النابض' width='1344' height='756' "+(i===0?"fetchpriority='high'":"loading='lazy'")+"></picture>";
-    return "<div class='banner-slide banner-landmark' data-banner-slide>"+img+"</div>";
+    return "<div class='banner-slide banner-landmark' data-banner-slide>"+img+"<div class='banner-card-shade'></div><div class='banner-content'><span class='banner-badge'>📍 مدينة نصر</span><h3>لوحة معالم مدينة نصر</h3></div></div>";
   }
   if(slide.type==="intro"){
     return "<div class='banner-slide banner-text-slide tone-"+slide.tone+"' data-banner-slide><div class='banner-big-icon' aria-hidden='true'>"+slide.icon+"</div>"
@@ -2623,57 +2622,161 @@ function bannerSlideHtml(slide,i){
     +(a.area?"<div class='banner-area'>📍 "+escHtml(a.area)+"</div>":"")
     +actions+"</div>";
   if(a.image){
-    return "<div class='banner-slide' data-banner-slide><img class='banner-ad-img' src='"+escHtml(a.image)+"' alt='"+escHtml(a.title||"صورة الإعلان")+"' loading='lazy'></div>";
+    return "<div class='banner-slide' data-banner-slide><img class='banner-ad-img' src='"+escHtml(a.image)+"' alt='"+escHtml(a.title||"صورة الإعلان")+"' loading='lazy'><div class='banner-card-shade'></div>"+content+"</div>";
   }
   return "<div class='banner-slide banner-text-slide tone-"+(i%5)+"' data-banner-slide><div class='banner-big-icon' aria-hidden='true'>📢</div>"+content+"</div>";
 }
-function showBannerSlide(i){
-  if(!bannerSlides.length)return;
-  bannerIndex=(i+bannerSlides.length)%bannerSlides.length;
-  document.querySelectorAll("[data-banner-slide]").forEach(function(el,j){el.classList.toggle("active",j===bannerIndex); el.setAttribute("aria-hidden",j===bannerIndex?"false":"true");});
-  document.querySelectorAll(".banner-dot").forEach(function(el,j){el.classList.toggle("active",j===bannerIndex); el.setAttribute("aria-current",j===bannerIndex?"true":"false");});
-}
-function stopBannerAuto(){if(bannerTimer){clearInterval(bannerTimer);bannerTimer=null;}}
-function startBannerAuto(){
-  stopBannerAuto();
-  if(bannerPaused||bannerSlides.length<2)return;
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  bannerTimer=setInterval(function(){showBannerSlide(bannerIndex+1);},9000);
-}
-function updateBanner(force){
-  var adSlides=bannerAdList();
-  var sig=customHeroImage+"|"+adSlides.map(function(x){var a=x.ad;return [a._id||"",a.title||"",a.description||"",a.area||"",a.phone||"",a.whatsapp||"",a.image||"",isFeaturedAd(a)?1:0,a.createdAt||""].join("~");}).join("|");
-  if(!force&&sig===bannerSignature&&bannerSlides.length)return;
-  bannerSignature=sig;
-  bannerSlides=[{type:"landmark"}].concat(adSlides.length?adSlides:bannerIntroSlides());
-  var track=document.getElementById("bannerTrack"), dots=document.getElementById("bannerDots");
-  if(!track||!dots)return;
-  track.innerHTML=bannerSlides.map(bannerSlideHtml).join("");
-  dots.innerHTML=bannerSlides.map(function(_,j){return "<button type='button' class='banner-dot' aria-label='الذهاب إلى الشريحة "+(j+1)+"' onclick='showBannerSlide("+j+");startBannerAuto()'></button>";}).join("");
-  showBannerSlide(Math.min(bannerIndex,bannerSlides.length-1));
-  startBannerAuto();
-}
-(function initBanner(){
-  var banner=document.getElementById("featuredBanner"); if(!banner)return;
-  document.getElementById("bannerPrev").addEventListener("click",function(){showBannerSlide(bannerIndex-1);startBannerAuto();});
-  document.getElementById("bannerNext").addEventListener("click",function(){showBannerSlide(bannerIndex+1);startBannerAuto();});
-  function pause(){bannerPaused=true;stopBannerAuto();}
-  function resume(){bannerPaused=false;startBannerAuto();}
-  banner.addEventListener("mouseenter",pause); banner.addEventListener("mouseleave",resume);
-  banner.addEventListener("focusin",pause); banner.addEventListener("focusout",resume);
-  banner.addEventListener("touchstart",pause,{passive:true}); banner.addEventListener("touchend",function(){setTimeout(resume,2500);},{passive:true});
-  document.addEventListener("visibilitychange",function(){if(document.hidden)stopBannerAuto();else startBannerAuto();});
-  var startX=null;
-  banner.addEventListener("pointerdown",function(e){startX=e.clientX;});
-  banner.addEventListener("pointerup",function(e){
-    if(startX===null)return;
-    var dx=e.clientX-startX; startX=null;
-    if(Math.abs(dx)<45)return;
-    /* في الاتجاه العربي: السحب لليسار يعني التالي، ولليمين يعني السابق */
-    showBannerSlide(bannerIndex+(dx<0?1:-1)); startBannerAuto();
-  });
-  updateBanner(true);
+/* ===== محرك إعلانات مدينة نصر المميزة الوحيد =====
+   مالك وحيد للمؤشر والمؤقّت والتحويل. لا محرك آخر ولا مراقب يقظة.
+   التسلسل في المسار تنازلي modulo (…2,1,0,n-1,n-2…) مكرر دورات كافية،
+   والموضع الفيزيائي p في [0,n] والمؤشر المنطقي دائماً p modulo n قبل أي رسم،
+   فكل رسم نافذته ممتلئة 3/2/1 ويستحيل تجاوز إمداد الكروت مهما تعددت النداءات.
+   زيادة p تحرّك المسار يميناً: الجديد يدخل من اليسار والقديم يخرج من اليمين. */
+var FeaturedSlider=(function(){
+  var banner=document.getElementById("featuredBanner");
+  var track=document.getElementById("bannerTrack");
+  var slides=[], index=0, p=0, timer=null, snapTimer=null;
+  var hovered=false, dragging=false, signature="", startX=null, startId=null;
+  var CYCLES_BEFORE=2, DELAY=5000, ANIM=820;
+  function n(){return slides.length;}
+  function mod(a,m){return ((a%m)+m)%m;}
+  function reduced(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}
+  function visibleCount(){var w=window.innerWidth||1024;return w<768?1:(w<1024?2:3);}
+  function stepPx(){
+    var w=banner?banner.clientWidth:0, v=visibleCount(), gap=v===1?0:20;
+    return w?((w-gap*(v-1))/v)+gap:0;
+  }
+  function draw(animate){
+    if(!track||!n())return;
+    if(p>n()||p<0){p=mod(p,n());animate=false;}
+    index=mod(p,n());
+    var step=stepPx(); if(!step)return;
+    track.style.transition=(animate&&!reduced())?"transform .8s ease":"none";
+    track.style.transform="translateX("+((p-CYCLES_BEFORE*n())*step)+"px)";
+    var v=visibleCount(), k0=CYCLES_BEFORE*n()-p, kids=track.children;
+    for(var j=0;j<kids.length;j++){
+      var on=j>=k0&&j<k0+v;
+      kids[j].classList.toggle("active",on);
+      kids[j].setAttribute("aria-hidden",on?"false":"true");
+      var focusables=kids[j].querySelectorAll("a,button");
+      for(var f=0;f<focusables.length;f++)focusables[f].setAttribute("tabindex",on?"0":"-1");
+    }
+    var dots=document.querySelectorAll(".banner-dot");
+    for(var d=0;d<dots.length;d++){
+      dots[d].classList.toggle("active",d===index);
+      dots[d].setAttribute("aria-current",d===index?"true":"false");
+    }
+  }
+  function clearSnap(){if(snapTimer){clearTimeout(snapTimer);snapTimer=null;}}
+  function normalizePending(){
+    clearSnap();
+    if(n()&&p>=n()){p=mod(p,n());draw(false);if(track)void track.offsetWidth;}
+  }
+  function scheduleSnap(){
+    clearSnap();
+    snapTimer=setTimeout(function(){
+      snapTimer=null;
+      if(n()&&p>=n()){p=mod(p,n());draw(false);}
+    },reduced()?0:ANIM);
+  }
+  function stop(){
+    if(timer){clearTimeout(timer);timer=null;}
+  }
+  function schedule(){
+    stop();
+    if(hovered||dragging||reduced()||n()<2)return;
+    timer=setTimeout(function(){
+      timer=null;
+      go(1);
+    },DELAY);
+  }
+  function go(delta){
+    if(n()<1)return;
+    normalizePending();
+    if(delta===1){
+      p+=1; draw(true);
+      if(p>=n())scheduleSnap();
+    }else if(delta===-1){
+      if(p===0){p=n();draw(false);if(track)void track.offsetWidth;}
+      p-=1; draw(true);
+    }else{
+      p=mod(index+delta,n()); draw(false);
+    }
+    schedule();
+  }
+  function show(i){
+    if(!n()||typeof i!=="number"||!isFinite(i))return;
+    normalizePending();
+    var target=mod(Math.round(i),n());
+    if(n()>1&&target===mod(index+1,n()))go(1);
+    else if(n()>2&&target===mod(index-1,n()))go(-1);
+    else{p=target;draw(false);schedule();}
+  }
+  function rebuild(nextSlides,sig){
+    stop(); clearSnap();
+    slides=nextSlides; signature=sig;
+    index=n()?mod(index,n()):0; p=index;
+    if(!track)return;
+    if(!n()){track.innerHTML="";return;}
+    var cards=slides.map(bannerSlideHtml);
+    var total=(CYCLES_BEFORE+2)*n()+3, html=[];
+    for(var k=0;k<total;k++){
+      var real=mod(-k,n());
+      html.push(cards[real].replace("data-banner-slide","data-banner-slide data-real-index='"+real+"'"));
+    }
+    track.innerHTML=html.join("");
+    var dots=document.getElementById("bannerDots");
+    if(dots)dots.innerHTML="";
+    draw(false);
+    schedule();
+  }
+  function update(force){
+    var adSlides=bannerAdList();
+    var sig=customHeroImage+"|"+adSlides.map(function(x){var a=x.ad;return [a._id||"",a.title||"",a.description||"",a.area||"",a.phone||"",a.whatsapp||"",a.image||"",isFeaturedAd(a)?1:0,a.createdAt||""].join("~");}).join("|");
+    if(!force&&sig===signature&&n()&&track&&track.children.length){
+      if(!timer)schedule();
+      return;
+    }
+    rebuild([{type:"landmark"}].concat(adSlides.length?adSlides:bannerIntroSlides()),sig);
+  }
+  if(banner&&track){
+    banner.setAttribute("data-engine-version","20270101-single");
+    var prev=document.getElementById("bannerPrev"), next=document.getElementById("bannerNext");
+    if(prev)prev.addEventListener("click",function(){go(-1);});
+    if(next)next.addEventListener("click",function(){go(1);});
+    banner.addEventListener("mouseenter",function(){hovered=true;stop();});
+    banner.addEventListener("mouseleave",function(){hovered=false;schedule();});
+    banner.addEventListener("pointerdown",function(e){
+      if(e.isPrimary===false)return;
+      startX=e.clientX; startId=e.pointerId; dragging=true; stop();
+    });
+    function endPointer(e){
+      if(startId!==null&&e.pointerId!==undefined&&e.pointerId!==startId)return;
+      var was=dragging, inside=banner.contains(e.target), dx=(startX===null?0:e.clientX-startX);
+      dragging=false; startX=null; startId=null;
+      if(!was)return;
+      if(inside&&Math.abs(dx)>=45)go(dx>0?1:-1);
+      else schedule();
+    }
+    window.addEventListener("pointerup",endPointer,true);
+    window.addEventListener("pointercancel",endPointer,true);
+    window.addEventListener("resize",function(){normalizePending();draw(false);});
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden)stop();
+      else{dragging=false;startX=null;startId=null;schedule();}
+    });
+    window.addEventListener("pageshow",function(){dragging=false;startX=null;startId=null;schedule();});
+    update(true);
+  }
+  return {
+    show:show, go:go, update:update, schedule:schedule, stop:stop,
+    state:function(){return {index:index,p:p,n:n(),timer:!!timer,hovered:hovered,dragging:dragging};}
+  };
 })();
+window.showBannerSlide=FeaturedSlider.show;
+window.startBannerAuto=FeaturedSlider.schedule;
+window.stopBannerAuto=FeaturedSlider.stop;
+window.updateBanner=FeaturedSlider.update;
 
 var init=getParams();
 if(init.q) document.getElementById("q").value=init.q;
@@ -7064,7 +7167,7 @@ html body.dark a.btn.btn,html body.dark a.btn-ghost.btn-ghost,html body.dark .bt
 <style id="nc-featured-slider-20270101">
 /* محرك كروت الإعلانات المميزة: حركة تلقائية من يسار المستخدم لليمين */
 html body .banner#featuredBanner{height:240px!important;aspect-ratio:auto!important;border-radius:12px!important;overflow:hidden!important;direction:ltr}
-html body .banner#featuredBanner .banner-track{position:absolute;inset:0;display:flex;flex-direction:row-reverse;gap:20px;direction:ltr;transition:transform .8s ease;will-change:transform}
+html body .banner#featuredBanner .banner-track{position:absolute;inset:0;display:flex;flex-direction:row;gap:20px;direction:ltr;transition:transform .8s ease;will-change:transform}
 html body .banner#featuredBanner .banner-slide{position:relative;inset:auto;flex:0 0 calc((100% - 40px)/3);height:100%;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;overflow:hidden;border-radius:12px;background:#fffdf7;direction:rtl}
 html body .banner#featuredBanner .banner-slide picture,html body .banner#featuredBanner .banner-slide .banner-img,html body .banner#featuredBanner .banner-ad-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 html body .banner#featuredBanner .banner-landmark .banner-img{object-fit:cover}
@@ -7096,221 +7199,8 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
  html body .banner#featuredBanner .banner-arrow{opacity:.9}
 }
 @media(prefers-reduced-motion:reduce){
- html body .banner#featuredBanner .banner-track{transition:transform .8s ease!important}
+ html body .banner#featuredBanner .banner-track{transition:none!important}
 }
 </style>
-<script id="nc-featured-slider-js-20270101-autoplay2">
-/* محرك صور الإعلانات المميزة — حركة تلقائية مستمرة من اليسار لليمين (نسخة autoplay2)
-   إصلاح توقف الحركة عند المستخدم: أُلغيت بوابات التركيز/اللمس اللاصقة القديمة،
-   والسحب المنتهي خارج الصندوق لم يعد يعلّق الحالة، ومجدول ذاتي الاستئناف مع
-   مراقب يقظة يعيد تشغيل المؤقّت إن قتله أي معالج آخر. لا توقف إلا مرور
-   ماوس فعلي مؤقت، وتستأنف الحركة فور ابتعاده. */
-(function(){
-  var banner=document.getElementById("featuredBanner");
-  if(!banner)return;
-  banner.setAttribute("data-engine-version","20270101-autoplay2");
-  var track=document.getElementById("bannerTrack");
-  var hovered=false, dragging=false, loopTimer=null, nextAt=0, lastAdvance=Date.now();
-  var CLONES=3, DELAY=5000;
-  function visibleCount(){
-    var w=window.innerWidth||1024;
-    return w<768?1:(w<1024?2:3);
-  }
-  function stepPx(){
-    var card=track&&track.querySelector("[data-banner-slide]");
-    var gap=(window.innerWidth||1024)<768?0:20;
-    if(track){var cs=window.getComputedStyle(track);var g=parseFloat(cs.columnGap||cs.gap);if(!isNaN(g))gap=g;}
-    var w=card?card.getBoundingClientRect().width:0;
-    if(!w&&banner){
-      /* احتياطي إن قيس الكارت صفراً لحظياً (خط/صورة لم تستقر) حتى لا تتجمد الحركة بصرياً */
-      var bw=banner.getBoundingClientRect().width, v=visibleCount();
-      if(bw)w=(bw-gap*(v-1))/v;
-    }
-    return w?w+gap:0;
-  }
-  /* الموضع: المسار row-reverse، وزيادة translateX تحرّكه يميناً فيدخل الجديد من اليسار ويخرج القديم من اليمين.
-     ترتيب DOM: نسخ آخر CLONES ثم الكروت الحقيقية ثم نسخ أول CLONES، فيبقى الصندوق ممتلئاً دائماً
-     وعند تجاوز الأخير تطابق النسخ موضع الصفر فيتم الرجوع بلا وميض ولا فراغ. */
-  function applyTransform(animate){
-    if(!track)return;
-    var n=bannerSlides.length, step=stepPx(), v=visibleCount();
-    if(!n||!step)return;
-    track.style.transition=animate?"transform .8s ease":"none";
-    /* حارس إمداد النسخ: لا يتجاوز الموضع المرئي آخر موضع ممتلئ (n) ولا يسبق الصفر،
-       فلا يظهر ثلث فارغ مهما تعددت نداءات التقدم داخل نافذة اللفة */
-    var eff=Math.max(0,Math.min(bannerIndex,n));
-    var x=(CLONES+eff-v+1)*step;
-    track.style.transform="translateX("+x+"px)";
-    var cur=((bannerIndex%n)+n)%n;
-    var visible={};
-    for(var k=0;k<v;k++)visible[((cur-k)%n+n)%n]=true;
-    track.querySelectorAll("[data-banner-slide]").forEach(function(el,j){
-      var real=((j-CLONES)%n+n)%n;
-      var on=!!visible[real]&&!el.hasAttribute("data-banner-clone");
-      el.classList.toggle("active",!!on);
-      el.setAttribute("aria-hidden",on?"false":"true");
-    });
-  }
-  window.showBannerSlide=function(i){
-    var n=bannerSlides.length;
-    if(!n)return;
-    if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
-    lastAdvance=Date.now();
-    if(i<0){
-      bannerIndex=n; applyTransform(false);
-      void track.offsetWidth;
-      bannerIndex=n-1; applyTransform(true);
-      return;
-    }
-    /* تطبيع ذاتي قبل تجاوز إمداد النسخ: إن كنا عند موضع اللفة (n) وجاء تقدم آخر
-       قبل أن يطلق مؤقّت الرجوع (سهم سريع/مؤقّت يتيم/إعادة رسم)، نرجع صامتاً
-       للموضع المطابق بصرياً (0) أولاً ثم نتقدم، فلا يصل المؤشر أبداً إلى n+3
-       حيث ينفد إمداد النسخ ويظهر الفراغ التدريجي */
-    if(bannerIndex>=n&&i>bannerIndex){
-      var delta=i-bannerIndex;
-      bannerIndex=bannerIndex-n; applyTransform(false);
-      void track.offsetWidth;
-      i=bannerIndex+delta;
-    }
-    if(i>n)i=n;
-    bannerIndex=i;
-    applyTransform(true);
-    if(bannerIndex>=n){
-      loopTimer=setTimeout(function(){
-        loopTimer=null;
-        if(bannerIndex>=n){
-          bannerIndex=bannerIndex-n;
-          applyTransform(false);
-        }
-      },820);
-    }
-  };
-  window.stopBannerAuto=function(){
-    if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null;}
-    nextAt=0;
-  };
-  function tick(){
-    /* إلغاء المؤقّت المعلق فعلاً قبل تصفيره: تصفيره وحده كان يترك مؤقّتاً يتيماً
-       يطلق لاحقاً فيتعدد التقدم داخل نافذة اللفة ويتجاوز المؤشر إمداد النسخ */
-    if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null;}
-    nextAt=0;
-    if(hovered||dragging){window.startBannerAuto();return;}
-    if(bannerSlides.length>=2)window.showBannerSlide(bannerIndex+1);
-    window.startBannerAuto();
-  }
-  window.startBannerAuto=function(delay){
-    window.stopBannerAuto();
-    bannerPaused=false;
-    if(hovered||dragging||bannerSlides.length<2)return;
-    var d=(typeof delay==="number"&&delay>=0)?delay:DELAY;
-    nextAt=Date.now()+d;
-    bannerTimer=setTimeout(tick,d);
-  };
-  /* مراقب يقظة: إن قتل أي معالج قديم المؤقّت (تركيز لاصق/لمس/تبويب) يعاد تشغيله خلال ثانية،
-     وإن تجاوزت الحركة موعدها بلا مرور ماوس تتقدم فوراً. أثناء المرور يُرحَّل الموعد باستمرار. */
-  setInterval(function(){
-    if(bannerSlides.length<2)return;
-    if(hovered||dragging){lastAdvance=Date.now();return;}
-    if(!bannerTimer){window.startBannerAuto();return;}
-    if(nextAt&&Date.now()>nextAt+1500)tick();
-  },1000);
-  var baseSlideHtml=window.bannerSlideHtml;
-  window.bannerSlideHtml=function(slide,i){
-    var html=baseSlideHtml(slide,i);
-    if(slide.type==="ad"&&slide.ad&&slide.ad.image){
-      var a=slide.ad, phone=a.phone||"", wa=a.whatsapp||a.phone||"";
-      var actions="<div class='banner-actions'>"
-        +(phone?"<a href='tel:"+escHtml(phone)+"'>📞 اتصال</a>":"")
-        +(wa?"<a target='_blank' rel='noopener' href='https://wa.me/"+waNumber(wa)+"'>💬 واتساب</a>":"")
-        +"<button type='button' onclick=\"document.getElementById('ads-section').scrollIntoView({behavior:'smooth'})\">📢 عرض الإعلان</button></div>";
-      var overlay="<div class='banner-card-shade'></div><div class='banner-content'><span class='banner-badge'>⭐ إعلان مميز</span>"
-        +"<h3>"+escHtml(a.title||"إعلان من مدينة نصر")+"</h3>"
-        +(a.area?"<div class='banner-area'>📍 "+escHtml(a.area)+"</div>":"")+actions+"</div>";
-      html=html.replace(/<\/div>$/,overlay+"</div>");
-    }else if(slide.type==="landmark"){
-      html=html.replace(/<\/div>$/,"<div class='banner-card-shade'></div><div class='banner-content'><span class='banner-badge'>📍 مدينة نصر</span><h3>لوحة معالم مدينة نصر</h3></div></div>");
-    }
-    return html;
-  };
-  window.updateBanner=function(force){
-    try{
-      var adSlides=bannerAdList();
-      var sig=customHeroImage+"|"+adSlides.map(function(x){var a=x.ad;return [a._id||"",a.title||"",a.description||"",a.area||"",a.phone||"",a.whatsapp||"",a.image||"",isFeaturedAd(a)?1:0,a.createdAt||""].join("~");}).join("|");
-      if(!force&&sig===bannerSignature&&bannerSlides.length){
-        if(!bannerTimer&&!hovered&&!dragging)window.startBannerAuto();
-        return;
-      }
-      if(force&&sig===bannerSignature&&bannerSlides.length&&track&&track.querySelector("[data-banner-slide]")){
-        /* إعادة رسم بنفس البيانات (إعدادات Firebase) لا تعيد المؤقّت ولا المؤشر */
-        if(!bannerTimer&&!hovered&&!dragging)window.startBannerAuto();
-        return;
-      }
-      bannerSignature=sig;
-      bannerSlides=[{type:"landmark"}].concat(adSlides.length?adSlides:bannerIntroSlides());
-      var dots=document.getElementById("bannerDots");
-      if(!track)return;
-      var cards=bannerSlides.map(window.bannerSlideHtml);
-      var n=cards.length;
-      function cloneAt(idx){
-        return cards[((idx%n)+n)%n].replace("data-banner-slide","data-banner-slide data-banner-clone aria-hidden='true'");
-      }
-      var before=[], after=[];
-      for(var c=0;c<CLONES;c++){before.push(cloneAt(n-CLONES+c));after.push(cloneAt(c));}
-      track.innerHTML=before.concat(cards,after).join("");
-      track.querySelectorAll("[data-banner-clone] a,[data-banner-clone] button").forEach(function(el){el.setAttribute("tabindex","-1");});
-      if(dots)dots.innerHTML="";
-      if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
-      bannerIndex=((bannerIndex%n)+n)%n;
-      applyTransform(false);
-      window.startBannerAuto();
-    }catch(err){
-      /* خطأ بيانات لا يقتل الحركة: أعد تشغيل المؤقّت على الشرائح الحالية */
-      if(window.console&&console.warn)console.warn("featured slider rebuild",err);
-      window.startBannerAuto();
-    }
-  };
-  /* تحييد بوابات قديمة لاصقة: التركيز على سهم/زر بعد النقر كان يوقف الحركة حتى النقر خارجاً،
-     واللمس كان يوقفها بلا استئناف مضمون. الالتقاط قبل معالجات البانر القديمة يمنعها. */
-  ["focusin","focusout","touchstart","touchend"].forEach(function(type){
-    banner.addEventListener(type,function(e){e.stopPropagation();bannerPaused=false;},true);
-  });
-  banner.addEventListener("mouseenter",function(){hovered=true;window.stopBannerAuto();});
-  banner.addEventListener("mouseleave",function(){hovered=false;bannerPaused=false;window.startBannerAuto();});
-  var startX=null, startId=null;
-  banner.addEventListener("pointerdown",function(e){
-    if(e.isPrimary===false)return;
-    startX=e.clientX; startId=e.pointerId; dragging=true; window.stopBannerAuto();
-  });
-  function endPointer(e){
-    if(startId!==null&&e.pointerId!==undefined&&e.pointerId!==startId)return;
-    var wasDragging=dragging, inside=banner.contains(e.target);
-    dragging=false;
-    if(wasDragging&&inside&&startX!==null){
-      var dx=e.clientX-startX;
-      if(Math.abs(dx)>=45){
-        /* السحب لليمين يقدّم بنفس اتجاه الحركة التلقائية، ولليسار يرجع */
-        window.showBannerSlide(bannerIndex+(dx>0?1:-1));
-      }
-    }
-    startX=null; startId=null;
-    if(wasDragging)window.startBannerAuto();
-  }
-  window.addEventListener("pointerup",endPointer,true);
-  window.addEventListener("pointercancel",endPointer,true);
-  /* الأسهم: أي ضغطة تعيد عدّ الخمس ثوانٍ، حتى لو ركّز الزر بعدها */
-  ["bannerPrev","bannerNext"].forEach(function(id){
-    var btn=document.getElementById(id);
-    if(btn)btn.addEventListener("click",function(){setTimeout(function(){if(!hovered)window.startBannerAuto();},60);});
-  });
-  document.addEventListener("visibilitychange",function(){
-    if(!document.hidden){hovered=false;dragging=false;window.startBannerAuto();}
-  });
-  window.addEventListener("pageshow",function(){hovered=false;dragging=false;window.startBannerAuto();});
-  window.addEventListener("focus",function(){if(!hovered&&!dragging&&!bannerTimer)window.startBannerAuto();});
-  window.addEventListener("resize",function(){applyTransform(false);});
-  window.updateBanner(true);
-  window.startBannerAuto();
-})();
-</script>
 </body>
 </html>
