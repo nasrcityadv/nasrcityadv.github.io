@@ -7061,5 +7061,175 @@ html body:not(.nc-none) a.btn.btn,html body:not(.nc-none) button.btn.btn,html bo
 html body:not(.nc-none) a.btn-ghost.btn-ghost,html body:not(.nc-none) button.btn-ghost.btn-ghost,html body:not(.nc-none) .btn-ghost.btn-ghost,html body:not(.nc-none) a.btn2.btn2,html body:not(.nc-none) .btn2.btn2{border-radius:999px!important}
 html body.dark a.btn.btn,html body.dark a.btn-ghost.btn-ghost,html body.dark .btn2.btn2{border-radius:999px!important}
 </style>
+<style id="nc-featured-slider-20270101">
+/* محرك كروت الإعلانات المميزة: حركة تلقائية من يسار المستخدم لليمين */
+html body .banner#featuredBanner{height:240px!important;aspect-ratio:auto!important;border-radius:12px!important;overflow:hidden!important;direction:ltr}
+html body .banner#featuredBanner .banner-track{position:absolute;inset:0;display:flex;flex-direction:row-reverse;gap:20px;direction:ltr;transition:transform .8s ease;will-change:transform}
+html body .banner#featuredBanner .banner-slide{position:relative;inset:auto;flex:0 0 calc((100% - 40px)/3);height:100%;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;overflow:hidden;border-radius:12px;background:#fffdf7;direction:rtl}
+html body .banner#featuredBanner .banner-slide picture,html body .banner#featuredBanner .banner-slide .banner-img,html body .banner#featuredBanner .banner-ad-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+html body .banner#featuredBanner .banner-landmark .banner-img{object-fit:cover}
+html body .banner#featuredBanner .banner-card-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.72) 100%);pointer-events:none}
+html body .banner#featuredBanner .banner-content{position:absolute;z-index:2;inset-inline:14px;bottom:12px;top:auto;transform:none;width:auto;color:#fff;text-align:right}
+html body .banner#featuredBanner .banner-content h3{font-size:19px!important;line-height:1.45;margin:6px 0 4px}
+html body .banner#featuredBanner .banner-content p{font-size:14px;line-height:1.6;-webkit-line-clamp:2;margin:0 0 6px}
+html body .banner#featuredBanner .banner-area{font-size:13.5px;margin-bottom:8px}
+html body .banner#featuredBanner .banner-badge{font-size:12.5px;padding:3px 12px}
+html body .banner#featuredBanner .banner-actions a,html body .banner#featuredBanner .banner-actions button{min-height:42px;padding:7px 16px;font-size:14px;border-radius:999px!important}
+html body .banner#featuredBanner .banner-big-icon{font-size:120px;inset-inline-end:2%;bottom:-4%}
+html body .banner#featuredBanner .banner-dots{display:none!important}
+html body .banner#featuredBanner .banner-arrow{opacity:.3;transition:opacity .3s ease,left .3s ease,right .3s ease,transform .3s ease}
+html body .banner#featuredBanner .banner-prev{left:auto;right:-14px;inset-inline-start:auto;inset-inline-end:auto}
+html body .banner#featuredBanner .banner-next{right:auto;left:-14px;inset-inline-start:auto;inset-inline-end:auto}
+html body .banner#featuredBanner:hover .banner-arrow,html body .banner#featuredBanner:focus-within .banner-arrow{opacity:.9}
+html body .banner#featuredBanner:hover .banner-prev,html body .banner#featuredBanner:focus-within .banner-prev{right:20px}
+html body .banner#featuredBanner:hover .banner-next,html body .banner#featuredBanner:focus-within .banner-next{left:20px}
+html body.dark .banner#featuredBanner .banner-slide{background:#123128}
+@media(max-width:1023px){
+ html body .banner#featuredBanner .banner-slide{flex-basis:calc((100% - 20px)/2)}
+}
+@media(max-width:767px){
+ html body .banner#featuredBanner{height:220px!important}
+ html body .banner#featuredBanner .banner-track{gap:0}
+ html body .banner#featuredBanner .banner-slide{flex-basis:100%}
+ html body .banner#featuredBanner .banner-prev{right:12px}
+ html body .banner#featuredBanner .banner-next{left:12px}
+ html body .banner#featuredBanner .banner-arrow{opacity:.9}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .banner#featuredBanner .banner-track{transition:none!important}
+}
+</style>
+<script id="nc-featured-slider-js-20270101">
+/* محرك صور الإعلانات المميزة — يحوّل البانر لكروت تتحرك تلقائياً من اليسار لليمين */
+(function(){
+  var banner=document.getElementById("featuredBanner");
+  if(!banner)return;
+  var track=document.getElementById("bannerTrack");
+  var hovered=false, dragging=false, swipeBlockUntil=0, animating=false;
+  var CLONES=3;
+  function visibleCount(){
+    var w=window.innerWidth||1024;
+    return w<768?1:(w<1024?2:3);
+  }
+  function stepPx(){
+    var card=track&&track.querySelector("[data-banner-slide]");
+    if(!card)return 0;
+    var gap=parseFloat(window.getComputedStyle(track).columnGap||window.getComputedStyle(track).gap)||0;
+    return card.getBoundingClientRect().width+gap;
+  }
+  function reduced(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+  /* الموضع: المسار row-reverse، وزيادة translateX تحرّكه يميناً فيدخل الجديد من اليسار ويخرج القديم من اليمين */
+  function applyTransform(animate){
+    if(!track)return;
+    var n=bannerSlides.length, step=stepPx();
+    if(!n||!step)return;
+    track.style.transition=(animate&&!reduced())?"transform .8s ease":"none";
+    var x=-(n-visibleCount()-bannerIndex)*step;
+    track.style.transform="translateX("+x+"px)";
+    var cards=track.querySelectorAll("[data-banner-slide]");
+    cards.forEach(function(el,j){
+      var real=j<n?j:j-n;
+      var on=real>=bannerIndex%Math.max(n,1)&&real<bannerIndex%Math.max(n,1)+visibleCount();
+      el.classList.toggle("active",!!on);
+      el.setAttribute("aria-hidden",on?"false":"true");
+    });
+  }
+  window.showBannerSlide=function(i){
+    var n=bannerSlides.length;
+    if(!n)return;
+    if(i<0){
+      /* السابق من الأولى: قفزة غير مرئية لنسخ النهاية ثم انزلاق عكسي يدوي */
+      bannerIndex=n; applyTransform(false);
+      void track.offsetWidth;
+      bannerIndex=n-1; applyTransform(true);
+      return;
+    }
+    bannerIndex=i;
+    applyTransform(true);
+    if(bannerIndex>=n){
+      /* بعد اكتمال الانزلاق للنسخ المطابقة نرجع للأصل بلا انتقال ولا وميض */
+      animating=true;
+      setTimeout(function(){
+        bannerIndex=bannerIndex-n;
+        applyTransform(false);
+        animating=false;
+      },reduced()?0:820);
+    }
+  };
+  window.stopBannerAuto=function(){
+    if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null;}
+  };
+  window.startBannerAuto=function(){
+    window.stopBannerAuto();
+    if(hovered||dragging||bannerSlides.length<2||reduced())return;
+    var delay=5000;
+    var remain=swipeBlockUntil-Date.now();
+    if(remain>0)delay=remain;
+    bannerTimer=setTimeout(function(){
+      bannerTimer=null;
+      if(hovered||dragging){window.startBannerAuto();return;}
+      window.showBannerSlide(bannerIndex+1);
+      window.startBannerAuto();
+    },delay);
+  };
+  var baseSlideHtml=window.bannerSlideHtml;
+  window.bannerSlideHtml=function(slide,i){
+    var html=baseSlideHtml(slide,i);
+    if(slide.type==="ad"&&slide.ad&&slide.ad.image){
+      var a=slide.ad, phone=a.phone||"", wa=a.whatsapp||a.phone||"";
+      var actions="<div class='banner-actions'>"
+        +(phone?"<a href='tel:"+escHtml(phone)+"'>📞 اتصال</a>":"")
+        +(wa?"<a target='_blank' rel='noopener' href='https://wa.me/"+waNumber(wa)+"'>💬 واتساب</a>":"")
+        +"<button type='button' onclick=\"document.getElementById('ads-section').scrollIntoView({behavior:'smooth'})\">📢 عرض الإعلان</button></div>";
+      var overlay="<div class='banner-card-shade'></div><div class='banner-content'><span class='banner-badge'>⭐ إعلان مميز</span>"
+        +"<h3>"+escHtml(a.title||"إعلان من مدينة نصر")+"</h3>"
+        +(a.area?"<div class='banner-area'>📍 "+escHtml(a.area)+"</div>":"")+actions+"</div>";
+      html=html.replace(/<\/div>$/,overlay+"</div>");
+    }else if(slide.type==="landmark"){
+      html=html.replace(/<\/div>$/,"<div class='banner-card-shade'></div><div class='banner-content'><span class='banner-badge'>📍 مدينة نصر</span><h3>لوحة معالم مدينة نصر</h3></div></div>");
+    }
+    return html;
+  };
+  window.updateBanner=function(force){
+    var adSlides=bannerAdList();
+    var sig=customHeroImage+"|"+adSlides.map(function(x){var a=x.ad;return [a._id||"",a.title||"",a.description||"",a.area||"",a.phone||"",a.whatsapp||"",a.image||"",isFeaturedAd(a)?1:0,a.createdAt||""].join("~");}).join("|");
+    if(!force&&sig===bannerSignature&&bannerSlides.length)return;
+    bannerSignature=sig;
+    bannerSlides=[{type:"landmark"}].concat(adSlides.length?adSlides:bannerIntroSlides());
+    var dots=document.getElementById("bannerDots");
+    if(!track)return;
+    var cards=bannerSlides.map(window.bannerSlideHtml);
+    var clones=cards.slice(0,Math.min(CLONES,cards.length)).map(function(h){
+      return h.replace("data-banner-slide","data-banner-slide data-banner-clone aria-hidden='true'");
+    });
+    track.innerHTML=cards.concat(clones).join("");
+    if(dots)dots.innerHTML="";
+    if(bannerIndex>=bannerSlides.length)bannerIndex=0;
+    applyTransform(false);
+    window.startBannerAuto();
+  };
+  banner.addEventListener("mouseenter",function(){hovered=true;window.stopBannerAuto();});
+  banner.addEventListener("mouseleave",function(){hovered=false;window.startBannerAuto();});
+  var startX=null;
+  banner.addEventListener("pointerdown",function(e){startX=e.clientX;dragging=true;window.stopBannerAuto();});
+  window.addEventListener("pointerup",function(e){
+    if(!banner.contains(e.target))return;
+    e.stopPropagation();
+    dragging=false;
+    if(startX!==null){
+      var dx=e.clientX-startX; startX=null;
+      if(Math.abs(dx)>=45){
+        /* السحب لليمين يقدّم بنفس اتجاه الحركة التلقائية، ولليسار يرجع */
+        window.showBannerSlide(bannerIndex+(dx>0?1:-1));
+      }
+    }
+    swipeBlockUntil=Date.now()+5000;
+    window.startBannerAuto();
+  },true);
+  banner.addEventListener("pointercancel",function(){dragging=false;startX=null;swipeBlockUntil=Date.now()+5000;window.startBannerAuto();});
+  window.addEventListener("resize",function(){applyTransform(false);});
+  window.updateBanner(true);
+})();
+</script>
 </body>
 </html>
