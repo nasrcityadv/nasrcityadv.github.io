@@ -4962,7 +4962,7 @@ function initOffline(){
  function upd(){bar.className=navigator.onLine?'':'on';}
  window.addEventListener('online',upd);window.addEventListener('offline',upd);upd();
  if('serviceWorker' in navigator&&location.protocol==='https:'){
-   navigator.serviceWorker.register('sw.js').catch(function(){});
+   navigator.serviceWorker.register('sw.js?v=20270101-autoplay2').catch(function(){});
  }
 }
 function init(){initRadio();initNav();enhanceForms();duplicatePhoneGuard();initOffline();enhanceCards();hideEmptySections();tidyStats();
@@ -7096,46 +7096,52 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
  html body .banner#featuredBanner .banner-arrow{opacity:.9}
 }
 @media(prefers-reduced-motion:reduce){
- html body .banner#featuredBanner .banner-track{transition:none!important}
+ html body .banner#featuredBanner .banner-track{transition:transform .8s ease!important}
 }
 </style>
-<script id="nc-featured-slider-js-20270101">
-/* محرك صور الإعلانات المميزة — يحوّل البانر لكروت تتحرك تلقائياً من اليسار لليمين */
+<script id="nc-featured-slider-js-20270101-autoplay2">
+/* محرك صور الإعلانات المميزة — حركة تلقائية مستمرة من اليسار لليمين (نسخة autoplay2)
+   إصلاح توقف الحركة عند المستخدم: أُلغيت بوابات التركيز/اللمس اللاصقة القديمة،
+   والسحب المنتهي خارج الصندوق لم يعد يعلّق الحالة، ومجدول ذاتي الاستئناف مع
+   مراقب يقظة يعيد تشغيل المؤقّت إن قتله أي معالج آخر. لا توقف إلا مرور
+   ماوس فعلي مؤقت، وتستأنف الحركة فور ابتعاده. */
 (function(){
   var banner=document.getElementById("featuredBanner");
   if(!banner)return;
+  banner.setAttribute("data-engine-version","20270101-autoplay2");
   var track=document.getElementById("bannerTrack");
-  var hovered=false, dragging=false, swipeBlockUntil=0, animating=false, loopTimer=null;
-  /* نسخ مطابقة قبل الكروت وبعدها: قبلها يملأ الصندوق عند الرجوع للأول، وبعدها يملؤه عند تجاوز الأخير */
-  var CLONES=3;
+  var hovered=false, dragging=false, loopTimer=null, nextAt=0, lastAdvance=Date.now();
+  var CLONES=3, DELAY=5000;
   function visibleCount(){
     var w=window.innerWidth||1024;
     return w<768?1:(w<1024?2:3);
   }
   function stepPx(){
     var card=track&&track.querySelector("[data-banner-slide]");
-    if(!card)return 0;
-    var gap=parseFloat(window.getComputedStyle(track).columnGap||window.getComputedStyle(track).gap)||0;
-    return card.getBoundingClientRect().width+gap;
+    var gap=0;
+    if(track){var cs=window.getComputedStyle(track);gap=parseFloat(cs.columnGap||cs.gap)||0;}
+    var w=card?card.getBoundingClientRect().width:0;
+    if(!w&&banner){
+      /* احتياطي إن قيس الكارت صفراً لحظياً (خط/صورة لم تستقر) حتى لا تتجمد الحركة بصرياً */
+      var bw=banner.getBoundingClientRect().width, v=visibleCount();
+      if(bw)w=(bw-gap*(v-1))/v;
+    }
+    return w?w+gap:0;
   }
-  function reduced(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
   /* الموضع: المسار row-reverse، وزيادة translateX تحرّكه يميناً فيدخل الجديد من اليسار ويخرج القديم من اليمين.
-     ترتيب DOM: نسخ آخر CLONES ثم الكروت الحقيقية ثم نسخ أول CLONES، فيقع الكارت الحالي
-     عند الموضع CLONES+bannerIndex، والظاهر من اليسار لليمين هو الحالي ثم السابق فالأسبق (بلفّ).
-     بهذا يبقى الصندوق ممتلئاً دائماً: عند bannerIndex=0 تملأ نسخ النهاية الثلثين،
-     وعند bannerIndex=n تطابق نسخ البداية موضع الصفر تماماً فيتم الرجوع بلا وميض. */
+     ترتيب DOM: نسخ آخر CLONES ثم الكروت الحقيقية ثم نسخ أول CLONES، فيبقى الصندوق ممتلئاً دائماً
+     وعند تجاوز الأخير تطابق النسخ موضع الصفر فيتم الرجوع بلا وميض ولا فراغ. */
   function applyTransform(animate){
     if(!track)return;
     var n=bannerSlides.length, step=stepPx(), v=visibleCount();
     if(!n||!step)return;
-    track.style.transition=(animate&&!reduced())?"transform .8s ease":"none";
+    track.style.transition=animate?"transform .8s ease":"none";
     var x=(CLONES+bannerIndex-v+1)*step;
     track.style.transform="translateX("+x+"px)";
     var cur=((bannerIndex%n)+n)%n;
     var visible={};
     for(var k=0;k<v;k++)visible[((cur-k)%n+n)%n]=true;
-    var cards=track.querySelectorAll("[data-banner-slide]");
-    cards.forEach(function(el,j){
+    track.querySelectorAll("[data-banner-slide]").forEach(function(el,j){
       var real=((j-CLONES)%n+n)%n;
       var on=!!visible[real]&&!el.hasAttribute("data-banner-clone");
       el.classList.toggle("active",!!on);
@@ -7146,8 +7152,8 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     var n=bannerSlides.length;
     if(!n)return;
     if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
+    lastAdvance=Date.now();
     if(i<0){
-      /* السابق من الأولى: قفزة غير مرئية لموضع نسخ البداية المطابق للصفر ثم انزلاق عكسي يدوي */
       bannerIndex=n; applyTransform(false);
       void track.offsetWidth;
       bannerIndex=n-1; applyTransform(true);
@@ -7156,34 +7162,41 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     bannerIndex=i;
     applyTransform(true);
     if(bannerIndex>=n){
-      /* بعد اكتمال الانزلاق للنسخ المطابقة نرجع للأصل بلا انتقال ولا وميض ولا فراغ */
-      animating=true;
       loopTimer=setTimeout(function(){
         loopTimer=null;
         if(bannerIndex>=n){
           bannerIndex=bannerIndex-n;
           applyTransform(false);
         }
-        animating=false;
-      },reduced()?0:820);
+      },820);
     }
   };
   window.stopBannerAuto=function(){
     if(bannerTimer){clearTimeout(bannerTimer);bannerTimer=null;}
+    nextAt=0;
   };
-  window.startBannerAuto=function(){
+  function tick(){
+    bannerTimer=null; nextAt=0;
+    if(hovered||dragging){window.startBannerAuto();return;}
+    if(bannerSlides.length>=2)window.showBannerSlide(bannerIndex+1);
+    window.startBannerAuto();
+  }
+  window.startBannerAuto=function(delay){
     window.stopBannerAuto();
-    if(hovered||dragging||bannerSlides.length<2||reduced())return;
-    var delay=5000;
-    var remain=swipeBlockUntil-Date.now();
-    if(remain>0)delay=remain;
-    bannerTimer=setTimeout(function(){
-      bannerTimer=null;
-      if(hovered||dragging){window.startBannerAuto();return;}
-      window.showBannerSlide(bannerIndex+1);
-      window.startBannerAuto();
-    },delay);
+    bannerPaused=false;
+    if(hovered||dragging||bannerSlides.length<2)return;
+    var d=(typeof delay==="number"&&delay>=0)?delay:DELAY;
+    nextAt=Date.now()+d;
+    bannerTimer=setTimeout(tick,d);
   };
+  /* مراقب يقظة: إن قتل أي معالج قديم المؤقّت (تركيز لاصق/لمس/تبويب) يعاد تشغيله خلال ثانية،
+     وإن تجاوزت الحركة موعدها بلا مرور ماوس تتقدم فوراً. أثناء المرور يُرحَّل الموعد باستمرار. */
+  setInterval(function(){
+    if(bannerSlides.length<2)return;
+    if(hovered||dragging){lastAdvance=Date.now();return;}
+    if(!bannerTimer){window.startBannerAuto();return;}
+    if(nextAt&&Date.now()>nextAt+1500)tick();
+  },1000);
   var baseSlideHtml=window.bannerSlideHtml;
   window.bannerSlideHtml=function(slide,i){
     var html=baseSlideHtml(slide,i);
@@ -7203,50 +7216,83 @@ html body.dark .banner#featuredBanner .banner-slide{background:#123128}
     return html;
   };
   window.updateBanner=function(force){
-    var adSlides=bannerAdList();
-    var sig=customHeroImage+"|"+adSlides.map(function(x){var a=x.ad;return [a._id||"",a.title||"",a.description||"",a.area||"",a.phone||"",a.whatsapp||"",a.image||"",isFeaturedAd(a)?1:0,a.createdAt||""].join("~");}).join("|");
-    if(!force&&sig===bannerSignature&&bannerSlides.length)return;
-    bannerSignature=sig;
-    bannerSlides=[{type:"landmark"}].concat(adSlides.length?adSlides:bannerIntroSlides());
-    var dots=document.getElementById("bannerDots");
-    if(!track)return;
-    var cards=bannerSlides.map(window.bannerSlideHtml);
-    var n=cards.length;
-    function cloneAt(idx){
-      return cards[((idx%n)+n)%n].replace("data-banner-slide","data-banner-slide data-banner-clone aria-hidden='true'");
+    try{
+      var adSlides=bannerAdList();
+      var sig=customHeroImage+"|"+adSlides.map(function(x){var a=x.ad;return [a._id||"",a.title||"",a.description||"",a.area||"",a.phone||"",a.whatsapp||"",a.image||"",isFeaturedAd(a)?1:0,a.createdAt||""].join("~");}).join("|");
+      if(!force&&sig===bannerSignature&&bannerSlides.length){
+        if(!bannerTimer&&!hovered&&!dragging)window.startBannerAuto();
+        return;
+      }
+      if(force&&sig===bannerSignature&&bannerSlides.length&&track&&track.querySelector("[data-banner-slide]")){
+        /* إعادة رسم بنفس البيانات (إعدادات Firebase) لا تعيد المؤقّت ولا المؤشر */
+        if(!bannerTimer&&!hovered&&!dragging)window.startBannerAuto();
+        return;
+      }
+      bannerSignature=sig;
+      bannerSlides=[{type:"landmark"}].concat(adSlides.length?adSlides:bannerIntroSlides());
+      var dots=document.getElementById("bannerDots");
+      if(!track)return;
+      var cards=bannerSlides.map(window.bannerSlideHtml);
+      var n=cards.length;
+      function cloneAt(idx){
+        return cards[((idx%n)+n)%n].replace("data-banner-slide","data-banner-slide data-banner-clone aria-hidden='true'");
+      }
+      var before=[], after=[];
+      for(var c=0;c<CLONES;c++){before.push(cloneAt(n-CLONES+c));after.push(cloneAt(c));}
+      track.innerHTML=before.concat(cards,after).join("");
+      track.querySelectorAll("[data-banner-clone] a,[data-banner-clone] button").forEach(function(el){el.setAttribute("tabindex","-1");});
+      if(dots)dots.innerHTML="";
+      if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
+      bannerIndex=((bannerIndex%n)+n)%n;
+      applyTransform(false);
+      window.startBannerAuto();
+    }catch(err){
+      /* خطأ بيانات لا يقتل الحركة: أعد تشغيل المؤقّت على الشرائح الحالية */
+      if(window.console&&console.warn)console.warn("featured slider rebuild",err);
+      window.startBannerAuto();
     }
-    /* قبل الكروت: نسخ آخر CLONES (تملأ الصندوق عند الرجوع للأول) — وبعدها: نسخ أول CLONES (لتجاوز الأخير) */
-    var before=[], after=[];
-    for(var c=0;c<CLONES;c++){before.push(cloneAt(n-CLONES+c));after.push(cloneAt(c));}
-    track.innerHTML=before.concat(cards,after).join("");
-    track.querySelectorAll("[data-banner-clone] a,[data-banner-clone] button").forEach(function(el){el.setAttribute("tabindex","-1");});
-    if(dots)dots.innerHTML="";
-    if(loopTimer){clearTimeout(loopTimer);loopTimer=null;}
-    if(bannerIndex>=bannerSlides.length)bannerIndex=0;
-    applyTransform(false);
-    window.startBannerAuto();
   };
+  /* تحييد بوابات قديمة لاصقة: التركيز على سهم/زر بعد النقر كان يوقف الحركة حتى النقر خارجاً،
+     واللمس كان يوقفها بلا استئناف مضمون. الالتقاط قبل معالجات البانر القديمة يمنعها. */
+  ["focusin","focusout","touchstart","touchend"].forEach(function(type){
+    banner.addEventListener(type,function(e){e.stopPropagation();bannerPaused=false;},true);
+  });
   banner.addEventListener("mouseenter",function(){hovered=true;window.stopBannerAuto();});
-  banner.addEventListener("mouseleave",function(){hovered=false;window.startBannerAuto();});
-  var startX=null;
-  banner.addEventListener("pointerdown",function(e){startX=e.clientX;dragging=true;window.stopBannerAuto();});
-  window.addEventListener("pointerup",function(e){
-    if(!banner.contains(e.target))return;
-    e.stopPropagation();
+  banner.addEventListener("mouseleave",function(){hovered=false;bannerPaused=false;window.startBannerAuto();});
+  var startX=null, startId=null;
+  banner.addEventListener("pointerdown",function(e){
+    if(e.isPrimary===false)return;
+    startX=e.clientX; startId=e.pointerId; dragging=true; window.stopBannerAuto();
+  });
+  function endPointer(e){
+    if(startId!==null&&e.pointerId!==undefined&&e.pointerId!==startId)return;
+    var wasDragging=dragging, inside=banner.contains(e.target);
     dragging=false;
-    if(startX!==null){
-      var dx=e.clientX-startX; startX=null;
+    if(wasDragging&&inside&&startX!==null){
+      var dx=e.clientX-startX;
       if(Math.abs(dx)>=45){
         /* السحب لليمين يقدّم بنفس اتجاه الحركة التلقائية، ولليسار يرجع */
         window.showBannerSlide(bannerIndex+(dx>0?1:-1));
       }
     }
-    swipeBlockUntil=Date.now()+5000;
-    window.startBannerAuto();
-  },true);
-  banner.addEventListener("pointercancel",function(){dragging=false;startX=null;swipeBlockUntil=Date.now()+5000;window.startBannerAuto();});
+    startX=null; startId=null;
+    if(wasDragging)window.startBannerAuto();
+  }
+  window.addEventListener("pointerup",endPointer,true);
+  window.addEventListener("pointercancel",endPointer,true);
+  /* الأسهم: أي ضغطة تعيد عدّ الخمس ثوانٍ، حتى لو ركّز الزر بعدها */
+  ["bannerPrev","bannerNext"].forEach(function(id){
+    var btn=document.getElementById(id);
+    if(btn)btn.addEventListener("click",function(){setTimeout(function(){if(!hovered)window.startBannerAuto();},60);});
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden){hovered=false;dragging=false;window.startBannerAuto();}
+  });
+  window.addEventListener("pageshow",function(){hovered=false;dragging=false;window.startBannerAuto();});
+  window.addEventListener("focus",function(){if(!hovered&&!dragging&&!bannerTimer)window.startBannerAuto();});
   window.addEventListener("resize",function(){applyTransform(false);});
   window.updateBanner(true);
+  window.startBannerAuto();
 })();
 </script>
 </body>
