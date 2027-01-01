@@ -4839,9 +4839,6 @@ body.dark .modal .box form label{color:#7dd3c8 !important}
 .modal .box details.optional-fields>summary{cursor:pointer;text-align:center;font-weight:900;color:#0b5f57;min-height:44px;display:flex;align-items:center;justify-content:center}
 .form-video-link{display:block;text-align:center;font-weight:900;margin:8px 0}
 /* أدوات بطاقة إضافية */
-.card-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
-.card-tools button{min-height:44px;text-align:center;justify-content:center}
-.fav-on{background:#fef3c7 !important;color:#92400e !important;border:2px solid #d97706 !important}
 .published-ago{font-weight:800;color:#475569;text-align:center}
 body.dark .published-ago{color:#cbd5e1}
 /* وضع مبسط لكبار السن */
@@ -4931,7 +4928,7 @@ function initNav(){
  var favBtn=el('favFilterBtn');
  favBtn.addEventListener('click',function(){var on=document.body.classList.toggle('fav-only');favBtn.setAttribute('aria-pressed',on?'true':'false');applyFavFilter();if(on)document.getElementById('services').scrollIntoView({behavior:'smooth'});});
 }
-/* ===== مفضلة محلية + بلاغ + سماع + مشاركة كاملة على كل بطاقة ===== */
+/* ===== مفضلة محلية (فلتر فقط) — حُذفت أزرار المفضلة/السماع/المشاركة الكاملة/البلاغ من البطاقات بطلب صلاح 2027-01-01 ===== */
 function favs(){try{return JSON.parse(localStorage.getItem(SITE+'_favorites')||'[]');}catch(e){return[];}}
 function saveFavs(f){try{localStorage.setItem(SITE+'_favorites',JSON.stringify(f));}catch(e){}}
 function cardKey(card){var n=card.querySelector('.svc-name,h3,h4');var name=n?n.textContent.trim():'';var tel=card.querySelector('a[href^="tel:"]');return name+'|'+(tel?tel.getAttribute('href'):'');}
@@ -4946,42 +4943,7 @@ function agoText(card){
  var t=card.textContent; if(/نُشر قبل|جديد/.test(t))return;
 }
 function enhanceCards(){
- document.querySelectorAll('.service,.doc-card,.dir-card,.ad-card,.car-card,.simple-card').forEach(function(card){
-   if(card.querySelector('.card-tools'))return;
-   var nameEl=card.querySelector('.svc-name,h3,h4'); var name=nameEl?nameEl.textContent.trim():'خدمة';
-   var key=cardKey(card), f=favs(), isFav=f.indexOf(key)>-1;
-   var tools=document.createElement('div');tools.className='card-tools';
-   tools.innerHTML='<button type="button" class="btn-ghost fav-btn'+(isFav?' fav-on':'')+'" aria-pressed="'+(isFav?'true':'false')+'">'+(isFav?'⭐ في المفضلة':'☆ احفظ في المفضلة')+'</button>'
-    +'<button type="button" class="btn-ghost listen-btn">🔊 سماع الاسم والعنوان</button>'
-    +'<button type="button" class="btn-ghost share-full-btn">🔗 مشاركة بنص كامل</button>'
-    +'<button type="button" class="btn-ghost report-btn">⚠️ بلّغ عن بيانات خاطئة</button>';
-   card.appendChild(tools);
-   tools.querySelector('.fav-btn').addEventListener('click',function(){
-     var cur=favs(),i=cur.indexOf(key);
-     if(i>-1)cur.splice(i,1);else cur.push(key);
-     saveFavs(cur);var on=cur.indexOf(key)>-1;
-     this.className='btn-ghost fav-btn'+(on?' fav-on':'');this.textContent=on?'⭐ في المفضلة':'☆ احفظ في المفضلة';this.setAttribute('aria-pressed',on?'true':'false');
-     applyFavFilter();
-   });
-   tools.querySelector('.listen-btn').addEventListener('click',function(){
-     var meta=Array.prototype.map.call(card.querySelectorAll('.svc-meta'),function(m){return m.textContent.trim();}).join('. ');
-     var text=name+'. '+meta;
-     if('speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=0.92;speechSynthesis.speak(u);}
-     else alert(text);
-   });
-   tools.querySelector('.share-full-btn').addEventListener('click',function(){
-     var url=location.origin+location.pathname+'?q='+encodeURIComponent(name);
-     var text=card.textContent.replace(/\s+/g,' ').trim().slice(0,600)+'\nرابط مباشر: '+url;
-     if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
-     else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){alert('تم نسخ نص الخدمة ورابطها المباشر.');});}
-     else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
-   });
-   tools.querySelector('.report-btn').addEventListener('click',function(){
-     var url=location.origin+location.pathname+'?q='+encodeURIComponent(name);
-     var text='بلاغ عن بيانات خاطئة في دليل '+PLACE+':\nالاسم: '+name+'\nالرابط: '+url+'\nالبيان الخاطئ هو: ';
-     window.open('https://wa.me/201152673101?text='+encodeURIComponent(text),'_blank');
-   });
- });
+ /* لا أدوات إضافية على البطاقات: تبقى أزرار البطاقة الأصلية فقط (اتصال/واتساب/مشاركة/تعليقات/إعجاب) */
  applyFavFilter();
 }
 /* ===== إخفاء الأقسام الفارغة من الواجهة الأولى دون حذفها ===== */
@@ -5312,7 +5274,7 @@ body .svc-actions a,body .svc-actions button{min-height:50px !important;height:1
 </style>
 <script>
 (function(){
- var KEEP=['اتصال','واتساب','التعليقات','إعجاب','أعجبني','مفضلة','مشاركة'];
+ var KEEP=['اتصال','واتساب','التعليقات','إعجاب','أعجبني','مشاركة'];
  function trimButtons(){
   document.querySelectorAll('.service,.doc-card').forEach(function(card){
    var acts=card.querySelectorAll('.svc-actions a,.svc-actions button');
@@ -5421,20 +5383,12 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
  function fix(){
   document.querySelectorAll('.service,.doc-card').forEach(function(card){
    var actions=card.querySelector('.svc-actions');if(!actions)return;
-   var fav=null;
    card.querySelectorAll('button,a').forEach(function(b){
     if(actions.contains(b))return;
     var t=((b.getAttribute('title')||'')+' '+(b.textContent||'')).trim();
-    if(/المفضلة|مفضلة/.test(t)&&!fav)fav=b;
     if(/المفضلة|سماع|مشاركة بنص|بلّغ|بلغ/.test(t))b.classList.add('nc-hide');
    });
-   var hasFav=Array.prototype.some.call(actions.querySelectorAll('a,button'),function(a){return /مفضلة/.test(a.textContent||'');});
-   if(!hasFav&&fav){
-    var c=fav.cloneNode(true);c.classList.remove('nc-hide');c.textContent='⭐ مفضلة';
-    c.onclick=function(){fav.click();};
-    actions.appendChild(c);
-   }
-   var acts=actions.querySelectorAll('a,button'),kept=0,KEEP=['اتصال','واتساب','التعليقات','إعجاب','أعجبني','مفضلة','مشاركة'];
+   var acts=actions.querySelectorAll('a,button'),kept=0,KEEP=['اتصال','واتساب','التعليقات','إعجاب','أعجبني','مشاركة'];
    acts.forEach(function(a){
     var t=(a.textContent||'').trim();
     var ok=KEEP.some(function(k){return t.indexOf(k)>-1;})&&!/طباعة/.test(t);
